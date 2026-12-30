@@ -8,6 +8,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quick Quote">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Quick Quote</title>
 <style>
 :root{color-scheme:light;--deep:#073B4C;--ocean:#0F6B78;--tint:#DDF0F1;--ink:#12303A;--soft:#4C666E;--line:#CFDFE2;--bg:#EDF5F5;--coral:#C8431F;--coral2:#A93515;--warn:#6E4300;--warnbg:#FFEFCB}
@@ -153,6 +156,31 @@ dialog::backdrop{background:rgba(7,40,52,.6)}
 .pick span:first-child{flex:1 1 105px}
 .pick .pr,.row span:last-child{margin-left:auto}
 @media(max-width:350px){.tot b{font-size:21px;white-space:normal;text-align:right}}
+/* round 3 */
+.pick small{display:block;font-weight:500;font-size:13.5px;color:var(--soft);margin-top:2px}
+.pick[aria-pressed=true] small{color:#BFE0E4}
+.hm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.hm>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+.hm label{grid-column:1/-1;font-weight:600;font-size:14.5px}.hm small{color:var(--soft);font-size:14px}
+.seg .slim{min-height:46px}
+.tag{font-style:normal;font-size:13px;font-weight:600;background:var(--tint);color:var(--deep);border-radius:7px;padding:3px 8px;margin-left:4px;vertical-align:1px}
+.cmpb{width:100%;margin-top:12px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;line-height:1.25}
+.cmp b{white-space:nowrap;font-size:15px}
+.cmp i{grid-column:1/-1;height:7px;border-radius:4px;background:#E3EDEE;overflow:hidden}
+.cmp u{display:block;height:100%;background:#5FA9B2;border-radius:4px}
+.cmp:hover{border-color:var(--ocean)}
+.cmp[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}.cmp[aria-pressed=true] u{background:#F2A68E}.cmp[aria-pressed=true] i{background:#2B5C6B}
+input[type=search]{appearance:none;-webkit-appearance:none}
+.mk.pop circle:nth-of-type(2){animation:pop .5s ease-out}
+@keyframes pop{0%{r:3px}60%{r:15px}100%{r:11px}}
+@media(prefers-reduced-motion:reduce){.mk.pop circle{animation:none!important}}
+@media(min-width:900px){.hm{grid-template-columns:repeat(5,minmax(0,1fr))}.hm>div{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){main:not(.single){grid-template-rows:auto 1fr}.side{grid-column:2;grid-row:1/span 2}.tools{grid-column:1}}
+.item .link{margin-right:8px;font-size:14.5px}.hm>div{align-content:start}
+.ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;align-items:end}.ds.one{grid-template-columns:minmax(0,220px)}
+.ds label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}.ds input{font-weight:700;text-align:center}
+.under b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -351,9 +379,10 @@ const PLUS='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><
 
 /* ---------- saved quotes ---------- */
 const clampMargin=v=>{v=Number(v);return isFinite(v)?Math.min(75,Math.max(0,Math.round(v))):SHEET_MARGIN};
-const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),job:"",notes:"",margin:SHEET_MARGIN,items:[],at:Date.now()});
-const clean=q=>{const b=blank();return {...b,id:q.id||b.id,job:String(q.job||""),notes:String(q.notes||""),margin:clampMargin(q.margin),items:Array.isArray(q.items)?q.items.filter(d=>d&&catOf(d.cat)).map(d=>({...newDraft(d.cat),...d})):[],at:q.at||b.at}};
-let all=[],Q,drafts={},editing=null,tried=false,picking=false,lines=false,storageOK=true;
+const SHOW={range:"Range",low:"Low",mid:"Middle",high:"High"};
+const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),job:"",notes:"",margin:SHEET_MARGIN,show:"range",m:{},items:[],at:Date.now()});
+const clean=q=>{const b=blank();return {...b,id:q.id||b.id,job:String(q.job||""),notes:String(q.notes||""),margin:clampMargin(q.margin),show:SHOW[q.show]?q.show:"range",m:q.m&&typeof q.m==="object"?q.m:{},items:Array.isArray(q.items)?q.items.filter(d=>d&&catOf(d.cat)).map(d=>({...newDraft(d.cat),...d})):[],at:q.at||b.at}};
+let all=[],Q,drafts={},editing=null,tried=false,picking=false,lines=false,storageOK=true,fresh=null;
 function newDraft(cat){return {cat,sys:null,opt:null,qty:"",ch:{},add:{}}}
 function load(){
  try{const s=JSON.parse(localStorage.getItem(KEY)),old=!s&&JSON.parse(localStorage.getItem(OLDKEY));
@@ -366,8 +395,48 @@ function save(touch=true){
  if(touch)Q.at=Date.now();
  try{localStorage.setItem(KEY,JSON.stringify({cur:Q.id,all}));storageOK=true}catch(e){storageOK=false}
 }
-const empty=q=>!q.items.length&&!q.job.trim()&&!q.notes.trim();
+const empty=q=>!q.items.length&&!q.job.trim()&&!q.notes.trim()&&!Object.values(q.m).some(Boolean);
+
+/* ---------- house measurements, shared by every service ---------- */
+const HOUSE=[["roof","Roof","squares"],["wall","Walls","squares"],["eave","Gutter line","ft"],["deck","Deck","sq ft"],["windows","Windows",""]];
+function houseKey(cat,s){
+ if(s.nobase&&cat!=="gutters")return null;
+ if(cat==="roofing")return ["roof",1];
+ if(cat==="siding"&&s.u==="sq")return ["wall",1];
+ if(cat==="gutters"||(cat==="soffit"&&s.u==="lf"))return ["eave",1];
+ if(cat==="decking"&&s.u==="sf")return ["deck",1];
+ if(cat==="windows")return ["windows",1];
+ if(cat==="painting")return s.id==="siding"||s.id==="masonry"?["wall",100]:s.id==="soffit"?["eave",1]:null;
+ return null;
+}
+function fromHouse(d,s){
+ const k=houseKey(d.cat,s);
+ if(k&&!num(d.qty)&&num(Q.m[k[0]])){d.qty=String(Math.round(num(Q.m[k[0]])*k[1]*100)/100);d.pre=1}
+ if(num(Q.m.stories)&&!d.ch.Stories){const c=(s.ch||[]).find(c=>c.t==="Stories");if(c)d.ch.Stories=c.items[Q.m.stories-1].n}
+}
+function learnHouse(d){
+ const s=resolve(d).s,k=houseKey(d.cat,s),c=(s.ch||[]).find(c=>c.t==="Stories");
+ if(k&&num(d.qty)&&!num(Q.m[k[0]]))Q.m[k[0]]=String(Math.round(num(d.qty)/k[1]*100)/100);
+ if(c&&d.ch.Stories&&!num(Q.m.stories))Q.m.stories=choiceIdx(d,c)+1;
+}
 function startNew(){const spare=all.find(q=>q!==Q&&empty(q));if(!empty(Q)){Q=spare||blank();if(!spare)all.unshift(Q)}drafts={};save()}
+
+/* ---------- downspouts, priced with the gutters ---------- */
+const FLOOR=10;   // starting height for each story, in feet
+const spouts=s=>s.a.filter(a=>a.own);
+const roundIncluded=(c,s)=>c.id==="gutters"&&s.id==="hr";
+function dsHeight(d,s){return num(d.ds?.h)||FLOOR*(storyIdx(d,s)+1)}
+function dsSync(d,s){const a=spouts(s).find(a=>a.n in d.add);if(a&&num(d.ds?.n))d.add[a.n]=String(Math.round(num(d.ds.n)*dsHeight(d,s)*100)/100)}
+const dsNeeded=(d,s)=>s.id==="k"&&!d.ds?.none&&!spouts(s).some(a=>a.n in d.add);
+function dsHTML(d,s,c){
+ const count=(id,v)=>`<div><label for="${id}">How many?</label><input id="${id}" type="number" inputmode="numeric" enterkeyhint="done" min="0" step="1" value="${esc(v??"")}" placeholder="0"></div>`;
+ if(roundIncluded(c,s))return `<section class="card" id="spouts"><h2>Downspouts</h2><p class="sub">4" round downspouts are included in the price.</p><div class="ds one">${count("dsn",d.ds?.n)}</div></section>`;
+ const list=spouts(s);if(!list.length)return "";
+ const on=list.filter(a=>a.n in d.add);
+ return `<section class="card" id="spouts"><h2>${s.nobase?"Downspouts":"What size downspouts?"}</h2><div class="list">${list.map(a=>btn("pick","spout",a.n,`<span>${esc(a.n)}</span><span class="pr num">${unitCash(a.p)}<small>${PER.lf}</small></span>`,on.includes(a))).join("")}${btn("pick","spout","","<span>No downspouts</span>",!on.length&&(!!d.ds?.none||!!s.nobase))}</div>
+ ${on.length>1?on.map(a=>`<div class="ds one"><div><label for="dt${list.indexOf(a)}">${esc(a.n)}, total feet</label><input id="dt${list.indexOf(a)}" data-addq="${esc(a.n)}" type="number" inputmode="decimal" min="0" step="any" value="${esc(d.add[a.n]??"")}"></div></div>`).join("")
+ :on.length?`<div class="ds">${count("dsn",d.ds?.n)}<div><label for="dsh">Feet each</label><input id="dsh" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" value="${esc(d.ds?.h??"")}" placeholder="${dsHeight(d,s)}"></div><div><label for="dst">Total feet</label><input id="dst" data-addq="${esc(on[0].n)}" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" value="${esc(d.add[on[0].n]??"")}"></div></div><p class="under"><span>Or type the total feet if you know it.</span><b data-lt="${esc(on[0].n)}"></b></p>`:""}</section>`;
+}
 
 /* ---------- the one calculator every service uses ---------- */
 function resolve(d){
@@ -384,6 +453,7 @@ function storyIdx(d,s){const ch=(s.ch||[]).find(c=>c.t==="Stories");return ch?ch
 function autoQty(a,s,q){return a.own?null:a.u===s.u?q:a.u==="sf"&&s.u==="sq"?q*100:null}
 const clash=(a,b)=>a!==b&&a.g&&b.g&&a.g.split(" ").some(g=>b.g.split(" ").includes(g));
 
+const fullName=(c,s,o)=>s.on?`${s.on}, ${o.n}`:c.id==="siding"&&s.id==="vinyl"?`Vinyl siding, ${o.n}`:o.n;
 function calc(d,margin=Q.margin){
  const r=resolve(d);
  if(!r||!r.o)return null;
@@ -394,21 +464,23 @@ function calc(d,margin=Q.margin){
   if(p){l.lo=Math.round(qty*p[0]*m);l.hi=Math.round(qty*p[1]*m);lo+=l.lo;hi+=l.hi}else l.tbd=true;
   L.push(l);
  };
- const mainName=s.on?`${s.on}, ${o.n}`:o.n;
+ const mainName=fullName(c,s,o);
  if(!s.nobase)push(mainName,q,s.u,o.tbd?null:o.tier?tierRate(o,q):pair(o.p),{main:1});
  for(const ch of s.ch||[]){
   const it=ch.items[choiceIdx(d,ch)],p=priceOf(it,oi,story);
   if(p[1]>0)push(ch.hide?`${ch.t}: ${it.n}`:it.n,q,s.u,p,{hide:ch.hide});
  }
+ if(roundIncluded(c,s))push('4" round downspouts',num(d.ds?.n),num(d.ds?.n)?"ea":null,[0,0],{inc:1});
  for(const a of s.a){
   if(!(a.n in d.add)||!allowed(a,oi))continue;
   if(a.tbd){push(a.n,1,null,null,{k:a.n});continue}
   const typed=d.add[a.n],auto=autoQty(a,s,q),qty=typed===""||typed==null?(auto||0):num(typed);
   if(!qty&&(auto===null||q||s.nobase||typed))missing.push(a.n);
-  push(a.n,qty,a.u,priceOf(a,oi,story),{hide:a.hide,off:a.off,k:a.n});
+  push(a.n,qty,a.u,priceOf(a,oi,story),{hide:a.hide,off:a.off,k:a.n,each:a.own&&num(d.ds?.n)?`${fmt(num(d.ds.n))} at ${fmt(dsHeight(d,s))} ft each`:""});
  }
  const warns=[],tbd=L.some(l=>l.tbd);
  if(s.check)warns.push(s.check);
+ if(dsNeeded(d,s)&&q)warns.push("Pick a downspout size, or No downspouts.");
  if(o.tier&&q>0&&q<o.tier[0][0])warns.push(`The sheet starts at ${o.tier[0][0]} boards. Check with management on smaller repairs.`);
  if(tbd)warns.push("Some work has no price on the sheet. Check with management.");
  if(L.some(l=>l.off))warns.push("Includes a price from the old app that isn't on the current price sheet.");
@@ -416,17 +488,75 @@ function calc(d,margin=Q.margin){
 }
 function totals(items,margin=Q.margin){
  let lo=0,hi=0,tbd=false,min=0;
- for(const d of items){const r=calc(d,margin);if(!r)continue;lo+=r.lo;hi+=r.hi;tbd=tbd||r.tbd;min=Math.max(min,r.c.min||0)}
+ for(const d of items){if(d.alt)continue;const r=calc(d,margin);if(!r)continue;lo+=r.lo;hi+=r.hi;tbd=tbd||r.tbd;min=Math.max(min,r.c.min||0)}
  return {lo,hi,tbd,min};
 }
 const smallJob=t=>t.lo>0&&t.lo<t.min?`Jobs under ${cash(t.min)}: confirm pricing with management.`:"";
 const totalText=t=>t.tbd?(t.hi?range(t.lo,t.hi)+" + TBD":"Price TBD"):range(t.lo,t.hi);
 const qtyText=l=>l.u?`${fmt(l.qty)} ${UNIT[l.u][l.qty===1?0:1]}`.trim():"";
-const label=l=>l.n+(l.u?` (${qtyText(l)})`:"");
+const label=l=>l.n+(l.u?` (${l.each?l.each+", ":""}${qtyText(l)})`:"");
+const money=l=>l.inc?"Included":range(l.lo,l.hi);
 const warnHTML=a=>a.map(x=>`<div class="warn">${esc(x)}</div>`).join("");
 
+/* What the customer sees: the full range, or one price inside it. */
+function faced(d){
+ const r=calc(d);if(!r||Q.show==="range")return r;
+ const f=l=>Q.show==="low"?l.lo:Q.show==="high"?l.hi:Math.round((l.lo+l.hi)/2);
+ let t=0;r.lines=r.lines.map(l=>{if(l.tbd)return l;const v=f(l);t+=v;return {...l,lo:v,hi:v}});r.lo=r.hi=t;return r;
+}
+function facedTotal(){let lo=0,hi=0,tbd=false;for(const d of Q.items){if(d.alt)continue;const r=faced(d);if(r){lo+=r.lo;hi+=r.hi;tbd=tbd||r.tbd}}return {lo,hi,tbd}}
+
+/* ---------- price lookup ---------- */
+const norm=t=>t.toLowerCase().replace(/[“”″]/g,'"').replace(/-/g,"").replace(/[^a-z0-9.\/"]+/g," ").trim();
+const INDEX=[];
+for(const c of CATS)for(const s of c.sys){
+ for(const o of s.nobase?[]:s.o)INDEX.push({cat:c.id,sys:s.id,opt:o.n,n:fullName(c,s,o),sub:s.n===o.n?c.n:`${c.n}, ${s.n}`,pr:o.tbd?"Ask management":o.tier?`from ${unitCash(o.tier[3][1])} per board`:priceTag(pair(o.p),s.u)});
+ for(const x of [...(s.ch||[]).filter(g=>!/Stories|Pitch/.test(g.t)).flatMap(g=>g.items.map(i=>({...i,u:s.u}))),...s.a]){
+  if(!x.tbd&&!x.st&&!x.po&&pair(x.p)[1]===0)continue;
+  const oi=x.only?x.only[0]:0,pr=x.tbd?"Ask management":(x.st||x.po?"from ":"+")+priceTag(priceOf(x,oi,0),x.u);
+  const same=INDEX.find(e=>e.cat===c.id&&e.n===x.n&&e.pr===pr);
+  if(same){if(!same.opt&&same.sys!==s.id)same.many=1}else INDEX.push({cat:c.id,sys:s.id,n:x.n,sub:`${c.n} extra, ${s.n}`,pr});
+ }
+}
+INDEX.forEach(e=>{e.key=norm(`${e.n} ${e.sub}`);if(e.many)e.sub=catOf(e.cat).n+" extra"});
+function resultsHTML(q){
+ const w=norm(q).split(" ").filter(Boolean);if(!w.length)return "";
+ const hit=INDEX.map((e,i)=>({e,i,s:w.every(x=>e.key.includes(x))?w.filter(x=>norm(e.n).includes(x)).length:-1})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s||a.i-b.i);
+ return hit.length?`<div class="list">${hit.slice(0,8).map(({e,i})=>btn("pick","found",i,`<span>${esc(e.n)}<small>${esc(e.sub)}</small></span><span class="pr num">${esc(e.pr)}</span>`)).join("")}</div>${hit.length>8?`<p class="sub" style="margin-top:8px">${hit.length-8} more. Add a word to narrow it down.</p>`:""}`:'<p class="sub" style="margin-top:10px">No match on the price sheet. Try a brand or material.</p>';
+}
+
+/* ---------- compare systems ---------- */
+function rivals(d){
+ const r=resolve(d);if(!r||!r.o||!num(d.qty)||!["roofing","siding","decking","windows"].includes(d.cat))return [];
+ const {c,s,oi}=r,out=[];
+ if(s.nobase||r.o.tbd||r.o.tier||s.id==="wrap")return [];
+ const metal=(s.ch||[]).find(x=>x.t==="Pitch"),pitch=c.id==="roofing"?(metal?choiceIdx(d,metal):oi):0;
+ if(c.id==="roofing"&&pitch>2)return [];
+ for(const x of c.sys){
+  if(x.u!==s.u||x.nobase||x.id==="wrap")continue;
+  x.o.forEach((o,i)=>{
+   if(o.tbd||o.tier)return;
+   const ch={};if(d.ch[wrap.t])ch[wrap.t]=d.ch[wrap.t];
+   const p=(x.ch||[]).find(g=>g.t==="Pitch");
+   if(c.id==="roofing"){if(p)ch.Pitch=p.items[pitch].n;else if(i!==pitch)return}
+   if(c.id==="windows"&&i!==oi)return;
+   const lines=x.id==="shingle"?x.ch[0]:null;
+   (lines?lines.items:[null]).forEach(li=>{
+    const dd={...newDraft(c.id),sys:x.id,opt:o.n,qty:d.qty,ch:{...ch,...(li?{[lines.t]:li.n}:{})}},t=calc(dd);
+    out.push({dd,lo:t.lo,hi:t.hi,n:li?li.n.replace("Upgrade to ","").replace(/ \(.*/,""):c.id==="roofing"?x.n:fullName(c,x,o),on:x.id===s.id&&o.n===r.o.n&&(!li||lines.items[choiceIdx(d,lines)]===li)});
+   });
+  });
+ }
+ return out.sort((a,b)=>a.lo-b.lo);
+}
+let R=[];
+function compareHTML(d){
+ R=rivals(d);const max=Math.max(...R.map(x=>x.hi)),s=resolve(d).s;
+ return `<h2 id="dlgt" style="font-size:20px">Compare for ${esc(qtyText({qty:num(d.qty),u:s.u}))}</h2><p class="sub">Before extras. Tap one to switch to it.</p><div class="list">${R.map((x,i)=>`<button type="button" class="cmp" data-act="swap" data-v="${i}" aria-pressed="${x.on}"><span>${esc(x.n)}</span><b>${range(x.lo,x.hi)}</b><i><u style="width:${Math.max(4,x.hi/max*100).toFixed(1)}%"></u></i></button>`).join("")}</div><div class="stack"><button class="alt" data-act="mclose">Close</button></div>`;
+}
+
 /* ---------- house ---------- */
-const mk=(id,x,y,on)=>`<g class="mk ${on?"on":""}" transform="translate(${x} ${y})" data-act="open" data-v="${id}" role="button" tabindex="0" aria-label="${esc(catOf(id).n)}${on?", in this quote":""}"><title>${esc(catOf(id).n)}</title><circle r="17" style="fill:transparent;stroke:none"/><circle r="11"/><path d="${on?"M-4.6 .4l3.2 3.2L4.8-3.6":"M0-4.8V4.8M-4.8 0H4.8"}"/></g>`;
+const mk=(id,x,y,on)=>`<g class="mk ${on?"on":""}${id===fresh?" pop":""}" transform="translate(${x} ${y})" data-act="open" data-v="${id}" role="button" tabindex="0" aria-label="${esc(catOf(id).n)}${on?", in this quote":""}"><title>${esc(catOf(id).n)}</title><circle r="17" style="fill:transparent;stroke:none"/><circle r="11"/><path d="${on?"M-4.6 .4l3.2 3.2L4.8-3.6":"M0-4.8V4.8M-4.8 0H4.8"}"/></g>`;
 function house(){
  const on=id=>Q.items.some(d=>d.cat===id),f=(id,a,b)=>on(id)?b:a;
  let marks="";
@@ -456,8 +586,8 @@ function house(){
 const page=()=>location.hash.slice(1);
 const view=()=>catOf(page());
 const date=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-const priceTag=(p,u)=>p[1]===0?"Included":`${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""} ${PER[u]}`;
-const btn=(cls,act,v,html,on)=>`<button type="button" class="${cls}" data-act="${act}" data-v="${esc(v)}"${on===undefined?"":` aria-pressed="${on}"`}>${html}</button>`;
+function priceTag(p,u){return p[1]===0?"Included":`${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""} ${PER[u]}`}
+function btn(cls,act,v,html,on){return `<button type="button" class="${cls}" data-act="${act}" data-v="${esc(v)}"${on===undefined?"":` aria-pressed="${on}"`}>${html}</button>`}
 
 function render(){
  const c=view(),p=page(),n=all.filter(q=>!empty(q)).length;
@@ -474,22 +604,28 @@ function homeBar(){$("bar").innerHTML=!page()&&Q.items.length?`<div class="bar">
 function homeHTML(){
  const t=totals(Q.items);
  const tiles=CATS.map(c=>{const its=Q.items.filter(d=>d.cat===c.id);
-  return btn("tile"+(its.length?" on":""),"open",c.id,`<span>${esc(c.n)}${its.length?`<small>${totalText(totals(its))}</small>`:""}</span><i>${its.length?CHECK:PLUS}</i>`)}).join("");
+  return btn("tile"+(its.length?" on":""),"open",c.id,`<span>${esc(c.n)}${its.length?`<small>${its.every(d=>d.alt)?"Optional":totalText(totals(its))}</small>`:""}</span><i>${its.length?CHECK:PLUS}</i>`)}).join("");
  const items=Q.items.map((d,i)=>{const r=calc(d);
   if(!r)return `<div class="item"><h3>${esc(catOf(d.cat).n)}</h3><p>This option is no longer on the price list. Remove it and add it again.</p>${btn("link","remove",i,"Remove")}</div>`;
-  const more=r.lines.length-1;
-  return `<div class="item"><h3><span>${esc(r.c.n)}</span><b>${totalText(r)}</b></h3><p>${esc(r.lines.length?label(r.lines[0]):r.name)}${more>0?`, plus ${more} more ${more===1?"line":"lines"}`:""}</p>
-   ${btn("link","edit",i,"Edit")}${btn("link","dup",i,"Duplicate")}${btn("link","remove",i,"Remove")}</div>`}).join("");
+  const sp=r.lines.slice(1).filter(l=>/downspouts/.test(l.n)),more=r.lines.length-1-sp.length;
+  return `<div class="item"><h3><span>${esc(r.c.n)}${d.alt?' <em class="tag">Optional</em>':""}</span><b>${totalText(r)}</b></h3><p>${esc(r.lines.length?label(r.lines[0]):r.name)}${sp.map(l=>", "+esc(label(l))).join("")}${more>0?`, plus ${more} more ${more===1?"line":"lines"}`:""}</p>
+   ${btn("link","edit",i,"Edit")}${btn("link","alt",i,d.alt?"Include in total":"Make optional")}${btn("link","dup",i,"Duplicate")}${btn("link","remove",i,"Remove")}</div>`}).join("");
  return `<div class="col">${house()}<div><h2 style="font-size:20px;margin-bottom:10px">${Q.items.length?"What else are we pricing?":"What are we pricing?"}</h2><div class="tiles">${tiles}</div></div></div>
  <div class="col side"><section class="card"><label class="f" for="job">Customer or address</label><input id="job" data-bind="job" value="${esc(Q.job)}" autocomplete="off" enterkeyhint="done" placeholder="Name this quote">
  ${storageOK?"":warnHTML(["This browser isn't saving quotes. Copy this one before you close the page."])}
- ${Q.items.length?`<div style="margin-top:10px">${items}</div><div class="tot"><span>Total</span><b id="qtot">${totalText(t)}</b></div><div id="qwarn">${warnHTML([smallJob(t)].filter(Boolean))}</div>
+ ${Q.items.length?`<div style="margin-top:10px">${items}</div><div class="tot"><span>Total</span><b id="qtot">${totalText(t)}</b></div>${optLine()}<div id="qwarn">${warnHTML([smallJob(t)].filter(Boolean))}</div>
  <div class="stack"><button class="cta desk" data-act="review">Send quote</button></div>
  <details ${Q.margin!==SHEET_MARGIN?"open":""}><summary>Margin: <span id="mval">${Q.margin}%</span></summary><input type="range" id="margin" min="0" max="75" step="1" value="${Q.margin}" aria-label="Margin percent"><p class="sub">Price sheet is at ${SHEET_MARGIN}%. Customers never see this.</p>${Q.margin!==SHEET_MARGIN?btn("link","resetmargin","",`Back to ${SHEET_MARGIN}%`):""}</details>
  <details ${Q.notes?"open":""}><summary>Notes for the customer</summary><textarea id="notes" data-bind="notes" rows="3" aria-label="Notes for the customer">${esc(Q.notes)}</textarea></details>`
  :`<p class="sub" style="margin-top:12px">Tap a part of the house to add it. The total builds as you go.</p>`}
- ${empty(Q)?"":btn("link","new","","Start a new quote")}</section></div>`;
+ ${empty(Q)?"":btn("link","new","","Start a new quote")}</section></div>
+ <div class="col tools"><section class="card"><label class="f" for="find">Look up any price</label><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Artisan, Kynar or T-Rex"><div id="found"></div></section>
+ <section class="card"><h2>House measurements</h2><p class="sub">Fill in what you know once. Each service starts with these numbers.</p>
+ <div class="hm">${HOUSE.map(([k,n,u])=>`<div><label for="h_${k}">${n}</label><input id="h_${k}" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" data-h="${k}" value="${esc(Q.m[k]??"")}" placeholder="0">${u?`<small>${u}</small>`:""}</div>`).join("")}</div>
+ <p style="font-weight:600;font-size:14.5px;margin-top:14px">Stories</p><div class="seg" style="margin-top:6px">${[1,2,3].map(i=>btn("slim","stories",i,i,num(Q.m.stories)===i)).join("")}</div></section></div>`;
 }
+
+const optLine=()=>{const n=Q.items.filter(d=>d.alt).length;return n?`<p class="sub">${n} optional ${n===1?"service is":"services are"} not in the total.</p>`:""};
 
 function cfgHTML(c){
  const d=drafts[c.id]||(drafts[c.id]=newDraft(c.id)),r=resolve(d),s=r&&r.s,o=r&&r.o,oi=r?r.oi:-1,q=num(d.qty);
@@ -506,14 +642,15 @@ function cfgHTML(c){
  if(o&&!picking){
   const story=storyIdx(d,s),canMeasure=["sq","sf","lf"].includes(s.u);
   h+=`<section class="card"><h2><label for="qty">${QLABEL[s.u]}</label></h2><div class="qty"><button class="st" data-act="step" data-v="-1" aria-label="One less">−</button><input id="qty" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" value="${esc(d.qty)}" placeholder="0"><button class="st" data-act="step" data-v="1" aria-label="One more">+</button></div>
-   <div class="under"><span id="qhint"></span>${canMeasure?btn("link","measure","",s.u==="lf"?"Add up lengths":"Work it out from measurements"):""}</div></section>`;
+   <div class="under"><span id="qhint"></span>${canMeasure?btn("link","measure","",s.u==="lf"?"Add up lengths":"Work it out from measurements"):""}</div>${rivals({...d,qty:"1"}).length>1?'<button class="alt cmpb" data-act="compare">Compare systems at this size</button>':""}</section>`;
   for(const ch of s.ch||[]){const ix=choiceIdx(d,ch),short=ch.items.length===3&&ch.items.every(x=>x.n.length<16);
    const tag=x=>{const p=priceOf(x,oi,story);return p[1]?`+${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""}`:""};
    h+=`<section class="card"><h2>${ch.t==="Stories"?"How many stories?":ch.t==="Pitch"?"How steep is the roof?":esc(ch.t)}</h2>${short
     ?`<div class="seg">${ch.items.map((x,i)=>btn("","ch",ch.t+"|"+x.n,`${esc(x.n)}<small>${tag(x)?tag(x)+" "+PER[s.u]:s.nobase?"":"Included"}</small>`,i===ix)).join("")}</div>`
     :`<div class="list">${ch.items.map((x,i)=>btn("pick","ch",ch.t+"|"+x.n,`<span>${esc(x.n)}</span><span class="pr num">${tag(x)?`${tag(x)}<small>${PER[s.u]}</small>`:x.n==="None"?"":"<small>Included</small>"}</span>`,i===ix)).join("")}</div>`}</section>`}
+  h+=dsHTML(d,s,c);
   const groups=new Map();
-  for(const a of s.a.filter(a=>allowed(a,oi))){const t=a.g?GROUP[a.g.split(" ")[0]]:"";groups.set(t,[...(groups.get(t)||[]),a])}
+  for(const a of s.a.filter(a=>allowed(a,oi)&&!a.own)){const t=a.g?GROUP[a.g.split(" ")[0]]:"";groups.set(t,[...(groups.get(t)||[]),a])}
   const one=l=>l.length>1&&l.every((a,i)=>l.every((b,j)=>i===j||clash(a,b)));
   const row=(a,radio)=>{const on=a.n in d.add,p=priceOf(a,oi,story),id="q"+s.a.indexOf(a);
    return `<div class="ad ${on?"on":""}"><button type="button" data-act="add" data-v="${esc(a.n)}" aria-pressed="${on}"><i class="${radio?"r":""}">${CHECK}</i><span>${esc(a.n)}<small>${p?(s.nobase?"":"+")+priceTag(p,a.u):"Check with management"}${a.off?". Not on the current price sheet":""}</small></span></button>${on&&!a.tbd?`<div class="aq"><input type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" id="${id}" data-addq="${esc(a.n)}" value="${esc(d.add[a.n]??"")}" aria-label="Quantity for ${esc(a.n)}"><label for="${id}">${esc(a.q||UNIT[a.u][1])}</label><b data-lt="${esc(a.n)}"></b></div>`:""}</div>`};
@@ -531,35 +668,40 @@ function live(){
   const t=totals([...Q.items.filter((x,i)=>i!==editing?.i),d]),w=[...r.warns],sm=smallJob(t);
   if(sm&&r.lo)w.push(sm);
   for(const ch of r.s.ch||[])if(ch.remind&&choiceIdx(d,ch)===0&&num(d.qty))w.push(ch.remind);
-  h=r.lines.map(l=>`<div class="row"><span>${esc(label(l))}</span><span>${l.tbd?"TBD":range(l.lo,l.hi)}</span></div>`).join("")+`<div class="tot"><span>${Q.margin!==SHEET_MARGIN?`Total at ${Q.margin}% margin`:"Total"}</span><b>${totalText(r)}</b></div>`+warnHTML(w);
+  h=r.lines.map(l=>`<div class="row"><span>${esc(label(l))}</span><span>${l.tbd?"TBD":money(l)}</span></div>`).join("")+`<div class="tot"><span>${Q.margin!==SHEET_MARGIN?`Total at ${Q.margin}% margin`:"Total"}</span><b>${totalText(r)}</b></div>`+warnHTML(w);
  }
  $("est").innerHTML=h;
  $("bar").innerHTML=r&&!picking?`<div class="bar"><div><small>${esc(r.name)}</small><b>${totalText(r)}</b></div><button class="cta" data-act="commit">${editing?"Save":"Add to quote"}</button></div>`:"";
  if(!r||picking)return;
  const q=num(d.qty),u=res.s.u;
- $("qhint").textContent=u==="sq"?(q?`squares, or ${fmt(q*100)} sq ft`:"1 square is 100 sq ft"):u==="lf"?"feet":UNIT[u][1];
+ $("qhint").textContent=d.pre?"From your house measurements":(u==="sq"?(q?`squares, or ${fmt(q*100)} sq ft`:"1 square is 100 sq ft"):u==="lf"?"feet":UNIT[u][1]);
  $("qty").classList.toggle("miss",tried&&!res.s.nobase&&r.needQty);
  document.querySelectorAll("[data-addq]").forEach(el=>{const a=res.s.a.find(x=>x.n===el.dataset.addq),auto=autoQty(a,res.s,q);el.placeholder=auto?fmt(auto):"0";el.classList.toggle("miss",tried&&r.missing.includes(a.n))});
  document.querySelectorAll("[data-lt]").forEach(el=>{const l=r.lines.find(x=>x.k===el.dataset.lt);el.textContent=l&&l.hi?range(l.lo,l.hi):""});
 }
 
+const paperItem=d=>{const r=faced(d);return r?`<section><h3><span>${esc(r.c.n)}</span><b>${totalText(r).replace("TBD","to be confirmed")}</b></h3><ul>${r.lines.filter(l=>lines||!l.hide).map(l=>`<li><span>${esc(label(l))}</span>${lines||l.tbd?`<span>${l.tbd?"To be confirmed":money(l)}</span>`:""}</li>`).join("")}</ul></section>`:""};
 function reviewHTML(){
- const t=totals(Q.items),w=[smallJob(t)].filter(Boolean);
+ const t=totals(Q.items),ft=facedTotal(),w=[smallJob(t)].filter(Boolean);
  if(!Q.items.length)return '<section class="card"><h2>Nothing to send yet</h2><p class="sub">Add a service first.</p><div class="stack"><button class="cta" data-act="home">Add a service</button></div></section>';
  if(t.tbd)w.push("Some work still needs a price. Check with management before you send this.");
- return `<div class="col"><div class="noprint">${warnHTML(w)}<button class="sw" role="switch" aria-checked="${lines}" data-act="lines" style="margin-top:8px"><i></i>Show a price for every line</button></div>
+ return `<div class="col"><div class="noprint">${warnHTML(w)}<button class="sw" role="switch" aria-checked="${lines}" data-act="lines" style="margin-top:8px"><i></i>Show a price for every line</button><p style="font-weight:600;margin-top:8px">Price to show</p><div class="seg" style="margin-top:6px">${Object.entries(SHOW).map(([k,n])=>btn("slim","show",k,n,Q.show===k)).join("")}</div></div>
  <article class="paper"><h2>Transform Charleston</h2><div class="meta"><span>${esc(Q.job||"Exterior estimate")}</span><span>${date(Date.now())}</span></div>
- ${Q.items.map(d=>{const r=calc(d);return r?`<section><h3><span>${esc(r.c.n)}</span><b>${totalText(r).replace("TBD","to be confirmed")}</b></h3><ul>${r.lines.filter(l=>lines||!l.hide).map(l=>`<li><span>${esc(label(l))}</span>${lines||l.tbd?`<span>${l.tbd?"To be confirmed":range(l.lo,l.hi)}</span>`:""}</li>`).join("")}</ul></section>`:""}).join("")}
- <div class="tot"><span>Total</span><b>${totalText(t).replace(" + TBD","")}</b></div>${t.tbd&&t.hi?'<p class="fine">Plus items to be confirmed.</p>':""}${Q.notes.trim()?`<p style="margin-top:14px;white-space:pre-wrap">${esc(Q.notes.trim())}</p>`:""}<p class="fine">${FINE}</p></article>
+ ${Q.items.filter(d=>!d.alt).map(paperItem).join("")}
+ ${Q.items.some(d=>!d.alt)?`<div class="tot"><span>Total</span><b>${totalText(ft).replace(" + TBD","").replace("TBD","to be confirmed")}</b></div>`:""}${ft.tbd&&ft.hi?'<p class="fine">Plus items to be confirmed.</p>':""}
+ ${Q.items.some(d=>d.alt)?`<h2 style="font-size:19px;margin:24px 0 10px">Optional, not in the total</h2>${Q.items.filter(d=>d.alt).map(paperItem).join("")}`:""}
+ ${Q.notes.trim()?`<p style="margin-top:14px;white-space:pre-wrap">${esc(Q.notes.trim())}</p>`:""}<p class="fine">${FINE}</p></article>
  <div class="stack noprint">${navigator.share?'<button class="cta" data-act="share">Text or email it</button><button class="alt" data-act="copy">Copy</button>':'<button class="cta" data-act="copy">Copy quote</button>'}<button class="alt" data-act="print">Print or save as PDF</button></div></div>`;
 }
 function quoteText(){
  const out=["Transform Charleston",Q.job.trim()||"Exterior estimate",""];
- for(const d of Q.items){const r=calc(d);if(!r)continue;
+ const put=d=>{const r=faced(d);if(!r)return;
   out.push(`${r.c.n}: ${totalText(r)}`);
-  for(const l of r.lines){if(!lines&&l.hide)continue;out.push(`- ${label(l)}${l.tbd?": price to be confirmed":lines?": "+range(l.lo,l.hi):""}`)}
-  out.push("")}
- out.push(`Total: ${totalText(totals(Q.items))}`);
+  for(const l of r.lines){if(!lines&&l.hide)continue;out.push(`- ${label(l)}${l.tbd?": price to be confirmed":lines?": "+money(l):""}`)}
+  out.push("")};
+ const main=Q.items.filter(d=>!d.alt),opt=Q.items.filter(d=>d.alt);
+ main.forEach(put);if(main.length)out.push(`Total: ${totalText(facedTotal())}`);
+ if(opt.length){out.push(...(main.length?[""]:[]),"Optional, not in the total:","");opt.forEach(put);out.pop()}
  if(Q.notes.trim())out.push("",Q.notes.trim());
  out.push("",FINE);
  return out.join("\n").replace(/–/g,"-").replace(/ \+ TBD/g," plus items to be confirmed").replace(/Price TBD/g,"Price to be confirmed");
@@ -603,28 +745,47 @@ const ACT={
  open(v){editing=null;tried=false;picking=!(drafts[v]&&drafts[v].opt);go(v)},
  sys(v){const c=view(),old=draft();if(old.sys!==v){
    const s=c.sys.find(x=>x.id===v),os=c.sys.find(x=>x.id===old.sys),d=drafts[c.id]=newDraft(c.id);
-   if(os&&os.u===s.u)d.qty=old.qty;d.sys=v;if(s.o.length===1){d.opt=s.o[0].n;afterPick(d);return}}
+   if(os&&os.u===s.u)d.qty=old.qty;d.sys=v;fromHouse(d,s);if(s.o.length===1){d.opt=s.o[0].n;afterPick(d);return}}
   else if(old.opt){const s=resolve(old).s;if(s.o.length===1){afterPick(old);return}}
   redraw(sel("sys",v));$("opts")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},
  opt(v){const d=draft();d.opt=v;const r=resolve(d);for(const a of r.s.a)if(a.n in d.add&&!allowed(a,r.oi))delete d.add[a.n];afterPick(d)},
  change(){picking=true;render();scrollTo(0,0)},
- step(v){const d=draft();d.qty=String(Math.max(0,Math.round((num(d.qty)+Number(v))*100)/100)||"");$("qty").value=d.qty;live()},
- ch(v){const [t,n]=v.split("|");draft().ch[t]=n;redraw(sel("ch",v))},
+ step(v){const d=draft();delete d.pre;d.qty=String(Math.max(0,Math.round((num(d.qty)+Number(v))*100)/100)||"");$("qty").value=d.qty;live()},
+ ch(v){const [t,n]=v.split("|");const d=draft();d.ch[t]=n;dsSync(d,resolve(d).s);redraw(sel("ch",v))},
  add(v){const d=draft(),s=resolve(d).s,a=s.a.find(x=>x.n===v);let f=null;
   if(v in d.add)delete d.add[v];
   else{for(const b of s.a)if(b.n in d.add&&clash(a,b)){if(b.u===a.u)d.add[v]=d.add[b.n];delete d.add[b.n]}
-   d.add[v]??=a.u==="ea"?"1":"";
+   d.add[v]??=a.u==="ea"?(a.q==="windows and doors"&&num(Q.m.windows)?String(Q.m.windows):"1"):"";
    if(!a.tbd&&!d.add[v]&&autoQty(a,s,1)===null)f="#q"+s.a.indexOf(a)}
   redraw(f||sel("add",v))},
+ spout(v){const d=draft(),s=resolve(d).s,was=spouts(s).filter(a=>a.n in d.add);const keep=was.length===1?d.add[was[0].n]:"";
+  was.forEach(a=>delete d.add[a.n]);d.ds={...d.ds};delete d.ds.none;
+  if(v){d.add[v]=keep;dsSync(d,s)}else d.ds={none:1};
+  redraw(v&&!num(d.add[v])?"#dsn":sel("spout",v))},
  commit(){const c=view(),d=draft(),r=calc(d);tried=true;
   if(!r){toast("Pick a system first.");return}
   if(r.needQty){live();toast(r.s.nobase?"Choose the work needed first.":"Enter the size first.");if(!r.s.nobase){scrollTo(0,0);$("qty").focus()}return}
   if(r.missing.length){live();toast(`How much? ${r.missing[0]}`);document.querySelector("[data-addq].miss")?.focus();return}
-  const was=editing,item=copyOf(d);if(was)Q.items[was.i]=item;else Q.items.push(item);
-  editing=null;tried=false;delete drafts[c.id];save();go("");toast(was?"Changes saved.":`${c.n} added.`)},
+  if(dsNeeded(d,r.s)){live();toast("Pick a downspout size, or No downspouts.");$("spouts").scrollIntoView({block:"center"});return}
+  const was=editing,item=copyOf(d);delete item.pre;learnHouse(item);fresh=was?null:c.id;if(was)Q.items[was.i]=item;else Q.items.push(item);
+  editing=null;tried=false;delete drafts[c.id];save();go("");setTimeout(()=>fresh=null,600);toast(was?"Changes saved.":`${c.n} added.`)},
  resetcfg(){const id=view().id;drafts[id]=newDraft(id);tried=false;picking=true;render();scrollTo(0,0)},
  edit(v){const i=+v,d=copyOf(Q.items[i]);drafts[d.cat]=d;editing={i,cat:d.cat};tried=false;picking=false;go(d.cat)},
  dup(v){Q.items.splice(+v+1,0,copyOf(Q.items[+v]));save();redraw();toast("Service duplicated.")},
+ alt(v){const d=Q.items[+v];if(d.alt)delete d.alt;else d.alt=1;save();redraw(sel("alt",v))},
+ stories(v){Q.m.stories=num(Q.m.stories)===+v?"":+v;save();redraw(sel("stories",v))},
+ show(v){Q.show=v;save();redraw(sel("show",v))},
+ found(v){const e=INDEX[+v],s=catOf(e.cat).sys.find(x=>x.id===e.sys),d=newDraft(e.cat);
+  editing=null;tried=false;if(e.opt||!e.many){d.sys=e.sys;if(e.opt)d.opt=e.opt;else if(s.o.length===1)d.opt=s.o[0].n;fromHouse(d,s)}
+  drafts[e.cat]=d;picking=!d.opt;go(e.cat)},
+ compare(){const d=draft();if(!num(d.qty)){tried=true;live();toast("Enter the size first.");$("qty").focus();return}
+  $("dlg").innerHTML=compareHTML(d);$("dlg").showModal();$("dlg").scrollTop=0},
+ swap(v){const c=view(),old=draft(),x=R[+v],d=x.dd,r=resolve(d);
+  if(!x.on){if(old.sys===d.sys)d.ch={...old.ch,...d.ch};if(old.alt)d.alt=1;
+   for(const a of r.s.a)if(a.n in old.add&&allowed(a,r.oi))d.add[a.n]=old.add[a.n];
+   const lost=Object.keys(old.add).filter(n=>!(n in d.add)).length;drafts[c.id]=d;
+   if(lost)toast(`${lost} ${lost===1?"extra doesn't":"extras don't"} apply here and came off.`)}
+  $("dlg").close();render();scrollTo(0,0)},
  remove(v){withUndo("Service removed.",()=>Q.items.splice(+v,1))},
  new(){const had=!empty(Q);startNew();go("");toast(had?"New quote. The last one is under Saved.":"New quote started.")},
  load(v){Q=all.find(q=>q.id===v);drafts={};save(false);go("")},
@@ -639,7 +800,7 @@ const ACT={
  madd(){M.rows.push(["",""]);measureHTML();$(`m${M.rows.length-1}a`).focus()},
  mdel(v){M.rows.splice(+v,1);if(!M.rows.length)M.rows=[["",""]];measureHTML()},
  mwaste(v){M.waste=+v;measureHTML();document.querySelector(sel("mwaste",v)).focus()},
- muse(){const v=mValue();if(!v){$("m0a").focus();return}draft().qty=String(v);$("dlg").close();redraw()},
+ muse(){const v=mValue();if(!v){$("m0a").focus();return}delete draft().pre;draft().qty=String(v);$("dlg").close();redraw()},
  mclose(){$("dlg").close()}
 };
 /* Copies inside the tap itself, which iPhone Safari requires. */
@@ -657,16 +818,23 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("input",e=>{const el=e.target;
  if(el.dataset.bind){Q[el.dataset.bind]=el.value;save();return}
+ if(el.id==="find"){$("found").innerHTML=resultsHTML(el.value);return}
+ if(el.dataset.h){Q.m[el.dataset.h]=el.value;save();return}
  if(el.dataset.m){const [i,k]=el.dataset.m.split("|");M.rows[i][k]=el.value;mTotal();return}
  if(el.id==="margin"){Q.margin=clampMargin(el.value);save();const t=totals(Q.items);$("mval").textContent=Q.margin+"%";$("qtot").textContent=totalText(t);$("qwarn").innerHTML=warnHTML([smallJob(t)].filter(Boolean));homeBar();return}
  if(!view())return;const d=draft();
- if(el.id==="qty"){d.qty=el.value;live()}else if(el.dataset.addq){d.add[el.dataset.addq]=el.value;live()}
+ if(el.id==="dsn"||el.id==="dsh"){const s=resolve(d).s;d.ds={...d.ds,[el.id==="dsn"?"n":"h"]:el.value};dsSync(d,s);
+  const a=spouts(s).find(a=>a.n in d.add);if(a){if(!num(d.ds.n)&&el.id==="dsn")d.add[a.n]="";$("dst").value=d.add[a.n]}live();return}
+ if(el.id==="dst"&&d.ds){d.ds={};$("dsn").value="";$("dsh").value=""}
+ if(el.id==="qty"){d.qty=el.value;delete d.pre;live()}else if(el.dataset.addq){d.add[el.dataset.addq]=el.value;live()}
 });
 document.addEventListener("change",e=>{if(e.target.id==="margin")redraw("#margin")});
 /* Scrolling over a focused number box should move the page, not the number. */
 document.addEventListener("wheel",()=>{const a=document.activeElement;if(a&&a.type==="number")a.blur()},{passive:true});
 addEventListener("hashchange",()=>{const c=view();if(editing&&(!c||c.id!==editing.cat)){delete drafts[editing.cat];editing=null}if(c&&!(drafts[c.id]&&drafts[c.id].opt))picking=true;if($("dlg").open)$("dlg").close();render();scrollTo(0,0)});
 load();if(view())picking=true;render();
+/* Keeps the app working with no signal once it has been opened online. */
+if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
