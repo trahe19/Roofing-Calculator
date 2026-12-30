@@ -5,93 +5,161 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073B4C">
 <meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quick Quote">
 <title>Quick Quote</title>
 <style>
-:root{--ocean:#0F6B78;--dark:#084C5A;--deep:#073B4C;--light:#E6F4F5;--mid:#B9DDE2;--ink:#18343B;--muted:#566E74;--line:#D5E3E6;--bg:#F2F7F7;--card:#fff;--warn:#7A4B00;--warnbg:#FFF4DC;--warnline:#EBCF94}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{color-scheme:light;--deep:#073B4C;--ocean:#0F6B78;--tint:#DDF0F1;--ink:#12303A;--soft:#4C666E;--line:#CFDFE2;--bg:#EDF5F5;--coral:#C8431F;--coral2:#A93515;--warn:#6E4300;--warnbg:#FFEFCB}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding:80px 0 120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #E2A33B;outline-offset:2px}
-header{background:linear-gradient(120deg,var(--deep),var(--ocean));color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
-.hin{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:44px}
-.hin h1{font-size:22px;line-height:1.15;margin:0}
-.hin p{margin:2px 0 0;font-size:13px;color:#D3EAED}
-.back{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:22px;line-height:1}
-main{max-width:1040px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-main.cfg{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-.col{display:grid;gap:16px;align-content:start;min-width:0}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-h2{font-size:17px;margin:0 0 12px;color:var(--dark)}
-.hint{font-size:14px;color:var(--muted);margin:-6px 0 12px}
-.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.opts.short{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
-.o{display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;min-height:50px;font-weight:600;font-size:15px;overflow-wrap:anywhere}
-.o small,.a small{font-weight:500;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.o[aria-pressed=true]{background:var(--light);border-color:var(--ocean);box-shadow:inset 0 0 0 1px var(--ocean);color:var(--deep)}
-.o:hover{border-color:var(--ocean)}
-.alist{display:grid;gap:8px}
-.a{border:1.5px solid var(--line);border-radius:11px;background:#fff}
-.a.on{background:var(--light);border-color:var(--ocean)}
-.a>button{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:10px 12px;min-height:50px;font-size:15px;font-weight:600;border-radius:11px}
-.a .tx{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
-.box{flex:none;width:22px;height:22px;border:2px solid #8FB3B9;border-radius:6px;background:#fff;display:grid;place-items:center;color:#fff;font-size:14px;line-height:1}
-.on .box{background:var(--ocean);border-color:var(--ocean)}
-.aq{display:flex;align-items:center;gap:8px;padding:0 12px 12px 46px;font-size:14px;color:var(--muted);flex-wrap:wrap}
-.aq input{width:110px}
-input,textarea{width:100%;background:#fff;border:1.5px solid #A9C3C8;border-radius:10px;padding:10px 12px;font-size:17px;min-height:46px}
-input.miss{border-color:#B4452F}
-label.f{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.big input{width:170px;font-size:24px;font-weight:700}
-.big span{color:var(--muted)}
-.svc{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.svc button{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:64px;padding:12px;text-align:left;font-weight:700;color:var(--deep)}
-.svc button:hover{border-color:var(--ocean);background:var(--light)}
-.row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:14.5px}
-.row>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.row+.row{border-top:1px solid #EAF1F2}
-.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--mid);margin-top:10px;padding-top:12px;font-weight:700}
-.tot b{font-size:25px;color:var(--dark);font-variant-numeric:tabular-nums;white-space:nowrap}
-.p{background:var(--ocean);color:#fff;border:0;border-radius:11px;min-height:50px;padding:10px 18px;font-weight:700}
-.p:hover{background:var(--dark)}
-.s{background:#fff;border:1.5px solid var(--mid);color:var(--dark);border-radius:11px;min-height:46px;padding:9px 14px;font-weight:600}
-.s:hover{background:var(--light)}
-.t{background:none;border:0;color:var(--ocean);font-weight:600;font-size:14.5px;min-height:44px;padding:4px 10px 4px 0;text-decoration:underline;text-underline-offset:3px}
-.btns{display:grid;gap:8px;margin-top:14px}
-.warn{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:10px}
-.item{border-top:1px solid var(--line);padding:12px 0 4px}
-.item:first-child{border-top:0;padding-top:0}
-.item h3{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:16px;flex-wrap:wrap}
-.item h3 span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
-.item p{margin:4px 0 0;font-size:14px;color:var(--muted)}
-.empty{color:var(--muted);margin:0}
-details{border-top:1px solid var(--line);margin-top:14px}
-summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:15px}
-input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--ocean)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--mid);box-shadow:0 -4px 18px rgba(7,59,76,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
-.bar div{font-size:13px;color:var(--muted);min-width:0}
-.bar b{display:block;font-size:20px;color:var(--dark);font-variant-numeric:tabular-nums}
-.bar .p{flex:none}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;border-radius:11px;padding:6px 8px 6px 16px;display:none;align-items:center;gap:10px;z-index:9;max-width:calc(100vw - 32px);font-size:15px;min-height:48px}
-#toast.show{display:flex}
-#toast button{background:none;border:0;color:#A5E3EA;font-weight:700;min-height:44px;padding:0 10px}
-#toast span{padding-right:8px}
-.deskadd{display:none}
-@media(min-width:860px){
- main{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);align-items:start}
- main.cfg{padding-bottom:40px}
- .side{position:sticky;top:16px}
- .bar{display:none}.deskadd{display:block;width:100%}
- #toast{bottom:28px}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #F0A53A;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num,b,strong{font-variant-numeric:tabular-nums}
+header{background:var(--deep);color:#fff;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:4}
+.hin{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;min-height:60px}
+.hin h1{font-size:21px;font-weight:700;line-height:1.15;flex:1}
+.hin h1 small{display:block;font-size:13px;font-weight:500;color:#BFE0E4}
+.hb{min-height:44px;min-width:44px;border-radius:12px;padding:0 14px;font-weight:600;font-size:15px;background:rgba(255,255,255,.13);display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none}
+.hb:hover{background:rgba(255,255,255,.22)}
+main{max-width:1180px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.col{display:grid;gap:16px;align-content:start}
+.card{background:#fff;border-radius:18px;padding:18px}
+.card h2{font-size:18px;line-height:1.25;font-weight:700}
+.sub{color:var(--soft);font-size:14.5px;margin-top:3px}
+/* house */
+.scene{margin:-16px -16px 0;overflow:hidden;background:#BFE3E8}
+.scene svg{display:block;width:100%;height:auto}
+.part{cursor:pointer}.mk{outline:none}
+.part *{transition:fill .35s}
+.mk{cursor:pointer}.mk circle{fill:#fff;stroke:var(--deep);stroke-width:1.6}
+.mk path{stroke:var(--deep);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mk.on circle{fill:var(--coral);stroke:#fff}.mk.on path{stroke:#fff}
+.mk:hover circle{fill:#FFE4B8}.mk.on:hover circle{fill:var(--coral2)}
+.mk:focus-visible circle{stroke:#F0A53A;stroke-width:4}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:#fff;border-radius:14px;min-height:66px;padding:11px 12px 11px 14px;display:flex;align-items:center;gap:6px;font-weight:700;line-height:1.2}
+.tile span{flex:1}.tile small{display:block;font-weight:500;color:var(--soft);font-size:13.5px;margin-top:2px}
+.tile i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--ocean);display:grid;place-items:center}
+.tile.on i{background:var(--coral);color:#fff}
+.tile:last-child{grid-column:span 2}
+.tile:hover{box-shadow:0 0 0 2px var(--ocean)}
+/* fields */
+label.f{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+input,textarea{width:100%;background:#fff;border:1.5px solid #8FB0B6;border-radius:12px;padding:10px 13px;font-size:17px;min-height:50px}
+input:focus,textarea:focus{border-color:var(--ocean);outline:3px solid #A9DCE0;outline-offset:0}
+input::placeholder,textarea::placeholder{color:#6F888E}
+input.miss{border-color:var(--coral);background:#FFF4F0}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--ocean);background:none}
+/* choosing */
+.chips{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.chip{border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;min-height:54px;font-weight:600;line-height:1.25}
+.chip:hover,.pick:hover{border-color:var(--ocean)}
+[aria-pressed=true].chip,[aria-pressed=true].pick{background:var(--deep);border-color:var(--deep);color:#fff}
+.list{display:grid;gap:8px;margin-top:14px}
+.pick{border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:56px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:600;line-height:1.25;width:100%}
+.pick span:first-child{flex:1}
+.pick .pr{flex:none;white-space:nowrap;text-align:right;font-weight:600;font-size:15px}
+.pick .pr small,.sumsys small{display:block;font-weight:500;font-size:13.5px;color:var(--soft)}
+[aria-pressed=true] .pr small{color:#BFE0E4}
+.sumsys{display:flex;gap:12px;align-items:center}
+.sumsys div{flex:1}
+.link{color:var(--ocean);font-weight:700;min-height:44px;padding:0 4px;margin-left:-4px;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.link:hover{color:var(--deep)}
+.qty{display:flex;gap:8px;align-items:center;margin-top:12px}
+.qty input{font-size:28px;font-weight:700;text-align:center;min-height:62px;flex:1;max-width:240px}
+.st{flex:none;width:54px;height:62px;border-radius:12px;background:var(--tint);color:var(--deep);font-size:26px;font-weight:600;text-align:center}
+.st:hover{background:#C6E4E6}
+.under{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--tint);border-radius:13px;padding:4px;margin-top:12px}
+.seg button{border-radius:10px;min-height:56px;padding:6px 4px;text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+.seg small{display:block;font-weight:500;font-size:13px;color:var(--soft);margin-top:2px}
+.seg [aria-pressed=true]{background:var(--deep);color:#fff}.seg [aria-pressed=true] small{color:#BFE0E4}
+.grp{margin-top:18px}.grp h3{font-size:15px;font-weight:700;color:var(--soft)}.grp .list{margin-top:8px}
+.ad{border:1.5px solid var(--line);border-radius:12px}
+.ad.on{border-color:var(--ocean);background:var(--tint)}
+.ad>button{display:flex;gap:12px;align-items:center;width:100%;padding:11px 14px;min-height:56px;font-weight:600;line-height:1.25;border-radius:12px}
+.ad>button span{flex:1}.ad small{display:block;font-weight:500;color:var(--soft);font-size:14px;margin-top:2px}
+.ad i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #8FB0B6;display:grid;place-items:center;background:#fff;color:transparent}
+.ad i.r{border-radius:50%}
+.ad.on i{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.aq{display:flex;gap:8px;align-items:center;padding:0 14px 12px 52px;font-size:15px;color:var(--soft)}
+.aq input{width:104px;text-align:center;font-weight:700}
+.aq b{margin-left:auto;color:var(--ink)}
+/* estimate and quote */
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:15px;border-top:1px solid #E3EDEE}
+.row:first-child{border-top:0}.row span:last-child{flex:none;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:700}
+.tot b{font-size:27px;letter-spacing:-.01em;white-space:nowrap}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:11px 14px;font-size:15px;margin-top:10px;font-weight:500}
+.item{border-top:1px solid #E3EDEE;padding:14px 0 6px}
+.item h3{display:flex;justify-content:space-between;gap:2px 12px;font-size:17px;flex-wrap:wrap}
+.item p{color:var(--soft);font-size:15px;margin-top:3px}
+.item .link{margin-right:14px}
+.cta{background:var(--coral);color:#fff;border-radius:14px;min-height:54px;padding:10px 22px;font-weight:700;font-size:17px;text-align:center}
+.cta:hover{background:var(--coral2)}
+.alt{border:1.5px solid var(--ocean);color:var(--deep);border-radius:14px;min-height:52px;padding:10px 18px;font-weight:700;text-align:center}
+.alt:hover{background:var(--tint)}
+.stack{display:grid;gap:10px;margin-top:16px}
+details{border-top:1px solid #E3EDEE;margin-top:8px}
+summary{cursor:pointer;font-weight:600;padding:13px 0;min-height:44px}
+.bar{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -6px 24px rgba(7,59,76,.16);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.bar small{display:block;color:var(--soft);font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar b{font-size:20px;line-height:1.2;display:block}
+.bar .cta{flex:none;padding-inline:18px}
+.desk{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:14px;padding:4px 8px 4px 18px;display:none;align-items:center;gap:6px;z-index:9;width:max-content;max-width:calc(100vw - 32px);min-height:52px}
+#toast.show{display:flex}#toast button{color:#9FE3EA;font-weight:700;min-height:44px;padding:0 12px}#toast span{padding-right:10px}
+dialog{border:0;border-radius:20px;padding:20px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;color:inherit}
+dialog::backdrop{background:rgba(7,40,52,.6)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:10px}
+.mrow.one{grid-template-columns:minmax(0,1fr) 44px}
+.mrow input{text-align:center}.mrow button{height:44px;text-align:center;font-size:22px;color:var(--soft)}
+.sw{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600;width:100%}
+.sw i{width:50px;height:30px;border-radius:15px;background:#9DB4B9;position:relative;flex:none}
+.sw i::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.sw[aria-checked=true] i{background:var(--ocean)}.sw[aria-checked=true] i::after{left:23px}
+.paper{background:#fff;border-radius:6px;padding:26px 22px;box-shadow:0 10px 34px rgba(7,59,76,.16)}
+.paper h2{font-size:23px;color:var(--deep);line-height:1.15}
+.paper .meta{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin:14px 0 6px;font-weight:600}
+.paper section{border-top:1px solid var(--line);padding:14px 0}
+.paper section h3{display:flex;justify-content:space-between;gap:2px 14px;flex-wrap:wrap;font-size:17px}
+.paper ul{margin:6px 0 0;padding:0;list-style:none;color:#36525A;font-size:15px}
+.paper li{display:flex;justify-content:space-between;gap:14px;padding:3px 0}.paper li span:last-child:not(:first-child){flex:none;white-space:nowrap}
+.paper .fine{font-size:14px;color:var(--soft);margin-top:14px}
+.job{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #E3EDEE;padding:10px 0}
+.job:first-of-type{border-top:0}
+.job>button:first-child{flex:1;min-height:52px;font-weight:700;line-height:1.3}
+.job small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+@media(min-width:900px){
+ main{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:24px;padding-top:24px;padding-bottom:48px}
+ main.single{grid-template-columns:minmax(0,720px);justify-content:center}
+ .scene{margin:0;border-radius:18px}
+ .side{position:sticky;top:84px;max-height:calc(100vh - 108px);overflow:auto;border-radius:18px}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bar{display:none}.desk{display:block;width:100%}#toast{bottom:28px}.card{padding:22px}
 }
+@media(max-width:350px){.seg button{font-size:14px}.pick .pr{font-size:14px}.bar b{font-size:17px}.bar .cta{padding-inline:12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body,main{background:#fff}header,.bar,.noprint,#toast{display:none!important}main{display:block;padding:0}.paper{box-shadow:none;padding:0}.paper section{break-inside:avoid}}
+.aq,.row,.pick,.paper li{flex-wrap:wrap}
+.aq label{flex:0 0 auto;max-width:100%}
+.row span:first-child,.paper li span:first-child{flex:1 1 130px}
+.pick span:first-child{flex:1 1 105px}
+.pick .pr,.row span:last-child{margin-left:auto}
+@media(max-width:350px){.tot b{font-size:21px;white-space:normal;text-align:right}}
 </style>
 </head>
 <body>
 <header><div class="hin" id="head"></div></header>
 <main id="app"></main>
 <div id="bar"></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -262,10 +330,12 @@ const CATS=[
 })()}];
 /* ==================== end of prices ==================== */
 
-const UNIT={sq:["square","squares"],sf:["sq ft","sq ft"],lf:["LF","LF"],ea:["each","each"],win:["window","windows"],board:["board","boards"]};
-const PER={sq:"square",sf:"sq ft",lf:"LF",ea:"each",win:"window",board:"board"};
-const QLABEL={sq:"How many squares?",sf:"How many square feet?",lf:"How many linear feet?",ea:"How many?",win:"How many windows?",board:"How many boards?"};
-const KEY="quickquote.v2";
+const UNIT={sq:["square","squares"],sf:["sq ft","sq ft"],lf:["ft","ft"],ea:["",""],win:["window","windows"],board:["board","boards"]};
+const PER={sq:"per square",sf:"per sq ft",lf:"per ft",ea:"each",win:"per window",board:"per board"};
+const QLABEL={sq:"How many squares?",sf:"How many square feet?",lf:"How many linear feet?",ea:"How many?",win:"How many windows?",board:"How many 8' boards?"};
+const GROUP={crown:"Crown molding",double:"Double fascia",fascia:"Fascia upgrade",trim:"Trim upgrade",corner:"Trim upgrade",guard:"Gutter guards",thick:"Thicker fascia",flash:"Flashing upgrade",casing:"Interior casing"};
+const KEY="quickquote.v3",OLDKEY="quickquote.v2";
+const FINE="This is a ballpark estimate, not a final contract price.";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
 const fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});
@@ -273,55 +343,56 @@ const cash=x=>"$"+Math.round(x).toLocaleString("en-US");
 const unitCash=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:x%1?2:0});
 const range=(lo,hi)=>lo===hi?cash(lo):cash(lo)+"–"+cash(hi);
 const pair=p=>Array.isArray(p)?p:[p,p];
+const copyOf=x=>JSON.parse(JSON.stringify(x));
 const catOf=id=>CATS.find(c=>c.id===id);
+const $=id=>document.getElementById(id);
+const CHECK='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.4 3.4L13 4.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PLUS='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
-/* ---------- state ---------- */
-const blank=()=>({job:"",notes:"",margin:SHEET_MARGIN,items:[]});
-let Q=blank(), drafts={}, editing=null, tried=false;
+/* ---------- saved quotes ---------- */
+const clampMargin=v=>{v=Number(v);return isFinite(v)?Math.min(75,Math.max(0,Math.round(v))):SHEET_MARGIN};
+const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),job:"",notes:"",margin:SHEET_MARGIN,items:[],at:Date.now()});
+const clean=q=>{const b=blank();return {...b,id:q.id||b.id,job:String(q.job||""),notes:String(q.notes||""),margin:clampMargin(q.margin),items:Array.isArray(q.items)?q.items.filter(d=>d&&catOf(d.cat)).map(d=>({...newDraft(d.cat),...d})):[],at:q.at||b.at}};
+let all=[],Q,drafts={},editing=null,tried=false,picking=false,lines=false,storageOK=true;
+function newDraft(cat){return {cat,sys:null,opt:null,qty:"",ch:{},add:{}}}
 function load(){
- try{const s=JSON.parse(localStorage.getItem(KEY));
-  if(s&&Array.isArray(s.items)){Q={...blank(),...s};Q.margin=clampMargin(Q.margin)}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(KEY)),old=!s&&JSON.parse(localStorage.getItem(OLDKEY));
+  if(s&&Array.isArray(s.all)){all=s.all.map(clean);Q=all.find(q=>q.id===s.cur)}
+  else if(old&&Array.isArray(old.items)&&old.items.length){Q=clean(old);all=[Q]}
+ }catch(e){}
+ if(!Q){Q=blank();all.unshift(Q)}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(Q))}catch(e){}}
-function clampMargin(v){v=Number(v);return isFinite(v)?Math.min(75,Math.max(0,Math.round(v))):SHEET_MARGIN}
-const factor=()=>(1-SHEET_MARGIN/100)/(1-Q.margin/100);
+function save(touch=true){
+ if(touch)Q.at=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify({cur:Q.id,all}));storageOK=true}catch(e){storageOK=false}
+}
+const empty=q=>!q.items.length&&!q.job.trim()&&!q.notes.trim();
+function startNew(){const spare=all.find(q=>q!==Q&&empty(q));if(!empty(Q)){Q=spare||blank();if(!spare)all.unshift(Q)}drafts={};save()}
 
-/* A selection stores names, so saved quotes survive reordering the price list. */
-const newDraft=cat=>({cat,sys:null,opt:null,qty:"",ch:{},add:{}});
+/* ---------- the one calculator every service uses ---------- */
 function resolve(d){
  const c=catOf(d.cat),s=c&&c.sys.find(x=>x.id===d.sys);
  if(!s)return null;
  const oi=s.o.findIndex(x=>x.n===d.opt);
- if(oi<0)return {c,s,oi:-1,o:null};
- return {c,s,oi,o:s.o[oi]};
+ return {c,s,oi,o:oi<0?null:s.o[oi]};
 }
 const allowed=(a,oi)=>!a.only||a.only.includes(oi);
-function priceOf(x,oi,story){
- if(x.tbd)return null;
- if(x.st)return pair(x.st[story]);
- if(x.po)return pair(x.po[oi]);
- return pair(x.p);
-}
+function priceOf(x,oi,story){return x.tbd?null:pair(x.st?x.st[story]:x.po?x.po[oi]:x.p)}
 function tierRate(o,q){let r=o.tier[0][1];for(const [min,p] of o.tier)if(q>=min)r=p;return [r,r]}
 function choiceIdx(d,ch){const i=ch.items.findIndex(x=>x.n===d.ch[ch.t]);return i<0?0:i}
 function storyIdx(d,s){const ch=(s.ch||[]).find(c=>c.t==="Stories");return ch?choiceIdx(d,ch):0}
-function autoQty(a,s,q){
- if(a.own)return null;
- if(a.u===s.u)return q;
- if(a.u==="sf"&&s.u==="sq")return q*100;
- return null;
-}
+function autoQty(a,s,q){return a.own?null:a.u===s.u?q:a.u==="sf"&&s.u==="sq"?q*100:null}
+const clash=(a,b)=>a!==b&&a.g&&b.g&&a.g.split(" ").some(g=>b.g.split(" ").includes(g));
 
-/* The one calculator every service uses. */
-function calc(d){
+function calc(d,margin=Q.margin){
  const r=resolve(d);
  if(!r||!r.o)return null;
- const {c,s,oi,o}=r,q=num(d.qty),m=factor(),lines=[],missing=[],story=storyIdx(d,s);
+ const {c,s,oi,o}=r,q=num(d.qty),m=(1-SHEET_MARGIN/100)/(1-margin/100),L=[],missing=[],story=storyIdx(d,s);
  let lo=0,hi=0;
  const push=(n,qty,u,p,x={})=>{
   const l={n,qty,u,...x};
   if(p){l.lo=Math.round(qty*p[0]*m);l.hi=Math.round(qty*p[1]*m);lo+=l.lo;hi+=l.hi}else l.tbd=true;
-  lines.push(l);
+  L.push(l);
  };
  const mainName=s.on?`${s.on}, ${o.n}`:o.n;
  if(!s.nobase)push(mainName,q,s.u,o.tbd?null:o.tier?tierRate(o,q):pair(o.p),{main:1});
@@ -331,197 +402,271 @@ function calc(d){
  }
  for(const a of s.a){
   if(!(a.n in d.add)||!allowed(a,oi))continue;
-  if(a.tbd){push(a.n,1,null,null);continue}
+  if(a.tbd){push(a.n,1,null,null,{k:a.n});continue}
   const typed=d.add[a.n],auto=autoQty(a,s,q),qty=typed===""||typed==null?(auto||0):num(typed);
   if(!qty&&(auto===null||q||s.nobase||typed))missing.push(a.n);
-  push(a.n,qty,a.u,priceOf(a,oi,story),{hide:a.hide,off:a.off});
+  push(a.n,qty,a.u,priceOf(a,oi,story),{hide:a.hide,off:a.off,k:a.n});
  }
- const needQty=s.nobase?!lines.length:!q;
- const warns=[];
+ const warns=[],tbd=L.some(l=>l.tbd);
  if(s.check)warns.push(s.check);
  if(o.tier&&q>0&&q<o.tier[0][0])warns.push(`The sheet starts at ${o.tier[0][0]} boards. Check with management on smaller repairs.`);
- if(lines.some(l=>l.tbd))warns.push("Some work has no price on the sheet. Check with management.");
- if(lines.some(l=>l.off))warns.push("Includes a price carried over from the old app that isn't on the current price sheet.");
- return {c,s,lines,lo,hi,missing,needQty,warns,tbd:lines.some(l=>l.tbd),name:s.nobase?"Gutter work":mainName};
+ if(tbd)warns.push("Some work has no price on the sheet. Check with management.");
+ if(L.some(l=>l.off))warns.push("Includes a price from the old app that isn't on the current price sheet.");
+ return {c,s,lines:L,lo,hi,missing,needQty:s.nobase?!L.length:!q,warns,tbd,name:s.nobase?"Gutter work":mainName};
 }
-function totals(items){
+function totals(items,margin=Q.margin){
  let lo=0,hi=0,tbd=false,min=0;
- for(const d of items){const r=calc(d);if(!r)continue;lo+=r.lo;hi+=r.hi;tbd=tbd||r.tbd;min=Math.max(min,r.c.min||0)}
+ for(const d of items){const r=calc(d,margin);if(!r)continue;lo+=r.lo;hi+=r.hi;tbd=tbd||r.tbd;min=Math.max(min,r.c.min||0)}
  return {lo,hi,tbd,min};
 }
 const smallJob=t=>t.lo>0&&t.lo<t.min?`Jobs under ${cash(t.min)}: confirm pricing with management.`:"";
 const totalText=t=>t.tbd?(t.hi?range(t.lo,t.hi)+" + TBD":"Price TBD"):range(t.lo,t.hi);
-const qtyText=l=>l.u?`${fmt(l.qty)} ${UNIT[l.u][l.qty===1?0:1]}`.replace(/ each$/,""):"";
+const qtyText=l=>l.u?`${fmt(l.qty)} ${UNIT[l.u][l.qty===1?0:1]}`.trim():"";
+const label=l=>l.n+(l.u?` (${qtyText(l)})`:"");
+const warnHTML=a=>a.map(x=>`<div class="warn">${esc(x)}</div>`).join("");
 
-/* ---------- rendering ---------- */
-const $=id=>document.getElementById(id);
-const view=()=>catOf(location.hash.slice(1));
-function priceTag(p,u){return p[1]===0?"Included":`${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""}${u==="ea"?" each":" / "+PER[u]}`}
-function optBtn(act,val,name,sub,on){return `<button type="button" class="o" data-act="${act}" data-v="${esc(val)}" aria-pressed="${on}"><span>${esc(name)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`}
-
-function render(){
- const c=view();
- $("head").innerHTML=c
-  ?`<button class="back" data-act="home" aria-label="Back to quote">‹</button><div><h1>${esc(c.n)}</h1><p>${editing?"Editing a saved service":"Quick Quote"}</p></div>`
-  :`<div><h1>Quick Quote</h1><p>Transform Charleston Services</p></div>`;
- document.title=c?`${c.n} | Quick Quote`:"Quick Quote";
- $("app").className=c?"cfg":"";
- $("app").innerHTML=c?cfgHTML(c):homeHTML();
- if(c)live(); else $("bar").innerHTML="";
+/* ---------- house ---------- */
+const mk=(id,x,y,on)=>`<g class="mk ${on?"on":""}" transform="translate(${x} ${y})" data-act="open" data-v="${id}" role="button" tabindex="0" aria-label="${esc(catOf(id).n)}${on?", in this quote":""}"><title>${esc(catOf(id).n)}</title><circle r="17" style="fill:transparent;stroke:none"/><circle r="11"/><path d="${on?"M-4.6 .4l3.2 3.2L4.8-3.6":"M0-4.8V4.8M-4.8 0H4.8"}"/></g>`;
+function house(){
+ const on=id=>Q.items.some(d=>d.cat===id),f=(id,a,b)=>on(id)?b:a;
+ let marks="";
+ const part=(id,inner,x,y)=>{marks+=mk(id,x,y,on(id));return `<g class="part" data-act="open" data-v="${id}">${inner}</g>`};
+ const laps=(x,w,y0,y1,c)=>{let s="";for(let y=y0;y<y1;y+=9)s+=`<path d="M${x} ${y}h${w}" stroke="${c}" stroke-width="1"/>`;return s};
+ const win=(x,y,h=36)=>`<rect x="${x-9}" y="${y-1}" width="8" height="${h+2}" fill="${f("windows","#7E979D","#0F6B78")}"/><rect x="${x+25}" y="${y-1}" width="8" height="${h+2}" fill="${f("windows","#7E979D","#0F6B78")}"/><rect x="${x-1}" y="${y-2}" width="26" height="${h+4}" fill="#fff"/><rect x="${x+1.5}" y="${y+1}" width="21" height="${h-2}" fill="${f("windows","#A9BEC3","#FFD98A")}"/><path d="M${x+12} ${y}v${h}M${x} ${y+h/2}h24" stroke="#fff" stroke-width="2"/>`;
+ let rail="";for(let x=62;x<=338;x+=9)if(x<204||x>240)rail+=`<path d="M${x} 201v19" stroke="${f("decking","#F4F6F4","#fff")}" stroke-width="2.2"/>`;
+ const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0C-2-30-4-52 1-78h6C4-50 6-28 6 0z" fill="#8A7359"/><path d="M4-78C-10-98-30-94-38-78-26-86-12-84 4-78-14-80-32-68-34-52-22-66-8-72 4-78 0-66-4-56-2-44 6-54 8-68 4-78 16-70 30-64 34-48 38-66 20-78 4-78 20-88 34-84 44-72 40-94 18-100 4-78 6-94 0-108-12-112-14-98-6-88 4-78z" fill="#3E7D62"/></g>`;
+ return `<div class="scene"><svg viewBox="0 0 400 268" role="group" aria-label="House. Pick a part to price it.">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCAD6"/><stop offset="1" stop-color="#FBE6CB"/></linearGradient></defs>
+ <rect width="400" height="268" fill="url(#sky)"/><circle cx="352" cy="52" r="21" fill="#FFF4DA"/>
+ <path d="M0 196c50-14 90-8 140-10s170-12 260 4v78H0z" fill="#9CC3AE"/><path d="M0 222c90-12 300-14 400-2v48H0z" fill="#5F9A7C"/>
+ ${palm(32,238,1)}${palm(374,232,.8)}
+ <path d="M58 226h300l22 14H76z" fill="#3F765D" opacity=".55"/>
+ ${part("siding",`<rect x="76" y="100" width="250" height="122" fill="${f("siding","#EDF0EC","#7FC8C4")}"/>${laps(76,250,109,222,f("siding","#D3DBD8","#64B0AE"))}<path d="M76 100h250v9H76z" fill="#12303A" opacity=".16"/>`,188,190)}
+ ${part("painting",`<path d="M76 109h38v111H76z" fill="${f("painting","#F3DDD0","#EE8F72")}"/>${laps(76,38,118,220,f("painting","#E0C6B8","#D8785B"))}<g stroke="#8A7359" stroke-width="3"><path d="M84 224l10-108M104 224l10-108"/><path d="M87 200h19M89 182h19M91 164h19M93 146h19M94 130h19" stroke-width="2.4"/></g>`,95,171)}
+ ${part("windows",win(134,122)+win(178,122)+win(222,122)+win(278,122)+win(134,174,40)+win(278,174,40),290,140)}
+ <rect x="206" y="172" width="32" height="50" fill="#fff"/><rect x="209" y="175" width="26" height="47" fill="#C8431F"/><circle cx="230" cy="200" r="1.8" fill="#FFE4B8"/>
+ ${part("soffit",`<path d="M62 90h278v11H62z" fill="${f("soffit","#CBD6D6","#fff")}"/><path d="M62 98h278v3H62z" fill="${f("soffit","#A9B9BA","#E3B27C")}"/>`,128,96)}
+ ${part("roofing",`<path d="M252 24h20v34h-20z" fill="#A9674E"/><path d="M249 21h26v6h-26z" fill="#8B4F3A"/><path d="M58 90L112 34h178l54 56z" fill="${f("roofing","#93A5AA","#2C4557")}"/><path d="M290 34l54 56h-60l-34-56z" fill="#12303A" opacity=".13"/><g stroke="${f("roofing","#82959B","#3D596D")}" stroke-width="1.2"><path d="M101 45h200M90 56h221M80 67h242M69 78h263"/></g><path d="M112 34h178" stroke="${f("roofing","#74888E","#1C3140")}" stroke-width="3"/>`,185,58)}
+ ${part("gutters",`<path d="M54 87h294v7H54z" fill="${f("gutters","#DDE5E5","#D98A4E")}"/><path d="M54 92h294v2H54z" fill="${f("gutters","#AFBEC0","#A9602B")}"/><path d="M318 94h7v128h-7z" fill="${f("gutters","#C3D0D1","#D98A4E")}"/>`,321,118)}
+ ${part("decking",`<path d="M54 220h294v9H54z" fill="${f("decking","#C2BBAC","#B8804F")}"/><path d="M54 227h294v3H54z" fill="#12303A" opacity=".2"/><path d="M60 230h7v16h-7zM126 230h7v16h-7zM268 230h7v16h-7zM334 230h7v16h-7z" fill="${f("decking","#A79F8F","#8F5F37")}"/>${rail}<path d="M58 199h146M240 199h104" stroke="${f("decking","#F4F6F4","#fff")}" stroke-width="4"/><path d="M204 229h36v7h-36zM200 236h44v7h-44zM196 243h52v7h-52z" fill="${f("decking","#B5AD9D","#A56E40")}"/>`,298,224)}
+ ${marks}</svg></div>`;
 }
 
+/* ---------- pages ---------- */
+const page=()=>location.hash.slice(1);
+const view=()=>catOf(page());
+const date=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const priceTag=(p,u)=>p[1]===0?"Included":`${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""} ${PER[u]}`;
+const btn=(cls,act,v,html,on)=>`<button type="button" class="${cls}" data-act="${act}" data-v="${esc(v)}"${on===undefined?"":` aria-pressed="${on}"`}>${html}</button>`;
+
+function render(){
+ const c=view(),p=page(),n=all.filter(q=>!empty(q)).length;
+ const back='<button class="hb" data-act="home" aria-label="Back to the quote"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+ const title=c?c.n:p==="review"?"Send quote":p==="quotes"?"Saved quotes":"Quick Quote";
+ $("head").innerHTML=(title==="Quick Quote"?"":back)+`<h1>${esc(title)}<small>${title==="Quick Quote"?"Transform Charleston Services":esc(Q.job||"Untitled quote")}</small></h1>`+(title==="Quick Quote"?`<button class="hb" data-act="quotes">Saved${n?` (${n})`:""}</button>`:"");
+ document.title=title==="Quick Quote"?title:title+" | Quick Quote";
+ $("app").className=p==="review"||p==="quotes"?"single":"";
+ $("app").innerHTML=c?cfgHTML(c):p==="review"?reviewHTML():p==="quotes"?quotesHTML():homeHTML();
+ if(c)live();else homeBar();
+}
+function homeBar(){$("bar").innerHTML=!page()&&Q.items.length?`<div class="bar"><div><small>Total</small><b>${totalText(totals(Q.items))}</b></div><button class="cta" data-act="review">Send quote</button></div>`:""}
+
 function homeHTML(){
- const t=totals(Q.items),w=smallJob(t);
- const items=Q.items.map((d,i)=>{
-  const r=calc(d),c=catOf(d.cat);
-  if(!r)return `<div class="item"><h3><span>${esc(c?c.n:"Service")}</span></h3><p>This option is no longer on the price list. Remove it and add it again.</p><button class="t" data-act="remove" data-v="${i}">Remove</button></div>`;
-  return `<div class="item"><h3><span>${esc(r.c.n)}</span><span>${totalText(r)}</span></h3>
-   <p>${r.lines.map(l=>esc(l.n)+(l.u?` (${esc(qtyText(l))})`:"")).join("; ")}</p>
-   <button class="t" data-act="edit" data-v="${i}" aria-label="Edit ${esc(r.name)}">Edit</button><button class="t" data-act="dup" data-v="${i}" aria-label="Duplicate ${esc(r.name)}">Duplicate</button><button class="t" data-act="remove" data-v="${i}" aria-label="Remove ${esc(r.name)}">Remove</button></div>`}).join("");
- return `<div class="col"><section><h2>${Q.items.length?"Add another service":"Add a service"}</h2><div class="svc">${CATS.map(c=>`<button data-act="open" data-v="${c.id}">${esc(c.n)}</button>`).join("")}</div></section></div>
- <div class="col side"><section><h2>Quote</h2>
-  <label class="f" for="job">Customer or address</label><input id="job" data-bind="job" value="${esc(Q.job)}" autocomplete="off" placeholder="Optional">
-  <div style="margin-top:16px">${items||'<p class="empty">Pick a service to start pricing this job.</p>'}</div>
-  ${Q.items.length?`<div class="tot"><span>Total</span><b id="qtot">${totalText(t)}</b></div><div id="qwarn">${w?`<div class="warn">${w}</div>`:""}</div>
-  <div class="btns"><button class="p" data-act="copy">Copy for customer</button><button class="s" data-act="copyfull">Copy with line prices</button></div>
-  <details ${Q.margin!==SHEET_MARGIN?"open":""}><summary>Margin: <span id="mval">${Q.margin}%</span></summary>
-   <input type="range" id="margin" min="0" max="75" step="1" value="${Q.margin}" aria-label="Margin percent">
-   <p class="hint" style="margin:0 0 6px">Sheet prices are at ${SHEET_MARGIN}%. Copied quotes never show the margin.</p>${Q.margin!==SHEET_MARGIN?`<button class="t" data-act="resetmargin">Back to ${SHEET_MARGIN}%</button>`:""}</details>
-  <details ${Q.notes?"open":""}><summary>Notes</summary><textarea id="notes" data-bind="notes" rows="3" aria-label="Notes" placeholder="Added to the end of the copied quote">${esc(Q.notes)}</textarea></details>
-  <button class="t" data-act="clear">Start a new quote</button>`:""}
- </section></div>`;
+ const t=totals(Q.items);
+ const tiles=CATS.map(c=>{const its=Q.items.filter(d=>d.cat===c.id);
+  return btn("tile"+(its.length?" on":""),"open",c.id,`<span>${esc(c.n)}${its.length?`<small>${totalText(totals(its))}</small>`:""}</span><i>${its.length?CHECK:PLUS}</i>`)}).join("");
+ const items=Q.items.map((d,i)=>{const r=calc(d);
+  if(!r)return `<div class="item"><h3>${esc(catOf(d.cat).n)}</h3><p>This option is no longer on the price list. Remove it and add it again.</p>${btn("link","remove",i,"Remove")}</div>`;
+  const more=r.lines.length-1;
+  return `<div class="item"><h3><span>${esc(r.c.n)}</span><b>${totalText(r)}</b></h3><p>${esc(r.lines.length?label(r.lines[0]):r.name)}${more>0?`, plus ${more} more ${more===1?"line":"lines"}`:""}</p>
+   ${btn("link","edit",i,"Edit")}${btn("link","dup",i,"Duplicate")}${btn("link","remove",i,"Remove")}</div>`}).join("");
+ return `<div class="col">${house()}<div><h2 style="font-size:20px;margin-bottom:10px">${Q.items.length?"What else are we pricing?":"What are we pricing?"}</h2><div class="tiles">${tiles}</div></div></div>
+ <div class="col side"><section class="card"><label class="f" for="job">Customer or address</label><input id="job" data-bind="job" value="${esc(Q.job)}" autocomplete="off" enterkeyhint="done" placeholder="Name this quote">
+ ${storageOK?"":warnHTML(["This browser isn't saving quotes. Copy this one before you close the page."])}
+ ${Q.items.length?`<div style="margin-top:10px">${items}</div><div class="tot"><span>Total</span><b id="qtot">${totalText(t)}</b></div><div id="qwarn">${warnHTML([smallJob(t)].filter(Boolean))}</div>
+ <div class="stack"><button class="cta desk" data-act="review">Send quote</button></div>
+ <details ${Q.margin!==SHEET_MARGIN?"open":""}><summary>Margin: <span id="mval">${Q.margin}%</span></summary><input type="range" id="margin" min="0" max="75" step="1" value="${Q.margin}" aria-label="Margin percent"><p class="sub">Price sheet is at ${SHEET_MARGIN}%. Customers never see this.</p>${Q.margin!==SHEET_MARGIN?btn("link","resetmargin","",`Back to ${SHEET_MARGIN}%`):""}</details>
+ <details ${Q.notes?"open":""}><summary>Notes for the customer</summary><textarea id="notes" data-bind="notes" rows="3" aria-label="Notes for the customer">${esc(Q.notes)}</textarea></details>`
+ :`<p class="sub" style="margin-top:12px">Tap a part of the house to add it. The total builds as you go.</p>`}
+ ${empty(Q)?"":btn("link","new","","Start a new quote")}</section></div>`;
 }
 
 function cfgHTML(c){
- const d=drafts[c.id]||(drafts[c.id]=newDraft(c.id)),r=resolve(d),s=r&&r.s,o=r&&r.o,oi=r?r.oi:-1;
- let h=`<section><h2>System</h2><div class="opts short">${c.sys.map(x=>optBtn("sys",x.id,x.n,"",d.sys===x.id)).join("")}</div></section>`;
- if(s){
-  const story=storyIdx(d,s);
-  if(s.o.length>1)h+=`<section><h2>${s.ot||"Option"}</h2>${s.inc?`<p class="hint">${esc(s.inc)}</p>`:""}<div class="opts">${s.o.map(x=>
-   optBtn("opt",x.n,x.n,x.tbd?"Check with management":x.tier?`${unitCash(x.tier[x.tier.length-1][1])}–${unitCash(x.tier[0][1])} / board`:s.nobase?"":priceTag(pair(x.p),s.u),d.opt===x.n)).join("")}</div>${s.note?`<p class="hint" style="margin:12px 0 0">${esc(s.note)}</p>`:""}</section>`;
-  if(o){
-   h+=`<section><h2><label for="qty">${QLABEL[s.u]}</label></h2>${s.o.length===1?`<p class="hint">${o.tbd?"No price on the sheet. Check with management.":priceTag(pair(o.p),s.u)+". "+esc(s.inc||"")}</p>`:""}
-    <div class="big"><input id="qty" type="number" inputmode="decimal" min="0" step="any" value="${esc(d.qty)}" placeholder="0"><span id="qhint"></span></div></section>`;
-   for(const ch of s.ch||[]){const ix=choiceIdx(d,ch);
-    h+=`<section><h2>${ch.t}</h2><div class="opts ${ch.t==="Pitch"||ch.t==="Stories"?"short":""}">${ch.items.map((x,i)=>{const p=priceOf(x,oi,story);
-     return optBtn("ch",ch.t+"|"+x.n,x.n,p[1]?"+"+priceTag(p,s.u):x.n==="None"?"":s.nobase?"":"Included",i===ix)}).join("")}</div></section>`}
-   const adds=s.a.filter(a=>allowed(a,oi));
-   if(adds.length)h+=`<section><h2>${s.nobase?"Work needed":"Add-ons"}</h2><div class="alist">${adds.map(a=>{
-    const on=a.n in d.add,p=priceOf(a,oi,story);
-    const id="q"+s.a.indexOf(a);
-    return `<div class="a ${on?"on":""}"><button type="button" data-act="add" data-v="${esc(a.n)}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on?"✓":""}</span><span class="tx">${esc(a.n)}<small>${p?(s.nobase?"":"+")+priceTag(p,a.u):"Check with management"}${a.off?" · not on the current price sheet":""}</small></span></button>
-     ${on&&!a.tbd?`<div class="aq"><input type="number" inputmode="decimal" min="0" step="any" id="${id}" data-addq="${esc(a.n)}" value="${esc(d.add[a.n]??"")}" aria-label="Quantity for ${esc(a.n)}"><label for="${id}">${a.q||UNIT[a.u][1]}</label></div>`:""}</div>`}).join("")}</div></section>`;
-  }
+ const d=drafts[c.id]||(drafts[c.id]=newDraft(c.id)),r=resolve(d),s=r&&r.s,o=r&&r.o,oi=r?r.oi:-1,q=num(d.qty);
+ let h="";
+ if(o&&!picking){
+  h+=`<section class="card sumsys"><div><h2>${esc(s.on?`${s.n}, ${o.n}`:s.nobase?`Existing ${o.n}`:o.n)}</h2><p class="sub">${o.tbd?"Check with management for a price.":o.tier?"Price per board drops as the count goes up.":s.nobase?"":priceTag(pair(o.p),s.u)+"."} ${esc(s.inc||"")}</p></div>${btn("link","change","","Change")}</section>`;
+ }else{
+  h+=`<section class="card"><h2>Pick a system</h2><div class="chips">${c.sys.map(x=>btn("chip","sys",x.id,esc(x.n),d.sys===x.id)).join("")}</div></section>`;
+  if(s)h+=`<section class="card" id="opts"><h2>${s.nobase?"What size is there now?":s.ot==="Pitch"?"How steep is the roof?":s.ot==="Size"?"What size?":"Which one?"}</h2>${s.inc?`<p class="sub">${esc(s.inc)}</p>`:""}<div class="list">${s.o.map(x=>{
+   const p=x.tier?null:x.tbd?null:pair(x.p),job=q&&!s.nobase&&!x.tbd?calc({...newDraft(c.id),sys:s.id,opt:x.n,qty:d.qty}):null;
+   const pr=x.tbd?"<small>Check with management</small>":s.nobase?"":job?`${range(job.lo,job.hi)}<small>for ${esc(qtyText({qty:q,u:s.u}))}</small>`:x.tier?`${unitCash(x.tier[3][1])}–${unitCash(x.tier[0][1])}<small>per board</small>`:`${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""}<small>${PER[s.u]}</small>`;
+   return btn("pick","opt",x.n,`<span>${esc(x.n)}</span><span class="pr num">${pr}</span>`,d.opt===x.n)}).join("")}</div>${s.note?`<p class="sub" style="margin-top:12px">${esc(s.note)}</p>`:""}</section>`;
  }
- return `<div class="col">${h}</div><div class="col side"><section><h2>Estimate</h2><div id="est" aria-live="polite"></div><button class="p deskadd" data-act="commit" style="margin-top:14px">${editing?"Save changes":"Add to quote"}</button><button class="t" data-act="resetcfg">Clear selections</button></section></div>`;
+ if(o&&!picking){
+  const story=storyIdx(d,s),canMeasure=["sq","sf","lf"].includes(s.u);
+  h+=`<section class="card"><h2><label for="qty">${QLABEL[s.u]}</label></h2><div class="qty"><button class="st" data-act="step" data-v="-1" aria-label="One less">−</button><input id="qty" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" value="${esc(d.qty)}" placeholder="0"><button class="st" data-act="step" data-v="1" aria-label="One more">+</button></div>
+   <div class="under"><span id="qhint"></span>${canMeasure?btn("link","measure","",s.u==="lf"?"Add up lengths":"Work it out from measurements"):""}</div></section>`;
+  for(const ch of s.ch||[]){const ix=choiceIdx(d,ch),short=ch.items.length===3&&ch.items.every(x=>x.n.length<16);
+   const tag=x=>{const p=priceOf(x,oi,story);return p[1]?`+${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""}`:""};
+   h+=`<section class="card"><h2>${ch.t==="Stories"?"How many stories?":ch.t==="Pitch"?"How steep is the roof?":esc(ch.t)}</h2>${short
+    ?`<div class="seg">${ch.items.map((x,i)=>btn("","ch",ch.t+"|"+x.n,`${esc(x.n)}<small>${tag(x)?tag(x)+" "+PER[s.u]:s.nobase?"":"Included"}</small>`,i===ix)).join("")}</div>`
+    :`<div class="list">${ch.items.map((x,i)=>btn("pick","ch",ch.t+"|"+x.n,`<span>${esc(x.n)}</span><span class="pr num">${tag(x)?`${tag(x)}<small>${PER[s.u]}</small>`:x.n==="None"?"":"<small>Included</small>"}</span>`,i===ix)).join("")}</div>`}</section>`}
+  const groups=new Map();
+  for(const a of s.a.filter(a=>allowed(a,oi))){const t=a.g?GROUP[a.g.split(" ")[0]]:"";groups.set(t,[...(groups.get(t)||[]),a])}
+  const one=l=>l.length>1&&l.every((a,i)=>l.every((b,j)=>i===j||clash(a,b)));
+  const row=(a,radio)=>{const on=a.n in d.add,p=priceOf(a,oi,story),id="q"+s.a.indexOf(a);
+   return `<div class="ad ${on?"on":""}"><button type="button" data-act="add" data-v="${esc(a.n)}" aria-pressed="${on}"><i class="${radio?"r":""}">${CHECK}</i><span>${esc(a.n)}<small>${p?(s.nobase?"":"+")+priceTag(p,a.u):"Check with management"}${a.off?". Not on the current price sheet":""}</small></span></button>${on&&!a.tbd?`<div class="aq"><input type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" id="${id}" data-addq="${esc(a.n)}" value="${esc(d.add[a.n]??"")}" aria-label="Quantity for ${esc(a.n)}"><label for="${id}">${esc(a.q||UNIT[a.u][1])}</label><b data-lt="${esc(a.n)}"></b></div>`:""}</div>`};
+  if(groups.size)h+=`<section class="card"><h2>${s.nobase?"What work is needed?":"Anything else?"}</h2>${[...groups].sort((a,b)=>(a[0]?1:0)-(b[0]?1:0)).map(([t,l])=>t
+   ?`<div class="grp"><h3>${t}${one(l)?" (pick one)":""}</h3><div class="list">${l.map(a=>row(a,one(l))).join("")}</div></div>`:`<div class="list">${l.map(a=>row(a)).join("")}</div>`).join("")}</section>`;
+ }
+ return `<div class="col">${h}</div><div class="col side"><section class="card"><h2>Estimate</h2><div id="est" style="margin-top:8px"></div><div class="stack"><button class="cta desk" data-act="commit">${editing?"Save changes":"Add to quote"}</button></div>${d.sys?btn("link","resetcfg","","Start over"):""}</section></div>`;
 }
 
-/* Updates everything that depends on typed numbers without redrawing the inputs. */
+/* Refreshes everything that depends on typed numbers without redrawing the inputs. */
 function live(){
  const c=view(),d=drafts[c.id],r=calc(d),res=resolve(d);
- const others=Q.items.filter((x,i)=>i!==editing?.i);
- const t=r?totals([...others,d]):null;
- let h='<p class="empty">Choose a system to see a price.</p>';
- if(res&&!r)h='<p class="empty">Choose an option to see a price.</p>';
- if(r){
-  const w=[...r.warns],sm=smallJob(t);if(sm&&r.lo)w.push(sm);
+ let h='<p class="sub">Pick a system and enter the size to see a price.</p>';
+ if(r&&(r.lo||r.tbd||num(d.qty))){
+  const t=totals([...Q.items.filter((x,i)=>i!==editing?.i),d]),w=[...r.warns],sm=smallJob(t);
+  if(sm&&r.lo)w.push(sm);
   for(const ch of r.s.ch||[])if(ch.remind&&choiceIdx(d,ch)===0&&num(d.qty))w.push(ch.remind);
-  h=(r.lines.map(l=>`<div class="row"><span>${esc(l.n)}${l.u?` (${esc(qtyText(l))})`:""}</span><span>${l.tbd?"TBD":range(l.lo,l.hi)}</span></div>`).join("")||'<p class="empty">Choose the work needed.</p>')
-   +`<div class="tot"><span>${Q.margin!==SHEET_MARGIN?`Total at ${Q.margin}% margin`:"Total"}</span><b>${totalText(r)}</b></div>`+w.map(x=>`<div class="warn">${esc(x)}</div>`).join("");
+  h=r.lines.map(l=>`<div class="row"><span>${esc(label(l))}</span><span>${l.tbd?"TBD":range(l.lo,l.hi)}</span></div>`).join("")+`<div class="tot"><span>${Q.margin!==SHEET_MARGIN?`Total at ${Q.margin}% margin`:"Total"}</span><b>${totalText(r)}</b></div>`+warnHTML(w);
  }
  $("est").innerHTML=h;
- $("bar").innerHTML=`<div class="bar"><div>${esc(r?r.name:c.n)}<b>${r?totalText(r):"$0"}</b></div><button class="p" data-act="commit">${editing?"Save":"Add to quote"}</button></div>`;
- if(res&&res.o){
-  const q=num(d.qty),hint=$("qhint");
-  if(hint)hint.textContent=res.s.u==="sq"?(q?`squares = ${fmt(q*100)} sq ft`:"squares (1 square = 100 sq ft)"):UNIT[res.s.u][1]==="each"?"":UNIT[res.s.u][1];
-  $("qty")?.classList.toggle("miss",tried&&!!r&&!res.s.nobase&&r.needQty);
-  document.querySelectorAll("[data-addq]").forEach(el=>{
-   const a=res.s.a.find(x=>x.n===el.dataset.addq),auto=autoQty(a,res.s,q);
-   el.placeholder=auto?fmt(auto):"0";
-   el.classList.toggle("miss",tried&&r.missing.includes(a.n));
-  });
- }
+ $("bar").innerHTML=r&&!picking?`<div class="bar"><div><small>${esc(r.name)}</small><b>${totalText(r)}</b></div><button class="cta" data-act="commit">${editing?"Save":"Add to quote"}</button></div>`:"";
+ if(!r||picking)return;
+ const q=num(d.qty),u=res.s.u;
+ $("qhint").textContent=u==="sq"?(q?`squares, or ${fmt(q*100)} sq ft`:"1 square is 100 sq ft"):u==="lf"?"feet":UNIT[u][1];
+ $("qty").classList.toggle("miss",tried&&!res.s.nobase&&r.needQty);
+ document.querySelectorAll("[data-addq]").forEach(el=>{const a=res.s.a.find(x=>x.n===el.dataset.addq),auto=autoQty(a,res.s,q);el.placeholder=auto?fmt(auto):"0";el.classList.toggle("miss",tried&&r.missing.includes(a.n))});
+ document.querySelectorAll("[data-lt]").forEach(el=>{const l=r.lines.find(x=>x.k===el.dataset.lt);el.textContent=l&&l.hi?range(l.lo,l.hi):""});
 }
+
+function reviewHTML(){
+ const t=totals(Q.items),w=[smallJob(t)].filter(Boolean);
+ if(!Q.items.length)return '<section class="card"><h2>Nothing to send yet</h2><p class="sub">Add a service first.</p><div class="stack"><button class="cta" data-act="home">Add a service</button></div></section>';
+ if(t.tbd)w.push("Some work still needs a price. Check with management before you send this.");
+ return `<div class="col"><div class="noprint">${warnHTML(w)}<button class="sw" role="switch" aria-checked="${lines}" data-act="lines" style="margin-top:8px"><i></i>Show a price for every line</button></div>
+ <article class="paper"><h2>Transform Charleston</h2><div class="meta"><span>${esc(Q.job||"Exterior estimate")}</span><span>${date(Date.now())}</span></div>
+ ${Q.items.map(d=>{const r=calc(d);return r?`<section><h3><span>${esc(r.c.n)}</span><b>${totalText(r).replace("TBD","to be confirmed")}</b></h3><ul>${r.lines.filter(l=>lines||!l.hide).map(l=>`<li><span>${esc(label(l))}</span>${lines||l.tbd?`<span>${l.tbd?"To be confirmed":range(l.lo,l.hi)}</span>`:""}</li>`).join("")}</ul></section>`:""}).join("")}
+ <div class="tot"><span>Total</span><b>${totalText(t).replace(" + TBD","")}</b></div>${t.tbd&&t.hi?'<p class="fine">Plus items to be confirmed.</p>':""}${Q.notes.trim()?`<p style="margin-top:14px;white-space:pre-wrap">${esc(Q.notes.trim())}</p>`:""}<p class="fine">${FINE}</p></article>
+ <div class="stack noprint">${navigator.share?'<button class="cta" data-act="share">Text or email it</button><button class="alt" data-act="copy">Copy</button>':'<button class="cta" data-act="copy">Copy quote</button>'}<button class="alt" data-act="print">Print or save as PDF</button></div></div>`;
+}
+function quoteText(){
+ const out=["Transform Charleston",Q.job.trim()||"Exterior estimate",""];
+ for(const d of Q.items){const r=calc(d);if(!r)continue;
+  out.push(`${r.c.n}: ${totalText(r)}`);
+  for(const l of r.lines){if(!lines&&l.hide)continue;out.push(`- ${label(l)}${l.tbd?": price to be confirmed":lines?": "+range(l.lo,l.hi):""}`)}
+  out.push("")}
+ out.push(`Total: ${totalText(totals(Q.items))}`);
+ if(Q.notes.trim())out.push("",Q.notes.trim());
+ out.push("",FINE);
+ return out.join("\n").replace(/–/g,"-").replace(/ \+ TBD/g," plus items to be confirmed").replace(/Price TBD/g,"Price to be confirmed");
+}
+
+function quotesHTML(){
+ const list=all.filter(q=>!empty(q)).sort((a,b)=>b.at-a.at);
+ return `<section class="card"><button class="cta" style="width:100%" data-act="new">New quote</button><div style="margin-top:14px">${list.map(q=>`<div class="job">${btn("","load",q.id,`${esc(q.job||"Untitled quote")}${q===Q?" (open now)":""}<small>${totalText(totals(q.items,q.margin))}, ${date(q.at)}</small>`)}${btn("link","dupq",q.id,"Duplicate")}${btn("link","delq",q.id,"Delete")}</div>`).join("")||'<p class="sub">Quotes save here on their own as you build them.</p>'}</div>
+ <p class="sub" style="margin-top:12px">Saved in this browser on this device only.</p></section>`;
+}
+
+/* ---------- measuring helper ---------- */
+let M=null;
+function measureHTML(){
+ const lf=M.u==="lf";
+ $("dlg").innerHTML=`<h2 id="dlgt" style="font-size:20px">${lf?"Add up lengths":"Work out the area"}</h2><p class="sub">${lf?"Enter each run in feet.":"Enter each section in feet. For roofs, measure along the slope."}</p>
+ ${M.rows.map((r,i)=>`<div class="mrow ${lf?"one":""}"><input type="number" inputmode="decimal" min="0" step="any" id="m${i}a" data-m="${i}|0" value="${esc(r[0])}" placeholder="${lf?"Run "+(i+1):"Length"}" aria-label="${lf?"Run":"Length"} ${i+1} in feet">${lf?"":`<span aria-hidden="true">×</span><input type="number" inputmode="decimal" min="0" step="any" id="m${i}b" data-m="${i}|1" value="${esc(r[1])}" placeholder="Width" aria-label="Width ${i+1} in feet">`}<button data-act="mdel" data-v="${i}" aria-label="Remove line ${i+1}">×</button></div>`).join("")}
+ ${btn("link","madd","",lf?"Add another run":"Add another section")}
+ <p style="font-weight:600;margin-top:12px">Extra for waste</p><div class="seg" style="margin-top:6px">${[0,5,10,15].map(w=>btn("","mwaste",w,w?w+"%":"None",M.waste===w)).join("")}</div>
+ <div class="tot" style="margin-top:18px"><span>Total</span><b id="mtot"></b></div><div class="stack"><button class="cta" data-act="muse">Use this</button><button class="alt" data-act="mclose">Cancel</button></div>`;
+ mTotal();
+}
+const mValue=()=>{const t=M.rows.reduce((s,r)=>s+num(r[0])*(M.u==="lf"?1:num(r[1])),0)*(1+M.waste/100);return Math.round((M.u==="sq"?t/100:t)*10)/10};
+function mTotal(){const v=mValue();$("mtot").textContent=qtyText({qty:v,u:M.u})}
 
 /* ---------- actions ---------- */
 let undoFn=null,tid;
 function toast(msg,undo){
- undoFn=undo||null;
- $("toast").innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-act="undo">Undo</button>':""}`;
- $("toast").classList.add("show");clearTimeout(tid);tid=setTimeout(()=>$("toast").classList.remove("show"),undo?7000:3500);
+ undoFn=undo||null;$("toast").innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-act="undo">Undo</button>':""}`;
+ $("toast").classList.add("show");clearTimeout(tid);tid=setTimeout(()=>$("toast").classList.remove("show"),undo?7000:3000);
 }
-function go(id){const h=id?"#"+id:"";if(location.hash===h||(!id&&!location.hash)){render();scrollTo(0,0)}else location.hash=h}
-function redraw(focusSel){const y=scrollY;render();scrollTo(0,y);if(focusSel)document.querySelector(focusSel)?.focus({preventScroll:true})}
-function withUndo(msg,fn){const before=JSON.stringify(Q);fn();save();render();toast(msg,()=>{Q=JSON.parse(before);save();render()})}
+function go(h){if(page()===h){render();scrollTo(0,0)}else location.hash=h}
+function redraw(sel){const y=scrollY;render();scrollTo(0,y);if(sel)document.querySelector(sel)?.focus({preventScroll:true})}
+function withUndo(msg,fn){const before=JSON.stringify({all,cur:Q.id});fn();save();render();toast(msg,()=>{const b=JSON.parse(before);all=b.all;Q=all.find(q=>q.id===b.cur);save(false);render()})}
+const sel=(act,v)=>`[data-act="${act}"][data-v="${CSS.escape(v)}"]`;
+const draft=()=>drafts[view().id];
+function afterPick(d){picking=false;tried=false;render();scrollTo(0,0);if(!num(d.qty))$("qty").focus({preventScroll:true})}
 
 const ACT={
- home(){go("")},
- open(v){if(editing){editing=null;delete drafts[v]}tried=false;go(v)},
- sys(v){const c=view(),old=drafts[c.id];if(old.sys===v)return;const s=c.sys.find(x=>x.id===v),d=drafts[c.id]=newDraft(c.id);
-  const os=c.sys.find(x=>x.id===old.sys);if(os&&os.u===s.u)d.qty=old.qty;
-  d.sys=v;if(s.o.length===1)d.opt=s.o[0].n;tried=false;redraw(`[data-act=sys][data-v="${v}"]`)},
- opt(v){const d=drafts[view().id];d.opt=v;const r=resolve(d);
-  for(const a of r.s.a)if(a.n in d.add&&!allowed(a,r.oi))delete d.add[a.n];
-  redraw(`[data-act=opt][data-v="${CSS.escape(v)}"]`)},
- ch(v){const [t,n]=v.split("|"),d=drafts[view().id];d.ch[t]=n;redraw(`[data-act=ch][data-v="${CSS.escape(v)}"]`)},
- add(v){const d=drafts[view().id],s=resolve(d).s,a=s.a.find(x=>x.n===v);let f=null;
+ home(){go("")},quotes(){go("quotes")},review(){go("review")},
+ open(v){editing=null;tried=false;picking=!(drafts[v]&&drafts[v].opt);go(v)},
+ sys(v){const c=view(),old=draft();if(old.sys!==v){
+   const s=c.sys.find(x=>x.id===v),os=c.sys.find(x=>x.id===old.sys),d=drafts[c.id]=newDraft(c.id);
+   if(os&&os.u===s.u)d.qty=old.qty;d.sys=v;if(s.o.length===1){d.opt=s.o[0].n;afterPick(d);return}}
+  else if(old.opt){const s=resolve(old).s;if(s.o.length===1){afterPick(old);return}}
+  redraw(sel("sys",v));$("opts")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},
+ opt(v){const d=draft();d.opt=v;const r=resolve(d);for(const a of r.s.a)if(a.n in d.add&&!allowed(a,r.oi))delete d.add[a.n];afterPick(d)},
+ change(){picking=true;render();scrollTo(0,0)},
+ step(v){const d=draft();d.qty=String(Math.max(0,Math.round((num(d.qty)+Number(v))*100)/100)||"");$("qty").value=d.qty;live()},
+ ch(v){const [t,n]=v.split("|");draft().ch[t]=n;redraw(sel("ch",v))},
+ add(v){const d=draft(),s=resolve(d).s,a=s.a.find(x=>x.n===v);let f=null;
   if(v in d.add)delete d.add[v];
-  else{
-   if(a.g)for(const b of s.a)if(b!==a&&b.g&&b.n in d.add&&b.g.split(" ").some(g=>a.g.split(" ").includes(g))){if(b.u===a.u)d.add[v]=d.add[b.n];delete d.add[b.n]}
-   d.add[v]??="";
-   if(!a.tbd&&autoQty(a,s,1)===null)f="#q"+s.a.indexOf(a);
-  }
-  redraw(f||`[data-act=add][data-v="${CSS.escape(v)}"]`)},
- commit(){const c=view(),d=drafts[c.id],r=calc(d);tried=true;
-  if(!r){toast(d.sys?"Choose an option first.":"Choose a system first.");return}
-  if(r.needQty){live();toast(r.s.nobase?"Choose the work needed first.":"Enter a quantity first.");$("qty")?.focus();return}
-  if(r.missing.length){live();toast(`Enter a quantity for: ${r.missing[0]}`);document.querySelector("input.miss")?.focus();return}
-  const item=JSON.parse(JSON.stringify(d)),was=editing;
-  if(was)Q.items[was.i]=item;else Q.items.push(item);
-  editing=null;tried=false;delete drafts[c.id];save();go("");toast(was?"Changes saved.":`${c.n} added to the quote.`)},
- resetcfg(){const id=view().id;drafts[id]=newDraft(id);tried=false;render();scrollTo(0,0)},
- edit(v){const i=+v,d=JSON.parse(JSON.stringify(Q.items[i]));drafts[d.cat]=d;editing={i,cat:d.cat};tried=false;go(d.cat)},
- dup(v){Q.items.splice(+v+1,0,JSON.parse(JSON.stringify(Q.items[+v])));save();redraw();toast("Service duplicated.")},
+  else{for(const b of s.a)if(b.n in d.add&&clash(a,b)){if(b.u===a.u)d.add[v]=d.add[b.n];delete d.add[b.n]}
+   d.add[v]??=a.u==="ea"?"1":"";
+   if(!a.tbd&&!d.add[v]&&autoQty(a,s,1)===null)f="#q"+s.a.indexOf(a)}
+  redraw(f||sel("add",v))},
+ commit(){const c=view(),d=draft(),r=calc(d);tried=true;
+  if(!r){toast("Pick a system first.");return}
+  if(r.needQty){live();toast(r.s.nobase?"Choose the work needed first.":"Enter the size first.");if(!r.s.nobase){scrollTo(0,0);$("qty").focus()}return}
+  if(r.missing.length){live();toast(`How much? ${r.missing[0]}`);document.querySelector("[data-addq].miss")?.focus();return}
+  const was=editing,item=copyOf(d);if(was)Q.items[was.i]=item;else Q.items.push(item);
+  editing=null;tried=false;delete drafts[c.id];save();go("");toast(was?"Changes saved.":`${c.n} added.`)},
+ resetcfg(){const id=view().id;drafts[id]=newDraft(id);tried=false;picking=true;render();scrollTo(0,0)},
+ edit(v){const i=+v,d=copyOf(Q.items[i]);drafts[d.cat]=d;editing={i,cat:d.cat};tried=false;picking=false;go(d.cat)},
+ dup(v){Q.items.splice(+v+1,0,copyOf(Q.items[+v]));save();redraw();toast("Service duplicated.")},
  remove(v){withUndo("Service removed.",()=>Q.items.splice(+v,1))},
- clear(){withUndo("Started a new quote.",()=>{Q=blank();drafts={}})},
+ new(){const had=!empty(Q);startNew();go("");toast(had?"New quote. The last one is under Saved.":"New quote started.")},
+ load(v){Q=all.find(q=>q.id===v);drafts={};save(false);go("")},
+ dupq(v){const q=copyOf(all.find(x=>x.id===v)),b=blank();all.unshift({...q,id:b.id,at:b.at,job:(q.job||"Untitled quote")+" (copy)"});save(false);redraw();toast("Quote duplicated.")},
+ delq(v){withUndo("Quote deleted.",()=>{all=all.filter(q=>q.id!==v);if(Q.id===v){Q=blank();all.unshift(Q);drafts={}}})},
  resetmargin(){Q.margin=SHEET_MARGIN;save();redraw()},
  undo(){$("toast").classList.remove("show");if(undoFn)undoFn();undoFn=null},
- copy(){copyText(quoteText(false))},
- copyfull(){copyText(quoteText(true))}
+ lines(){lines=!lines;redraw('[data-act="lines"]')},
+ async share(){try{await navigator.share({title:`Estimate${Q.job?" for "+Q.job:""}`,text:quoteText()})}catch(e){if(e.name!=="AbortError")copyText(quoteText())}},
+ copy(){copyText(quoteText())},print(){window.print()},
+ measure(){M={u:resolve(draft()).s.u,rows:[["",""]],waste:0};measureHTML();$("dlg").showModal();$("m0a").focus()},
+ madd(){M.rows.push(["",""]);measureHTML();$(`m${M.rows.length-1}a`).focus()},
+ mdel(v){M.rows.splice(+v,1);if(!M.rows.length)M.rows=[["",""]];measureHTML()},
+ mwaste(v){M.waste=+v;measureHTML();document.querySelector(sel("mwaste",v)).focus()},
+ muse(){const v=mValue();if(!v){$("m0a").focus();return}draft().qty=String(v);$("dlg").close();redraw()},
+ mclose(){$("dlg").close()}
 };
-function quoteText(full){
- const out=[];if(Q.job.trim())out.push(Q.job.trim(),"");
- for(const d of Q.items){const r=calc(d);if(!r)continue;
-  out.push(`${r.c.n}: ${totalText(r)}`);
-  for(const l of r.lines){if(!full&&l.hide)continue;out.push(`- ${l.n}${l.u?` (${qtyText(l)})`:""}${full?": "+(l.tbd?"TBD":range(l.lo,l.hi)):l.tbd?": price to be confirmed":""}`)}
-  out.push("")}
- out.push(`Total: ${totalText(totals(Q.items))}`);
- if(Q.notes.trim())out.push("",Q.notes.trim());
- return out.join("\n").replace(/–/g,"-").replace(/ \+ TBD/g," plus items to be confirmed").replace(/Price TBD/g,"Price to be confirmed");
-}
 /* Copies inside the tap itself, which iPhone Safari requires. */
 async function copyText(text){
  const ta=document.createElement("textarea");ta.value=text;ta.readOnly=true;ta.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
  let ok=false;try{ok=document.execCommand("copy")}catch(e){}
- ta.remove();
- if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
- toast(ok?"Quote copied.":"This browser blocked copying. Try again in Safari or Chrome.");
+ ta.remove();if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+ toast(ok?"Copied. Paste it anywhere.":"This browser blocked copying. Try Safari or Chrome.");
 }
-
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)ACT[b.dataset.act](b.dataset.v)});
+document.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("mk")){e.preventDefault();ACT.open(e.target.dataset.v)}
+ else if(e.key==="Enter"&&e.target.matches("input"))e.target.blur();
+});
 document.addEventListener("input",e=>{const el=e.target;
  if(el.dataset.bind){Q[el.dataset.bind]=el.value;save();return}
- if(el.id==="margin"){Q.margin=clampMargin(el.value);save();const t=totals(Q.items),w=smallJob(t);$("mval").textContent=Q.margin+"%";$("qtot").textContent=totalText(t);$("qwarn").innerHTML=w?`<div class="warn">${w}</div>`:"";return}
- const c=view();if(!c)return;const d=drafts[c.id];
- if(el.id==="qty"){d.qty=el.value;live()}
- else if(el.dataset.addq){d.add[el.dataset.addq]=el.value;live()}
+ if(el.dataset.m){const [i,k]=el.dataset.m.split("|");M.rows[i][k]=el.value;mTotal();return}
+ if(el.id==="margin"){Q.margin=clampMargin(el.value);save();const t=totals(Q.items);$("mval").textContent=Q.margin+"%";$("qtot").textContent=totalText(t);$("qwarn").innerHTML=warnHTML([smallJob(t)].filter(Boolean));homeBar();return}
+ if(!view())return;const d=draft();
+ if(el.id==="qty"){d.qty=el.value;live()}else if(el.dataset.addq){d.add[el.dataset.addq]=el.value;live()}
 });
 document.addEventListener("change",e=>{if(e.target.id==="margin")redraw("#margin")});
 /* Scrolling over a focused number box should move the page, not the number. */
 document.addEventListener("wheel",()=>{const a=document.activeElement;if(a&&a.type==="number")a.blur()},{passive:true});
-addEventListener("hashchange",()=>{const c=view();if(editing&&(!c||c.id!==editing.cat)){delete drafts[editing.cat];editing=null}render();scrollTo(0,0)});
-load();render();
+addEventListener("hashchange",()=>{const c=view();if(editing&&(!c||c.id!==editing.cat)){delete drafts[editing.cat];editing=null}if(c&&!(drafts[c.id]&&drafts[c.id].opt))picking=true;if($("dlg").open)$("dlg").close();render();scrollTo(0,0)});
+load();if(view())picking=true;render();
 </script>
 </body>
 </html>
