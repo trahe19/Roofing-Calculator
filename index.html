@@ -3,1447 +3,525 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#073B4C">
+<meta name="robots" content="noindex">
 <title>Quick Quote</title>
 <style>
-
-:root{--bg:#f4f5f7;--card:#fff;--text:#111827;--muted:#667085;--line:#d9dde5;--accent:#111827;--accent2:#2563eb}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
-header{padding:8px 4px 18px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:30px;margin:4px 0 2px}.sub{color:var(--muted);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
-input,select{width:100%;font-size:18px;padding:13px 12px;border:1px solid #cfd4dc;border-radius:11px;background:#fff;color:var(--text)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
-.section-title{font-size:16px;font-weight:800;margin-bottom:12px}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choice button,.add button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 10px;font-size:14px;font-weight:700;color:var(--text)}
-.choice button.active,.add button.active{background:#111827;color:#fff;border-color:#111827}
-.add{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.add button{display:flex;justify-content:space-between;align-items:center;text-align:left}
-.add button span{font-weight:600}
-.result{background:#111827;color:#fff;border-radius:18px;padding:18px;margin-top:14px}
-.result .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:800}
-.range{font-size:34px;font-weight:900;margin:4px 0 12px;line-height:1.1}
-.breakdown{border-top:1px solid rgba(15,107,120,.18);padding-top:12px;font-size:14px;color:var(--ink)}
-.row{display:flex;justify-content:space-between;gap:12px;margin:7px 0}.row span:first-child{opacity:.78}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.actions button{padding:13px;border:0;border-radius:11px;font-weight:800;font-size:14px}
-.primary{background:#fff;color:#111827}.secondary{background:#273244;color:#fff}
-.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:10px}
-.hidden{display:none}
-@media(max-width:430px){.grid,.choice,.add{grid-template-columns:1fr}.range{font-size:30px}}
-
-.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.category-grid button{border:1px solid var(--line);background:#fff;border-radius:13px;padding:16px 12px;font-size:15px;font-weight:800;text-align:left}
-.category-grid button.active{background:#111827;color:#fff;border-color:#111827}
-.back{border:0;background:transparent;padding:7px 0;font-weight:800;color:#667085;font-size:14px}
-.module.hidden{display:none}
-@media(max-width:430px){.category-grid{grid-template-columns:1fr}}
-.repair-only{display:none}.repair-only.show{display:block}
-/* Quick Quote — coastal/ocean theme */
-:root{
-  --ocean:#0F6B78;
-  --ocean-dark:#084C5A;
-  --ocean-deep:#073B4C;
-  --ocean-light:#EAF7F8;
-  --ocean-mid:#B9DDE2;
-  --sand:#F7F4ED;
-  --ink:#18343B;
-  --muted:#667D82;
-  --white:#FFFFFF;
+:root{--ocean:#0F6B78;--dark:#084C5A;--deep:#073B4C;--light:#E6F4F5;--mid:#B9DDE2;--ink:#18343B;--muted:#566E74;--line:#D5E3E6;--bg:#F2F7F7;--card:#fff;--warn:#7A4B00;--warnbg:#FFF4DC;--warnline:#EBCF94}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E2A33B;outline-offset:2px}
+header{background:linear-gradient(120deg,var(--deep),var(--ocean));color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+.hin{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:44px}
+.hin h1{font-size:22px;line-height:1.15;margin:0}
+.hin p{margin:2px 0 0;font-size:13px;color:#D3EAED}
+.back{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:22px;line-height:1}
+main{max-width:1040px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+main.cfg{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.col{display:grid;gap:16px;align-content:start;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:17px;margin:0 0 12px;color:var(--dark)}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 12px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.opts.short{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.o{display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;min-height:50px;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.o small,.a small{font-weight:500;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.o[aria-pressed=true]{background:var(--light);border-color:var(--ocean);box-shadow:inset 0 0 0 1px var(--ocean);color:var(--deep)}
+.o:hover{border-color:var(--ocean)}
+.alist{display:grid;gap:8px}
+.a{border:1.5px solid var(--line);border-radius:11px;background:#fff}
+.a.on{background:var(--light);border-color:var(--ocean)}
+.a>button{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:10px 12px;min-height:50px;font-size:15px;font-weight:600;border-radius:11px}
+.a .tx{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.box{flex:none;width:22px;height:22px;border:2px solid #8FB3B9;border-radius:6px;background:#fff;display:grid;place-items:center;color:#fff;font-size:14px;line-height:1}
+.on .box{background:var(--ocean);border-color:var(--ocean)}
+.aq{display:flex;align-items:center;gap:8px;padding:0 12px 12px 46px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.aq input{width:110px}
+input,textarea{width:100%;background:#fff;border:1.5px solid #A9C3C8;border-radius:10px;padding:10px 12px;font-size:17px;min-height:46px}
+input.miss{border-color:#B4452F}
+label.f{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.big input{width:170px;font-size:24px;font-weight:700}
+.big span{color:var(--muted)}
+.svc{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.svc button{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:64px;padding:12px;text-align:left;font-weight:700;color:var(--deep)}
+.svc button:hover{border-color:var(--ocean);background:var(--light)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:14.5px}
+.row>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.row+.row{border-top:1px solid #EAF1F2}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--mid);margin-top:10px;padding-top:12px;font-weight:700}
+.tot b{font-size:25px;color:var(--dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+.p{background:var(--ocean);color:#fff;border:0;border-radius:11px;min-height:50px;padding:10px 18px;font-weight:700}
+.p:hover{background:var(--dark)}
+.s{background:#fff;border:1.5px solid var(--mid);color:var(--dark);border-radius:11px;min-height:46px;padding:9px 14px;font-weight:600}
+.s:hover{background:var(--light)}
+.t{background:none;border:0;color:var(--ocean);font-weight:600;font-size:14.5px;min-height:44px;padding:4px 10px 4px 0;text-decoration:underline;text-underline-offset:3px}
+.btns{display:grid;gap:8px;margin-top:14px}
+.warn{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:10px}
+.item{border-top:1px solid var(--line);padding:12px 0 4px}
+.item:first-child{border-top:0;padding-top:0}
+.item h3{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:16px;flex-wrap:wrap}
+.item h3 span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.item p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.empty{color:var(--muted);margin:0}
+details{border-top:1px solid var(--line);margin-top:14px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:15px}
+input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--ocean)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--mid);box-shadow:0 -4px 18px rgba(7,59,76,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.bar div{font-size:13px;color:var(--muted);min-width:0}
+.bar b{display:block;font-size:20px;color:var(--dark);font-variant-numeric:tabular-nums}
+.bar .p{flex:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;border-radius:11px;padding:6px 8px 6px 16px;display:none;align-items:center;gap:10px;z-index:9;max-width:calc(100vw - 32px);font-size:15px;min-height:48px}
+#toast.show{display:flex}
+#toast button{background:none;border:0;color:#A5E3EA;font-weight:700;min-height:44px;padding:0 10px}
+#toast span{padding-right:8px}
+.deskadd{display:none}
+@media(min-width:860px){
+ main{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);align-items:start}
+ main.cfg{padding-bottom:40px}
+ .side{position:sticky;top:16px}
+ .bar{display:none}.deskadd{display:block;width:100%}
+ #toast{bottom:28px}
 }
-body{background:linear-gradient(180deg,#F7FBFB 0%,#F2F8F8 100%);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--ocean-deep) 0%,var(--ocean) 100%);box-shadow:0 6px 20px rgba(7,59,76,.16)}
-button.primary,.actions .primary{background:var(--ocean);border-color:var(--ocean);color:#fff}
-button.primary:hover,.actions .primary:hover{background:var(--ocean-dark);border-color:var(--ocean-dark)}
-button.secondary,.actions .secondary{background:#fff;border-color:var(--ocean-mid);color:var(--ocean-dark)}
-button.secondary:hover,.actions .secondary:hover{background:var(--ocean-light)}
-.choice button.active,.add button.active{background:var(--ocean-light);border-color:var(--ocean);color:var(--ocean-dark);box-shadow:0 0 0 2px rgba(15,107,120,.08)}
-.section-title{color:var(--ocean-dark)}
-.result{border-color:var(--ocean-mid);background:linear-gradient(180deg,#fff 0%,#F8FCFC 100%)}
-.range{color:var(--ocean-dark)}
-.quote-total strong{color:var(--ocean-dark)}
-.quote-item{border-bottom-color:#D9EAED}
-.card{box-shadow:0 5px 18px rgba(7,59,76,.06)}
-
-/* Heading readability */
-header h1, header h2, header .title, header .subtitle{
-  color:#FFFFFF !important;
-  text-shadow:0 2px 4px rgba(0,0,0,.28);
-}
-header{color:#FFFFFF}
-
-/* Quick Quote top branding */
-header h1, header h2, header .title, header .brand, header .logo, header .app-title{
-  color:#FFFFFF !important;
-  text-shadow:0 2px 4px rgba(0,0,0,.30) !important;
-}
-.home-brand{color:var(--ocean-dark);margin:0 0 18px}
-
-.app-brand{
-  color:#FFFFFF !important;
-  opacity:1 !important;
-  text-shadow:0 2px 5px rgba(0,0,0,.35) !important;
-  font-weight:900 !important;
-}
-
-/* Final Quick Quote typography */
-header{
-  padding:14px 6px 20px;
-  background:linear-gradient(135deg,var(--ocean-deep),var(--ocean));
-  border-radius:0 0 18px 18px;
-  margin:0 -14px 18px;
-  padding-left:20px;
-  padding-right:20px;
-}
-.app-brand{
-  color:#fff !important;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.16em;
-  line-height:1;
-  margin-bottom:7px;
-  text-shadow:0 2px 5px rgba(0,0,0,.28) !important;
-}
-.page-title{
-  color:#fff !important;
-  font-size:28px;
-  line-height:1.15;
-  font-weight:850;
-  margin:0;
-  text-shadow:0 2px 5px rgba(0,0,0,.25);
-}
-.home-brand{
-  color:var(--ocean-dark);
-  font-size:26px;
-  line-height:1.15;
-  font-weight:850;
-  margin:4px 0 18px;
-}
-
-/* Navigation state: hidden category content must never remain in layout. */
-#categoryView.hidden{display:none !important}
-#homeView.hidden{display:none !important}
-
-.margin-control{margin:14px 0 18px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px}.margin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.margin-control input[type="range"]{width:100%;display:block;margin:4px 0 6px}.margin-scale{display:flex;justify-content:space-between;font-size:.78rem;opacity:.7}</style>
+</style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="eyebrow app-brand">QUICK QUOTE</div>
-<h1 id="title" class="page-title"></h1>
-</header>
-
-<div id="homeView">
-<div class="home-brand">Transform Charleston Services</div>
-<div class="card">
-<div class="section-title">Select a category</div>
-<div class="category-grid">
-<button onclick="openCategory('roofing')">Roofing</button>
-<button onclick="openCategory('siding')">Siding</button>
-<button onclick="openCategory('fascia')">Fascia / Soffits</button>
-<button onclick="openCategory('decking')">Decking</button>
-<button onclick="openCategory('gutters')">Gutters</button>
-<button onclick="openCategory('painting')">Painting</button>
-</div>
-</div>
-
-<div class="card" id="quoteCard">
-  <div class="section-title">Quick Quote</div>
-  <div id="quoteItems"><div class="note">No services added yet.</div></div>
-  <div class="margin-control">
-  <div class="margin-head"><span>Margin</span><strong id="marginValue">45%</strong></div>
-  <input id="marginSlider" type="range" min="0" max="100" step="1" value="45" oninput="setMargin(this.value)">
-  <div class="margin-scale"><span>0%</span><span>100%</span></div>
-</div>
-<div class="quote-total">
-    <span>Total Quick Quote</span>
-    <strong id="quoteTotal">$0–$0</strong>
-  </div>
-  <div class="actions">
-    <button class="primary" onclick="copyQuote()">Copy Quote</button>
-    <button class="secondary" onclick="resetQuote()">Clear Quote</button>
-  </div>
-</div>
-</div>
-
-<div id="categoryView" class="hidden">
-<button class="back" onclick="goHome()">← All categories</button>
-
-<!-- Roofing module preserved from V3; do not modify. -->
-<div id="roofingModule" class="module">
-
-
-<div class="card">
-  <div class="section-title">1. Roof size</div>
-  <label for="squares">Squares</label>
-  <input id="squares" type="number" min="0" step="0.1" value="0" inputmode="decimal" oninput="calculate()">
-</div>
-
-<div class="card">
-  <div class="section-title">2. Roofing system</div>
-  <div class="choice" id="system">
-    <button data-value="atlas" onclick="choose('system','atlas')">Pinnacle Pristine</button>
-    <button data-value="sun" onclick="choose('system','sun')">Pinnacle SUN</button>
-    <button data-value="storm" onclick="choose('system','storm')">StormMaster Shake</button>
-    <button data-value="5v" onclick="choose('system','5v')">5V Metal</button>
-    <button data-value="snap" onclick="choose('system','snap')">Standing Seam Snap-Lock</button>
-    <button data-value="mech" onclick="choose('system','mech')">Standing Seam Mechanical</button>
-    <button data-value="brava" onclick="choose('system','brava')">Brava Shake / Slate</button>
-  </div>
-</div>
-
-<div class="card" id="pitchCard">
-  <div class="section-title">3. Pitch</div>
-  <div class="choice" id="pitch">
-    <button data-value="low" onclick="choose('pitch','low')">4/12–8/12</button>
-    <button data-value="mid" onclick="choose('pitch','mid')">9/12–10/12</button>
-    <button data-value="high" onclick="choose('pitch','high')">11/12+</button>
-  </div>
-</div>
-
-<div class="card">
-  <div class="section-title">4. Quick add-ons</div>
-  <div class="add">
-    <button id="chimneyFlashing" onclick="toggleAdd('chimneyFlashing')"><span>Chimney flashing</span><b>+$200/ea</b></button>
-<button id="ice" onclick="toggleAdd('ice')"><span>Ice & water — entire deck</span><b>+$60/sq</b></button>
-    <button id="valley" onclick="toggleAdd('valley')"><span>Open metal valleys</span><b>+$35/LF</b></button>
-    <button id="ridge" onclick="toggleAdd('ridge')"><span>High-profile ridge cap</span><b>+$20/LF</b></button>
-    <button id="vent" onclick="toggleAdd('vent')"><span>Deck intake/exhaust vent</span><b>+$16/LF</b></button>
-    <button id="distance" onclick="toggleAdd('distance')"><span>Kiawah / distance charge</span><b>+$60/sq</b></button>
-  </div>
-</div>
-
-<div class="card hidden" id="metalCard">
-  <div class="section-title">Metal upgrades</div>
-  <div class="add">
-    <button id="metal_smp" onclick="toggleAdd('metal_smp')"><span>SMP paint finish</span><b>+$40/sq</b></button>
-    <button id="metal_kynar" onclick="toggleAdd('metal_kynar')"><span>Kynar (PVDF) finish</span><b>+$80/sq</b></button>
-    <button id="metal_aluminum" onclick="toggleAdd('metal_aluminum')"><span>.032" aluminum</span><b>+$125–150/sq</b></button>
-    <button id="metal_backer" onclick="toggleAdd('metal_backer')"><span>Backer-rod</span><b>+$50/sq</b></button>
-  </div>
-</div>
-
-<div class="card hidden" id="bravaCard">
-  <div class="section-title">Brava upgrades</div>
-  <div class="add">
-    <button id="brava_solid" onclick="toggleAdd('brava_solid')"><span>Solid tiles on rake edges & valleys</span><b>+$150/sq</b></button>
-    <button id="brava_al" onclick="toggleAdd('brava_al')"><span>.032" aluminum flashings</span><b>+$50/sq</b></button>
-    <button id="brava_cu" onclick="toggleAdd('brava_cu')"><span>Copper flashings</span><b>+$120/sq</b></button>
-  </div>
-</div>
-
-<div class="card">
-  <div class="section-title">Upgrades — all roofing systems</div>
-  <div class="add">
-    <button id="resheet" onclick="toggleAdd('resheet')"><span>Full roof resheet</span><b>+$260–340/sq</b></button>
-  </div>
-</div>
-
-<div class="card">
-  <div class="section-title">Upgrade quantities</div>
-  <div class="grid">
-    <div><label for="valleyLf">Open valley LF</label><input id="valleyLf" type="number" min="0" step="1" value="0" oninput="calculate()"></div>
-    <div><label for="counterLf">Counter-flashing LF — mortared walls</label><input id="counterLf" type="number" min="0" step="1" value="0" oninput="calculate()"></div>
-    <div><label for="ridgeLf">High-profile ridge LF</label><input id="ridgeLf" type="number" min="0" step="1" value="0" oninput="calculate()"></div>
-    <div><label for="ventLf">Vent LF</label><input id="ventLf" type="number" min="0" step="1" value="0" oninput="calculate()"></div>
-    <div><label for="chimneys">Chimneys (informational)</label><input id="chimneys" type="number" min="0" step="1" value="0" oninput="calculate()"></div>
-    <div><label for="crickets">New crickets</label><input id="crickets" type="number" min="0" step="1" value="0" oninput="calculate()"></div>
-  </div>
-</div>
-
-<div class="result">
-  <div class="label">Quick quote</div>
-  <div class="range" id="range">$0–$0</div>
-  <div class="breakdown" id="breakdown"></div>
-  <div class="actions">
-    <button class="primary" onclick="copyRoofQuote()">Copy quote</button><button class="primary" onclick="addToQuote('roof')">Add to Quote</button>
-    <button class="secondary" onclick="resetApp()">Reset</button>
-  </div>
-</div>
-
-<div class="note">Pricing is based on the uploaded internal roofing pricing sheet. Ranges are intentionally rough; the app is designed for an on-site quote, not a final contract price.</div>
-</div>
-
-
-</div>
-
-<div id="sidingModule" class="module hidden">
-<div class="card"><div class="section-title">1. Siding quantity</div>
-<label for="sidSq">Siding squares</label><input id="sidSq" type="number" min="0" step=".1" value="0" oninput="calcSiding()"></div>
-
-<div class="card"><div class="section-title">2. Siding type</div><div class="choice" id="sidTypes">
-<button data-t="vinyl" onclick="chooseSidType('vinyl')">Vinyl</button>
-<button data-t="hardie" onclick="chooseSidType('hardie')">James Hardie</button>
-<button data-t="everlast" onclick="chooseSidType('everlast')">Everlast</button>
-<button data-t="bellara" onclick="chooseSidType('bellara')">VicWest Bellara</button>
-<button data-t="cedar" onclick="chooseSidType('cedar')">Cedar</button>
-<button data-t="chamclad" onclick="chooseSidType('chamclad')">ChamClad</button>
-<button data-t="nucedar" onclick="chooseSidType('nucedar')">NuCedar</button>
-<button data-t="millboard" onclick="chooseSidType('millboard')">Millboard</button>
-</div></div>
-
-<div class="card"><div class="section-title">3. Specific siding option</div><div class="choice" id="sidOptions"></div></div>
-
-<div class="card"><div class="section-title">4. Demo, House-Wrap, Flashing Tape</div><div class="sub">House-wrap and flashing options below are priced from the siding pricing sheet. Demo does not have a separate dollar amount listed on the sheet.</div><div class="add" id="sidDemo"></div></div>
-
-<div class="card"><div class="section-title">5. Upgrades for selected siding</div><div class="add" id="sidUpgrades"></div></div>
-
-<div class="card"><div class="section-title">6. Upgrade quantities</div><div class="grid">
-<div><label>Windows / doors</label><input id="sidWindows" type="number" min="0" value="0" oninput="calcSiding()"></div>
-<div><label>Single-car garage doors</label><input id="sidSingleGarage" type="number" min="0" value="0" oninput="calcSiding()"></div>
-<div><label>Double-car garage doors</label><input id="sidDoubleGarage" type="number" min="0" value="0" oninput="calcSiding()"></div>
-
-
-<div><label>Paint area (sq ft)</label><input id="sidPaintSqFt" type="number" min="0" value="0" oninput="calcSiding()"></div>
-<div><label>Paint trim LF</label><input id="sidPaintLf" type="number" min="0" value="0" oninput="calcSiding()"></div><div><label>Aluminum drip-cap LF</label><input id="sidAlumLf" type="number" min="0" value="0" oninput="calcSiding()"></div><div><label>Copper drip-cap LF</label><input id="sidCopperLf" type="number" min="0" value="0" oninput="calcSiding()"></div>
-</div></div>
-
-<div id="hardieRepairCard" class="card repair-only"><div class="section-title">7. Repairs</div>
-<div class="sub">Hardie Lap Siding Repairs — Includes Sealing and Painting</div>
-<div class="choice" id="hardieRepairs">
-<button type="button" data-repair="510" onclick="chooseHardieRepair('510')">5–10 boards — $250/board</button>
-<button type="button" data-repair="1020" onclick="chooseHardieRepair('1020')">10–20 boards — $220/board</button>
-<button type="button" data-repair="2030" onclick="chooseHardieRepair('2030')">20–30 boards — $190/board</button>
-<button type="button" data-repair="30" onclick="chooseHardieRepair('30')">30+ boards — $160/board</button>
-</div><div id="hardieRepairQty" class="repair-only"></div></div>
-<div class="result"><div class="label">Quick quote</div><div class="range" id="sidRange">$0–$0</div><div class="breakdown" id="sidBreakdown"></div><div class="actions">
-    <button class="primary" onclick="copyServiceQuote('sid')">Copy quote</button>
-    <button class="primary" onclick="addToQuote('sid')">Add to Quote</button><button class="secondary" onclick="resetService('sid')">Reset</button>
-  </div></div>
-</div>
-
-<div id="fasciaModule" class="module hidden">
-<div class="card">
-<div class="section-title">1. Quantity</div>
-<div class="grid">
-<div><label>Squares</label><input id="fasSq" type="number" min="0" value="0" oninput="calcFascia()"></div>
-<div><label>Linear feet</label><input id="fasLf" type="number" min="0" value="0" oninput="calcFascia()"></div>
-</div>
-<div class="note">Use squares for square-priced systems and LF for linear-foot-priced systems.</div>
-</div>
-
-<div class="card"><div class="section-title">2. Soffit / fascia type</div>
-<div class="choice" id="fasTypes">
-<button data-t="vinyl" onclick="chooseFasType('vinyl')">Vinyl</button>
-<button data-t="vicwest" onclick="chooseFasType('vicwest')">VicWest Steel</button>
-<button data-t="hardie" onclick="chooseFasType('hardie')">James Hardie</button>
-<button data-t="wood" onclick="chooseFasType('wood')">Wood</button>
-<button data-t="chamclad" onclick="chooseFasType('chamclad')">ChamClad</button>
-<button data-t="azek" onclick="chooseFasType('azek')">AZEK PVC</button>
-</div></div>
-
-<div class="card"><div class="section-title">3. Specific option</div><div class="choice" id="fasOptions"></div></div>
-
-<div class="card"><div class="section-title">4. Demo</div>
-<div class="note">Demo is included in the pricing for all soffit and fascia systems on the pricing sheet.</div>
-</div>
-
-<div class="card"><div class="section-title">5. Upgrades for selected option</div><div class="add" id="fasUpgrades"></div></div>
-
-<div class="result"><div class="label">Quick quote</div><div class="range" id="fasRange">$0–$0</div><div class="breakdown" id="fasBreakdown"></div><div class="actions">
-<button class="primary" onclick="copyServiceQuote('fas')">Copy quote</button>
-<button class="primary" onclick="addToQuote('fas')">Add to Quote</button><button class="secondary" onclick="resetService('fas')">Reset</button>
-</div></div>
-</div>
-
-<div id="deckingModule" class="module hidden">
-<div class="card"><div class="section-title">1. Deck size</div>
-<label for="deckSqFt">Square feet</label><input id="deckSqFt" type="number" min="0" value="0" oninput="calcDeck()">
-</div>
-<div class="card"><div class="section-title">2. Decking system</div><div class="choice" id="deckTypes">
-<button data-t="kdat" onclick="chooseDeckType('kdat')">KDAT 5/4" x 6"</button>
-<button data-t="armEss" onclick="chooseDeckType('armEss')">Armadillo Essentials</button>
-<button data-t="armEvo" onclick="chooseDeckType('armEvo')">Armadillo Evolution</button>
-<button data-t="ttLand" onclick="chooseDeckType('ttLand')">TimberTech Landmark</button>
-<button data-t="ttVintage" onclick="chooseDeckType('ttVintage')">TimberTech Vintage</button>
-<button data-t="ttWide" onclick="chooseDeckType('ttWide')">TimberTech Porch T&G — Wide</button>
-<button data-t="ttNarrow" onclick="chooseDeckType('ttNarrow')">TimberTech Porch T&G — Narrow</button>
-<button data-t="millboard" onclick="chooseDeckType('millboard')">Millboard Enhanced Grain</button>
-<button data-t="ipe" onclick="chooseDeckType('ipe')">IPE</button>
-</div></div>
-<div class="card"><div class="section-title">3. Upgrades</div><div class="add" id="deckUpgrades"></div></div>
-<div class="card"><div class="section-title">4. Demo</div><div class="note">Demo is included in all decking base prices on the pricing sheet.</div></div>
-<div class="result"><div class="label">Quick quote</div><div class="range" id="deckRange">$0–$0</div><div class="breakdown" id="deckBreakdown"></div><div class="actions"><button class="primary" onclick="copyServiceQuote('deck')">Copy quote</button><button class="primary" onclick="addToQuote('deck')">Add to Quote</button><button class="secondary" onclick="resetService('deck')">Reset</button></div></div>
-</div>
-
-<div id="guttersModule" class="module hidden">
-<div class="card"><div class="section-title">1. Gutter quantity</div>
-<div class="grid"><div><label for="gutLf">Linear feet</label><input id="gutLf" type="number" min="0" value="0" oninput="calcGutters()"></div>
-<div><label for="gutDs">Number of downspouts</label><input id="gutDs" type="number" min="0" value="0" oninput="calcGutters()"></div></div>
-</div>
-<div class="card"><div class="section-title">2. Downspout type</div><div class="choice" id="gutDsTypes">
-<button data-ds="k23" onclick="chooseGutDownspout('k23')">2" × 3" K-Style</button>
-<button data-ds="k34" onclick="chooseGutDownspout('k34')">3" × 4" K-Style</button>
-<button data-ds="k45" onclick="chooseGutDownspout('k45')">4" × 5" K-Style</button>
-<button data-ds="round4" onclick="chooseGutDownspout('round4')">4" Round</button>
-</div></div>
-<div class="card"><div class="section-title">3. Gutter system</div><div class="choice" id="gutTypes">
-<button data-t="k5" onclick="chooseGutType('k5')">5" K-Style</button>
-<button data-t="k6" onclick="chooseGutType('k6')">6" K-Style</button>
-<button data-t="k7" onclick="chooseGutType('k7')">7" K-Style</button>
-<button data-t="hr6" onclick="chooseGutType('hr6')">6" Half-Round</button>
-<button data-t="hr8" onclick="chooseGutType('hr8')">8" Half-Round</button>
-</div></div>
-<div class="card"><div class="section-title">4. Upgrades & charges</div><div class="add" id="gutUpgrades"></div></div>
-<div class="card"><div class="section-title">5. Gutter removal</div><div class="add" id="gutRemoval"></div></div>
-<div class="result"><div class="label">Quick quote</div><div class="range" id="gutRange">$0–$0</div><div class="breakdown" id="gutBreakdown"></div><div class="actions"><button class="primary" onclick="copyServiceQuote('gut')">Copy quote</button><button class="primary" onclick="addToQuote('gut')">Add to Quote</button><button class="secondary" onclick="resetService('gut')">Reset</button></div></div>
-</div>
-
-<div id="paintingModule" class="module hidden">
-<div class="card"><div class="section-title">1. Paint surface</div>
-<div class="choice" id="paintOptions">
-<button data-o="siding" onclick="choosePaintOption('siding')">Siding — Paint + Sealant</button>
-<button data-o="soffit" onclick="choosePaintOption('soffit')">Soffit — Paint + Sealant</button>
-<button data-o="trim" onclick="choosePaintOption('trim')">Frieze / Fascia / Window / Door / Band Board Trim — Paint + Sealant</button>
-<button data-o="masonry" onclick="choosePaintOption('masonry')">Brick / Masonry — Loxon XP Paint</button>
-</div></div>
-
-<div class="card"><div class="section-title">2. Quantity & height</div>
-<div class="grid">
-<div><label id="paintQtyLabel" for="paintQty">Square feet</label><input id="paintQty" type="number" min="0" value="0" oninput="calcPainting()"></div>
-<div><label for="paintStories">Stories</label><select id="paintStories" onchange="calcPainting()"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
-</div>
-<div class="note">The quantity field automatically switches between square feet and linear feet based on the selected service.</div>
-</div>
-
-<div class="card hidden" id="paintSidingLfCard">
-<div class="section-title">Siding Sealant / Reseal — Linear Feet</div>
-<label for="paintSidingLf">Linear feet of siding/trim receiving the upgraded sealant or reseal</label>
-<input id="paintSidingLf" type="number" min="0" value="0" oninput="calcPainting()">
-</div>
-
-<div class="card"><div class="section-title">3. Repair</div><div class="add" id="paintDemo"></div></div>
-<div class="card"><div class="section-title">4. Paint upgrades</div><div class="add" id="paintUpgrades"></div></div>
-
-<div class="result"><div class="label">Quick quote</div><div class="range" id="paintRange">$0–$0</div><div class="breakdown" id="paintBreakdown"></div><div class="actions">
-<button class="primary" onclick="copyEstimate('paint')">Copy quote</button>
-<button class="primary" onclick="addToQuote('paint')">Add to Quote</button><button class="secondary" onclick="resetService('paint')">Reset</button>
-</div></div>
-</div>
+<header><div class="hin" id="head"></div></header>
+<main id="app"></main>
+<div id="bar"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
+"use strict";
+/* ============================================================
+   PRICES. This is the only part to edit when the price sheet changes.
+   Source: "Exterior Consultants - Price Sheets.docx", read 2026-12-30.
 
-const data={
- atlas:{name:"Pinnacle Pristine", low:480, high:510, pitch:{low:[0,0],mid:[40,40],high:[70,65]}},
- storm:{name:"StormMaster Shake", low:560, high:590, pitch:{low:[0,0],mid:[40,40],high:[70,65]}},
- "5v":{name:"5V Metal", low:1200, high:1250, pitch:{low:[0,0],mid:[50,50],high:[100,100]}},
- snap:{name:"Standing Seam Snap-Lock", low:1450, high:1550, pitch:{low:[0,0],mid:[50,50],high:[100,100]}},
- mech:{name:"Standing Seam Mechanical", low:1600, high:1700, pitch:{low:[0,0],mid:[50,50],high:[100,100]}},
- brava:{name:"Brava Cedar Shake / Slate", low:2500, high:2700, pitch:{low:[0,0],mid:[200,100],high:[300,300]}}
-};
-let state={system:null,pitch:null,addons:{}};
+   Each option or add-on:  n name, p [low, high] or one price, u unit
+     sq = square (100 sq ft), sf = sq ft, lf = linear foot, ea = each, win = window, board = 8' board
+   only: option positions it applies to (first option is 0)
+   po:   a different price for each option, in option order
+   st:   a different price for each story choice (1, 2, 3)
+   g:    add-ons that share a letter group replace each other
+   tbd:  no price on the sheet, check with management
+   off:  carried over from the old app, not on the price sheet
+   hide: left out of the text copied for customers
+   ============================================================ */
+const SHEET_MARGIN = 45;   // margin already built into the sheet prices
 
-function choose(group,value){
- if(state[group]===value){
-   state[group]=null;
-   document.querySelectorAll("#"+group+" button").forEach(b=>b.classList.remove("active"));
- }else{
-   state[group]=value;
-   document.querySelectorAll("#"+group+" button").forEach(b=>b.classList.toggle("active",b.dataset.value===value));
+const crown=[
+ {n:"Decorative wood crown molding on fascia or frieze",p:[15,25],u:"lf",g:"crown"},
+ {n:"Decorative PVC crown molding on fascia or frieze",p:[30,50],u:"lf",g:"crown"}];
+const doubleFascia=(prices,only)=>['5/4"x4" Hardie','5/4"x4" Boral','5/4"x4" PVC','8/4"x4" Hardie','8/4"x4" Boral']
+ .map((m,i)=>({n:`Double fascia: ${m} decorative trim`,p:prices[i],u:"lf",g:"double",only}));
+const DOUBLE=[[2,4],[7,9],[9,11],[10,12],[7,9]];
+const dado=(only)=>[['5/4" Hardie',[2,4]],['5/4" Boral',[7,9]],['5/4" PVC',[10,12]],['8/4" Hardie',[11,13]],['8/4" Boral',[18,20]]]
+ .map(([m,p])=>({n:`Upgrade to ${m} fascia (5/8" dado cut for soffit)`,p,u:"lf",g:"fascia",only}));
+const roofExtras=[
+ {n:"Ice and water shield, entire roof deck",p:60,u:"sq"},
+ {n:"Open valleys, valley metal",p:35,u:"lf"},
+ {n:"Chimney flashing",p:200,u:"ea",q:"chimneys"},
+ {n:"Build new chimney cricket",p:300,u:"ea",q:"crickets"},
+ {n:"Counter-flashing on mortared walls",p:10,u:"lf"},
+ {n:"Deck air intake/exhaust vent",p:16,u:"lf"},
+ {n:"Kiawah / distance charge",p:60,u:"sq",hide:1},
+ {n:"Full roof resheet",p:[260,340],u:"sq",off:1}];
+const metalFinish={t:"Finish",items:[{n:"Bare Galvalume",p:0},{n:"SMP paint finish",p:40},{n:"Kynar (PVDF) paint finish",p:80}]};
+const metalPitch={t:"Pitch",hide:1,items:[{n:"4/12 to 8/12",p:0},{n:"9/12 to 10/12",p:50},{n:"11/12 and up",p:100}]};
+const seam=[{n:'.032" aluminum upgrade',p:[125,150],u:"sq"},{n:"Backer-rod upgrade",p:50,u:"sq"}];
+const boral=(t54,t84,tf)=>[
+ t54&&{n:'Upgrade to 5/4" solid Boral trim',p:t54,u:"sq",g:"trim"},
+ t84&&{n:'Upgrade to 8/4" solid Boral trim',p:t84,u:"sq",g:"trim"},
+ tf&&{n:'Upgrade to 8/4" Boral trim and field rabbet for pocket',p:tf,u:"sq",g:"trim"}].filter(Boolean);
+const pvcTrim=p=>({n:"Upgrade to pocketed PVC trim and corners",p,u:"sq",g:"trim"});
+const designTrim=p=>({n:"Custom window/door design trim",p,u:"ea",q:"windows and doors"});
+const paintTrim={n:"Paint trim after installation",p:[5,6],u:"lf"};
+const wrap={t:"Demo, house-wrap and flashing tape",remind:"No house-wrap selected.",items:[
+ {n:"None",p:0},
+ {n:"Transform Charleston house-wrap + Frog flashing tape",p:[120,150]},
+ {n:"HydroGap house-wrap + HydroFlash flashing tape",p:[220,230]},
+ {n:"Self-adhered HydroGap house-wrap + HydroFlash flashing tape",p:[300,325]}]};
+const dripCaps=[{n:"Special order coil for aluminum drip-cap",p:3,u:"lf"},{n:"Copper drip-cap",p:15,u:"lf"}];
+const siding=(id,n,inc,o,a,note)=>({id,n,inc,note,u:"sq",o,ch:[wrap],a:[...a,...dripCaps]});
+const kGuards=[
+ {n:'5" perforated aluminum guards',p:7,u:"lf",g:"guard",only:[0]},
+ {n:"Stainless steel mesh gutter guards",p:9,u:"lf",g:"guard",only:[1,2],off:1},
+ {n:'6" AluRex "RX" perforated aluminum guards',p:7.5,u:"lf",g:"guard",only:[1,2]},
+ {n:'6" AluRex "Gutter Clean" gutter guards',p:12.5,u:"lf",g:"guard",only:[1,2]},
+ {n:'6" AluRex "T-Rex" continuous hangers',p:13.5,u:"lf",g:"guard",only:[1,2]},
+ {n:'6" AluRex "Double-Pro" continuous hanger guards',p:20,u:"lf",g:"guard",only:[1,2]}];
+const removal={n:"Gutter removal",st:[2,3,3],u:"lf"};
+const downspouts=[
+ {n:'2" x 3" downspouts',p:14,u:"lf",own:1,q:"LF of downspout"},
+ {n:'3" x 4" downspouts',p:16,u:"lf",own:1,q:"LF of downspout"},
+ {n:'4" x 5" steel downspouts',p:23,u:"lf",own:1,q:"LF of downspout"}];
+const lfPaint=[
+ {t:"Stories",hide:1,items:[{n:"1 story",p:0},{n:"2 stories",p:[1.5,2]},{n:"3 stories",p:[2.5,3]}]},
+ {t:"Paint",items:[{n:"SuperPaint",p:0},{n:"Upgrade to Duration paint",p:.5},{n:"Upgrade to Emerald Rain Refresh",p:1}]}];
+const paintChecks=[{n:"Scraping and sanding",tbd:1},{n:"Staining",tbd:1}];
+
+const CATS=[
+{id:"roofing",n:"Roofing",min:10000,sys:[
+ {id:"shingle",n:"ATLAS shingles",u:"sq",inc:"Includes flashing, underlayment and demo.",ot:"Pitch",on:"ATLAS Pinnacle Pristine shingles",
+  o:[{n:"4/12 to 8/12",p:[480,510]},{n:"9/12 to 10/12",p:[520,550]},{n:"11/12 to 12/12",p:[550,575]},{n:"Mansard 21/12",p:[700,750]}],
+  ch:[{t:"Shingle line",items:[{n:"Pinnacle Pristine",p:0},{n:"Upgrade to Pinnacle SUN",p:20},{n:"Upgrade to StormMaster Shake (Class 4 impact rated)",p:80}]}],
+  a:[{n:"High profile ridge cap shingles",p:20,u:"lf"},...roofExtras]},
+ {id:"5v",n:"5V metal",u:"sq",inc:"24-gauge. Includes flashing, hi-temp underlayment and demo.",o:[{n:"5V metal panels, 24-gauge",p:[1200,1250]}],ch:[metalPitch,metalFinish],a:roofExtras},
+ {id:"snap",n:"Standing seam, snap-lock",u:"sq",inc:"24-gauge. Includes flashing, hi-temp underlayment and demo.",o:[{n:"Standing seam snap-lock, 24-gauge",p:[1450,1550]}],ch:[metalPitch,metalFinish],a:[...seam,...roofExtras]},
+ {id:"mech",n:"Standing seam, mechanical lock",u:"sq",inc:"24-gauge. Includes flashing, hi-temp underlayment and demo.",o:[{n:"Standing seam mechanical lock, 24-gauge",p:[1600,1700]}],ch:[metalPitch,metalFinish],a:[...seam,...roofExtras]},
+ {id:"brava",n:"Brava shake or slate",u:"sq",inc:"Includes flashing, hi-temp underlayment and demo.",ot:"Pitch",on:"Brava cedar shake or slate tile roof",
+  o:[{n:"4/12 to 8/12",p:[2500,2700]},{n:"9/12 to 10/12",p:[2700,2800]},{n:"11/12 to 12/12",p:[2800,3000]}],
+  a:[{n:"Solid tiles on rake edges and valleys",p:150,u:"sq"},{n:'Upgrade to .032" aluminum flashings',p:50,u:"sq",g:"flash"},{n:"Upgrade to copper flashings",p:120,u:"sq",g:"flash"},...roofExtras]},
+ {id:"flat",n:"TPO / PVC",u:"sq",o:[{n:"TPO / PVC roofing",tbd:1}],a:[]}]},
+
+{id:"siding",n:"Siding",min:10000,sys:[
+ siding("vinyl","Vinyl","CertainTeed or Alside. Includes standard J-channel trim.",[
+  {n:'.042" lap / dutchlap',p:[1050,1100]},{n:'.044" lap / dutchlap / Carolina beaded',p:[1100,1150]},{n:'.046" lap / dutchlap',p:[1150,1200]},
+  {n:'.052" board and batten',p:[1200,1250]},{n:"CertaPlank or ASCEND lap",p:[1475,1550]},{n:"ASCEND board and batten",p:[1475,1550]},{n:"Shake / shingle panel",p:[1600,1700]}],
+  [{n:"Aluminum cap window and door trim",p:120,u:"ea",q:"windows and doors"},{n:"Aluminum cap single car garage door",p:375,u:"ea",q:"doors"},{n:"Aluminum cap double car garage door",p:475,u:"ea",q:"doors"},
+   {n:"Aluminum cap frieze trim",p:100,u:"sq"},{n:"Pocketed vinyl lineal trim",p:125,u:"sq",g:"trim"},{n:"ASCEND pocketed trim upgrade",p:175,u:"sq",g:"trim"},{n:"Pocketed PVC trim and corners",p:400,u:"sq",g:"trim"}],
+  'Do not sell CertainTeed individual 5" Cedar Impressions. Sell NuCedar instead.'),
+ siding("hardie","James Hardie","Primed. Includes standard Hardie trim.",[
+  {n:'Hardie lap, 4" to 5" reveal',p:[1350,1400]},{n:'Hardie lap, 6" to 8" reveal',p:[1300,1350]},{n:"Hardie board and batten",p:[1450,1500]},{n:"Hardie shingle style",p:[1675,1725]},{n:'Artisan with Artisan 2" trim',p:[2350,2450]}],
+  [designTrim(100),{n:"Upgrade to pocketed PVC corners",p:200,u:"sq",g:"corner"},{n:'Upgrade to 5/4" solid Boral trim and PVC corners',p:300,u:"sq",g:"trim corner"},{n:"Upgrade to pocketed PVC trim and corners",p:300,u:"sq",g:"trim corner"},
+   ...boral(0,500,0),{n:"Paint after installation (siding and trim only)",p:[7,9.5],u:"sf"}]),
+ siding("everlast","Everlast composite",'Includes standard 3.5" corners and Everlast J-trim.',[
+  {n:'Everlast lap, 4-1/2" reveal',p:[2350,2450]},{n:'Everlast lap, 6-7/8" reveal',p:[2250,2350]},{n:"Everlast board and batten",p:[2000,2500]}],
+  [{n:'3.5" Everlast/PVC casing for windows, doors and frieze',p:220,u:"sq",g:"trim"},{n:'5.5" Everlast/PVC casing for windows, doors and frieze',p:320,u:"sq",g:"trim"},{n:'5.5" Everlast/PVC corners',p:130,u:"sq"}]),
+ siding("bellara","VicWest Bellara","Includes VicWest trim.",[{n:"Bellara plank siding, woodgrain finish",p:[2650,2750]}],[pvcTrim(300),...boral(0,0,600)]),
+ siding("cedar","Cedar","Includes PT primed wood trim, and painting or staining the back side before install.",[{n:"Cedar lap siding",p:3700},{n:"Cedar shake shingle siding",p:4600}],
+  [{n:'Upgrade to 8/4" Hardie trim',p:400,u:"sq",g:"trim"},{n:'Upgrade to 8/4" cedar trim',p:400,u:"sq",g:"trim"},...boral(0,600,0)]),
+ siding("chamclad","ChamClad","Includes ChamClad trim.",[{n:'ChamClad Classic 6" wall panels',p:[3200,3300]}],[designTrim(300),pvcTrim(350),...boral(0,0,600),paintTrim]),
+ siding("nucedar","NuCedar","Includes Hardie trim.",[{n:'NuCedar 5" reveal (13" shingles)',p:[3350,3400]},{n:'NuCedar 7" reveal (18" shingles)',p:[3300,3350]},{n:"NuCedar board and batten",p:[4150,4250]},{n:"NuCedar shiplap",p:[4150,4250]}],
+  [designTrim(150),{n:"Upgrade to custom color NuCedar shingles",p:800,u:"sq"},pvcTrim(350),...boral(330,500,600),paintTrim]),
+ siding("millboard","Millboard","Includes Millboard trim. Lap or vertical.",[{n:"Millboard ShadowLine+",p:[5900,6100]},{n:"Millboard Envello board and batten",p:[6100,6300]},{n:"Millboard ShadowLine with Decor Metal",p:[6600,6800]}],
+  [designTrim(125),pvcTrim(150),...boral(180,275,300)]),
+ {id:"repair",n:"Siding repairs",u:"board",inc:"8' boards. Includes sealing and painting. The per-board price follows the board count.",ot:"Repair",
+  o:[{n:"Hardie lap siding repair",tier:[[5,250],[10,220],[20,190],[30,160]]},{n:"Cedar lap siding repair",tier:[[5,300],[10,270],[20,240],[30,220]]}],a:[]},
+ {id:"wrap",n:"House-wrap only",u:"sq",o:wrap.items.slice(1),a:dripCaps}]},
+
+{id:"soffit",n:"Soffit & Fascia",min:10000,sys:[
+ {id:"vinyl",n:"Vinyl soffit, aluminum fascia",u:"sq",inc:"Includes demo.",o:[{n:"Solid/perforated vinyl soffit and aluminum coil fascia",p:[1500,1550]},{n:"Hidden vent vinyl soffit and aluminum coil fascia",p:[1600,1650]},{n:'Vinyl on porch ceilings or overhangs larger than 30"',p:[1300,1350]}],
+  a:[{n:'Upgrade to .032" aluminum fascia capping (pre-fabbed)',p:10,u:"lf"}]},
+ {id:"vicwest",n:"VicWest steel",u:"sq",inc:"Includes demo.",o:[{n:"VicWest steel soffit and pre-fabricated steel fascia cap",p:[2900,3000]}],a:[...dado(),...doubleFascia(DOUBLE),...crown]},
+ {id:"hardie",n:"James Hardie, Boral or PVC",u:"lf",inc:"Includes sealing, painting and demo.",o:[
+   {n:"Hardie soffit only",p:[20,22]},{n:'Hardie 4/4" fascia only',p:[20,22]},{n:'Hardie soffit and 4/4" Hardie fascia',p:[31,33]},{n:'Hardie soffit and 4/4" Boral fascia',p:[37,39]},{n:'Boral 4/4" fascia only',p:[26,28]},{n:'Hardie soffit and 4/4" PVC fascia',p:[39,41]},{n:'PVC 4/4" fascia only',p:[32,34]}],
+  a:[{n:'5/4" Hardie trim in place of 4/4"',p:3,u:"lf",g:"thick",only:[1,2]},{n:'8/4" Hardie trim in place of 4/4"',p:6,u:"lf",g:"thick",only:[1,2]},
+   {n:'5/4" Boral trim in place of 4/4"',p:2,u:"lf",g:"thick",only:[3,4]},{n:'8/4" Boral trim in place of 4/4"',p:7,u:"lf",g:"thick",only:[3,4]},{n:'5/4" PVC trim in place of 4/4"',p:3,u:"lf",g:"thick",only:[5,6]},
+   ...doubleFascia(DOUBLE,[1,2,3,4,5,6]),...crown]},
+ {id:"wood",n:"Wood",u:"lf",inc:"Includes sealing, painting and demo.",o:[{n:'11/32" CDX soffit only',p:[24,26]},{n:'4/4" KDAT single fascia board only',p:[15,17]},{n:'11/32" CDX soffit and KDAT fascia',p:[33,35]}],
+  a:[{n:"Upgrade to primed treated fascia",p:5,u:"lf",g:"fascia",only:[1,2]},{n:"Upgrade to pine tongue and groove soffit (V-groove or beaded)",p:12,u:"lf",only:[0,2]},...dado([1,2]),...doubleFascia(DOUBLE,[1,2]),...crown]},
+ {id:"chamclad",n:"ChamClad soffit",u:"sq",inc:'Fascia has a 5/8" dado cut for the soffit. Includes sealing and painting the fascia, and demo.',o:[{n:'ChamClad soffit with 5/4" Hardie fascia',p:[4000,4200]},{n:'ChamClad soffit with 5/4" Boral fascia',p:[4200,4400]},{n:'ChamClad soffit with 5/4" PVC fascia',p:[4300,4500]},{n:'ChamClad soffit with 8/4" Hardie fascia',p:[4200,4400]},{n:'ChamClad soffit with 8/4" Boral fascia',p:[4500,4700]}],
+  a:[...doubleFascia([14,17,21,22,27]),...crown]},
+ {id:"azek",n:"AZEK PVC",u:"lf",inc:"Includes caulking and demo.",o:[{n:"AZEK PVC soffit and notched AZEK fascia",p:[50,55]}],a:[{n:"Upgrade to notched rabbeted frieze (if siding is being installed)",p:[30,32],u:"lf"}]}]},
+
+{id:"decking",n:"Decking & Railing",min:10000,sys:[
+ {id:"kdat",n:"KDAT wood",u:"sf",inc:"Includes painting and demo.",o:[{n:'KDAT 5/4" x 6" deck replacement',p:[22,25]}],a:[{n:"Upgrade to stain finish",p:5,u:"sf"}]},
+ {id:"armadillo",n:"Armadillo",u:"sf",inc:"Includes clip finishing and demo.",o:[{n:"Armadillo Essentials deck replacement",p:[25,28]},{n:"Armadillo Evolution deck replacement",p:[31,35]}],a:[]},
+ {id:"timbertech",n:"TimberTech",u:"sf",inc:"Includes demo. Landmark and Vintage include clip finishing.",o:[{n:"TimberTech Landmark deck replacement",p:[38,41]},{n:"TimberTech Vintage deck replacement",p:[44,46]},{n:"TimberTech Porch T&G, wide",p:[49,53]},{n:"TimberTech Porch T&G, narrow",p:[56,60]}],
+  a:[{n:"Upgrade to Camo hidden angle fastening",p:2,u:"sf",only:[0,1]}]},
+ {id:"millboard",n:"Millboard",u:"sf",inc:"DuoFix fastening finish. Includes demo.",o:[{n:"Millboard Enhanced Grain decking",p:[60,65]}],a:[{n:"Upgrade to Weathered Oak finish",p:[5,7],u:"sf"},{n:"Custom design finish (herringbone, pattern, etc.)",p:10,u:"sf"}]},
+ {id:"ipe",n:"IPE",u:"sf",inc:"Oil finish and demo included.",o:[{n:"IPE decking with plug finish",p:[60,65]}],a:[{n:"Upgrade to grooved boards with clips",p:[6,7],u:"sf"}]},
+ {id:"railing",n:"Railing",u:"lf",inc:"Includes demo.",check:"Review railing pricing with management before quoting.",o:[{n:'ViewRail cable rail, 4"x4" PT wood posts',p:[140,160]},{n:'ViewRail cable rail, 6"x6" PT wood posts',p:[150,160]},{n:"ViewRail cable rail, aluminum powder coated top rail and posts",p:[180,200]},{n:"PT primed wood railing, square balusters",tbd:1},{n:"TimberTech composite PVC railing, composite balusters",tbd:1}],
+  a:[{n:"Upgrade to custom balusters",tbd:1,only:[3]}]},
+ {id:"structure",n:"Columns, beams, stairs",u:"ea",o:[{n:"Columns",tbd:1},{n:"Beams",tbd:1},{n:"Stairs",tbd:1}],a:[]}]},
+
+{id:"gutters",n:"Gutters",min:7000,sys:[
+ {id:"k",n:"K-style",u:"lf",ot:"Size",o:[{n:'5" K-style gutters',p:13},{n:'6" K-style gutters',p:15},{n:'7" K-style gutters',p:22}],
+  ch:[{t:"Stories",hide:1,items:[{n:"1 story",p:0},{n:"2 stories",p:1.5},{n:"3 stories",p:3}]}],
+  a:[...downspouts,removal,{n:"Canted fascia (T-wedges required)",st:[4,5.5,5.5],u:"lf"},...kGuards,{n:"Copper upgrade",tbd:1,only:[1,2]}]},
+ {id:"hr",n:"Half-round",u:"lf",inc:'Includes 4" round downspouts.',ot:"Size",o:[{n:'6" half-round gutters',p:40},{n:'8" half-round gutters',p:46}],
+  ch:[{t:"Stories",hide:1,items:[{n:"1 story",p:0},{n:"2 stories",po:[5,6]},{n:"3 stories",po:[10,12]}]},
+   {t:"Material",items:[{n:"Standard",p:0},{n:"Upgrade to bare Galvalume",po:[5,7]},{n:"Upgrade to Kynar coated steel",po:[10,14]},{n:"Upgrade to copper",po:[[50,60],[55,65]]}]}],
+  a:[removal,{n:"Canted fascia",st:[5,7,7],u:"lf"},{n:"Half-round gutter guards",po:[12,20],u:"lf",g:"guard"},{n:"Half-round copper gutter guards",po:[40,55],u:"lf",g:"guard"}],
+  note:'8" guards need a guard receiver.'},
+ {id:"extras",n:"No new gutters",u:"lf",inc:"For guards, downspouts or removal on their own.",ot:"Existing gutter size",nobase:1,on:"Gutter work",o:[{n:'5" K-style',p:0},{n:'6" K-style',p:0},{n:'7" K-style',p:0},{n:'6" half-round',p:0},{n:'8" half-round',p:0}],
+  ch:[{t:"Stories",hide:1,items:[{n:"1 story",p:0},{n:"2 stories",p:0},{n:"3 stories",p:0}]}],
+  a:[removal,...downspouts,...kGuards,{n:"Half-round gutter guards",po:[0,0,0,12,20],u:"lf",g:"guard",only:[3,4]},{n:"Half-round copper gutter guards",po:[0,0,0,40,55],u:"lf",g:"guard",only:[3,4]}]}]},
+
+{id:"painting",n:"Painting",sys:[
+ {id:"siding",n:"Siding",u:"sf",inc:"Economy level paint and sealant.",o:[{n:"Siding paint and sealant",p:[6.5,7.5]}],
+  ch:[{t:"Stories",hide:1,items:[{n:"1 story",p:0},{n:"2 stories",p:[1.25,1.5]},{n:"3 stories",p:[2.25,3]}]},{t:"Paint",items:[{n:"SuperPaint",p:0},{n:"Upgrade to Duration paint",p:.5},{n:"Upgrade to Emerald Rain Refresh",p:1.25}]}],
+  a:[{n:"Upgrade to Shermax sealant",p:.5,u:"lf"},...paintChecks]},
+ {id:"soffit",n:"Soffit",u:"lf",inc:"Economy level paint and sealant.",o:[{n:"Soffit paint and sealant",p:[4.5,5]}],ch:lfPaint,a:[{n:"Upgrade to Shermax sealant",p:.5,u:"lf"},...paintChecks]},
+ {id:"trim",n:"Trim",u:"lf",inc:"Frieze, fascia, window, door and band board. Economy level paint and sealant.",o:[{n:"Trim paint and sealant",p:[4.5,5]}],ch:lfPaint,a:[{n:"Upgrade to Shermax sealant",p:.5,u:"lf"},...paintChecks]},
+ {id:"masonry",n:"Brick / masonry",u:"sf",inc:"The sheet has no 2- or 3-story price for masonry. Check with management on taller walls.",o:[{n:"Brick/masonry Loxon XP breathable paint",p:[9.5,10.5]}],a:paintChecks},
+ {id:"reseal",n:"Clear reseal",u:"lf",o:[{n:"Reseal exterior siding and trim with clear Shermax",p:[5,8]}],a:paintChecks}]},
+
+{id:"windows",n:"Windows",sys:(()=>{
+ const redo=[{n:"Reinstall blinds",p:[150,250],u:"win"},{n:"Reinstall interior shutters",p:[100,150],u:"win"},{n:"Reinstall exterior shutters",p:[150,250],u:"win"},
+  {n:"Entry custom interior window casing",p:[200,400],u:"win",g:"casing"},{n:"Elite custom interior window casing",p:[450,850],u:"win",g:"casing"}];
+ const look=[{n:"Upgrade to stained interior",p:[600,1000],u:"win"},{n:"Upgrade to wood exterior",p:[500,800],u:"win"}];
+ const w=(id,n,rep,nw,impact,flash,more)=>({id,n,u:"win",inc:"Replacement windows do not include trim removal.",o:[{n:`${n} replacement windows`,p:rep},{n:`${n} new construction windows`,p:nw}],
+  a:[{n:"Upgrade to impact rated",po:impact,u:"win"},{n:"Fully flash rough opening and remove exterior trim",p:flash,u:"win",only:[0]},...more,...redo]});
+ return [w("vinyl","Vinyl",[1200,1500],[2200,2500],[[500,800],[500,800]],[250,400],[]),
+  w("fiberglass","Fiberglass",[2100,2500],[2900,3300],[[600,800],[600,800]],[400,600],look),
+  w("clad","Aluminum clad",[2900,3300],[3700,4100],[[600,1100],[800,1200]],[400,700],look)];
+})()}];
+/* ==================== end of prices ==================== */
+
+const UNIT={sq:["square","squares"],sf:["sq ft","sq ft"],lf:["LF","LF"],ea:["each","each"],win:["window","windows"],board:["board","boards"]};
+const PER={sq:"square",sf:"sq ft",lf:"LF",ea:"each",win:"window",board:"board"};
+const QLABEL={sq:"How many squares?",sf:"How many square feet?",lf:"How many linear feet?",ea:"How many?",win:"How many windows?",board:"How many boards?"};
+const KEY="quickquote.v2";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
+const fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});
+const cash=x=>"$"+Math.round(x).toLocaleString("en-US");
+const unitCash=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:x%1?2:0});
+const range=(lo,hi)=>lo===hi?cash(lo):cash(lo)+"–"+cash(hi);
+const pair=p=>Array.isArray(p)?p:[p,p];
+const catOf=id=>CATS.find(c=>c.id===id);
+
+/* ---------- state ---------- */
+const blank=()=>({job:"",notes:"",margin:SHEET_MARGIN,items:[]});
+let Q=blank(), drafts={}, editing=null, tried=false;
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(KEY));
+  if(s&&Array.isArray(s.items)){Q={...blank(),...s};Q.margin=clampMargin(Q.margin)}}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Q))}catch(e){}}
+function clampMargin(v){v=Number(v);return isFinite(v)?Math.min(75,Math.max(0,Math.round(v))):SHEET_MARGIN}
+const factor=()=>(1-SHEET_MARGIN/100)/(1-Q.margin/100);
+
+/* A selection stores names, so saved quotes survive reordering the price list. */
+const newDraft=cat=>({cat,sys:null,opt:null,qty:"",ch:{},add:{}});
+function resolve(d){
+ const c=catOf(d.cat),s=c&&c.sys.find(x=>x.id===d.sys);
+ if(!s)return null;
+ const oi=s.o.findIndex(x=>x.n===d.opt);
+ if(oi<0)return {c,s,oi:-1,o:null};
+ return {c,s,oi,o:s.o[oi]};
+}
+const allowed=(a,oi)=>!a.only||a.only.includes(oi);
+function priceOf(x,oi,story){
+ if(x.tbd)return null;
+ if(x.st)return pair(x.st[story]);
+ if(x.po)return pair(x.po[oi]);
+ return pair(x.p);
+}
+function tierRate(o,q){let r=o.tier[0][1];for(const [min,p] of o.tier)if(q>=min)r=p;return [r,r]}
+function choiceIdx(d,ch){const i=ch.items.findIndex(x=>x.n===d.ch[ch.t]);return i<0?0:i}
+function storyIdx(d,s){const ch=(s.ch||[]).find(c=>c.t==="Stories");return ch?choiceIdx(d,ch):0}
+function autoQty(a,s,q){
+ if(a.own)return null;
+ if(a.u===s.u)return q;
+ if(a.u==="sf"&&s.u==="sq")return q*100;
+ return null;
+}
+
+/* The one calculator every service uses. */
+function calc(d){
+ const r=resolve(d);
+ if(!r||!r.o)return null;
+ const {c,s,oi,o}=r,q=num(d.qty),m=factor(),lines=[],missing=[],story=storyIdx(d,s);
+ let lo=0,hi=0;
+ const push=(n,qty,u,p,x={})=>{
+  const l={n,qty,u,...x};
+  if(p){l.lo=Math.round(qty*p[0]*m);l.hi=Math.round(qty*p[1]*m);lo+=l.lo;hi+=l.hi}else l.tbd=true;
+  lines.push(l);
+ };
+ const mainName=s.on?`${s.on}, ${o.n}`:o.n;
+ if(!s.nobase)push(mainName,q,s.u,o.tbd?null:o.tier?tierRate(o,q):pair(o.p),{main:1});
+ for(const ch of s.ch||[]){
+  const it=ch.items[choiceIdx(d,ch)],p=priceOf(it,oi,story);
+  if(p[1]>0)push(ch.hide?`${ch.t}: ${it.n}`:it.n,q,s.u,p,{hide:ch.hide});
  }
- updateVisibility(); calculate();
-}
-function toggleAdd(id){
- state.addons[id]=!state.addons[id];
- document.getElementById(id).classList.toggle("active",!!state.addons[id]);
- calculate();
-}
-function n(id){return Number(document.getElementById(id).value)||0}
-function updateVisibility(){
- const metal=["5v","snap","mech"].includes(state.system);
- document.getElementById("metalCard").classList.toggle("hidden",!metal);
- document.getElementById("bravaCard").classList.toggle("hidden",state.system!=="brava");
-}
-function calculate(){
- const sq=n("squares");
- if(!state.system){
-   document.getElementById("range").textContent="$0–$0";
-   document.getElementById("breakdown").innerHTML="";
-   updateVisibility();
-   return;
+ for(const a of s.a){
+  if(!(a.n in d.add)||!allowed(a,oi))continue;
+  if(a.tbd){push(a.n,1,null,null);continue}
+  const typed=d.add[a.n],auto=autoQty(a,s,q),qty=typed===""||typed==null?(auto||0):num(typed);
+  if(!qty&&(auto===null||q||s.nobase||typed))missing.push(a.n);
+  push(a.n,qty,a.u,priceOf(a,oi,story),{hide:a.hide,off:a.off});
  }
- const d=data[state.system];
- let low=d.low, high=d.high;
- if(state.pitch){
-   let pitchAdd=d.pitch[state.pitch]; low+=pitchAdd[0]; high+=pitchAdd[1];
- }
-
- if(state.system==="atlas" && state.addons.storm){ /* unused */ }
-
- if(["5v","snap","mech"].includes(state.system)){
-   if(state.addons.metal_smp){low+=40;high+=40}
-   if(state.addons.metal_kynar){low+=80;high+=80}
-   if(state.addons.metal_aluminum){low+=125;high+=150}
-   if(state.addons.metal_backer){low+=50;high+=50}
- }
- if(state.system==="brava"){
-   if(state.addons.brava_solid){low+=150;high+=150}
-   if(state.addons.brava_al){low+=50;high+=50}
-   if(state.addons.brava_cu){low+=120;high+=120}
- }
- if(state.addons.resheet){low+=260;high+=340}
- let baseLow=low*sq, baseHigh=high*sq;
- let extrasLow=0,extrasHigh=0, lines=[];
- const add=(name,qty,l,h)=>{if(qty){extrasLow+=qty*l;extrasHigh+=qty*h;lines.push([name,qty*l,qty*h])}};
- if(state.addons.chimneyFlashing && n("chimneys") > 0) add("Chimney flashing",n("chimneys"),200,200);
- if(n("crickets") > 0) add("New chimney cricket",n("crickets"),300,300);
- if(n("counterLf") > 0) add("Counter-flashing — mortared walls",n("counterLf"),10,10);
- if(state.addons.ice) add("Ice & water entire deck",sq,60,60);
- if(state.addons.distance) add("Kiawah / distance",sq,60,60);
- if(state.addons.valley) add("Open metal valleys",n("valleyLf"),35,35);
- if(state.addons.counter) add("Counter-flashing — mortared walls",n("counterLf"),10,10);
- if(state.addons.ridge) add("High-profile ridge cap",n("ridgeLf"),20,20);
- if(state.addons.vent) add("Deck intake/exhaust vent",n("ventLf"),16,16);
-
- const totalLow=Math.round(baseLow+extrasLow), totalHigh=Math.round(baseHigh+extrasHigh);
- document.getElementById("range").textContent=`$${totalLow.toLocaleString()}–$${totalHigh.toLocaleString()}`;
- let html=`<div class="row"><span>${d.name} (${sq} sq)</span><strong>$${Math.round(baseLow).toLocaleString()}–$${Math.round(baseHigh).toLocaleString()}</strong></div>`;
- if(lines.length) lines.forEach(x=>html+=`<div class="row"><span>${x[0]}</span><strong>$${Math.round(x[1]).toLocaleString()}–$${Math.round(x[2]).toLocaleString()}</strong></div>`);
- document.getElementById("breakdown").innerHTML=html;
+ const needQty=s.nobase?!lines.length:!q;
+ const warns=[];
+ if(s.check)warns.push(s.check);
+ if(o.tier&&q>0&&q<o.tier[0][0])warns.push(`The sheet starts at ${o.tier[0][0]} boards. Check with management on smaller repairs.`);
+ if(lines.some(l=>l.tbd))warns.push("Some work has no price on the sheet. Check with management.");
+ if(lines.some(l=>l.off))warns.push("Includes a price carried over from the old app that isn't on the current price sheet.");
+ return {c,s,lines,lo,hi,missing,needQty,warns,tbd:lines.some(l=>l.tbd),name:s.nobase?"Gutter work":mainName};
 }
-function copyRoofQuote(){
-  const range=document.getElementById("range"), breakdown=document.getElementById("breakdown");
-  const price=(range?.innerText||"").trim(), detail=(breakdown?.innerText||"").trim();
-  let line=detail;
-  const m=detail.match(/^(.+?\s*\(\d+(?:\.\d+)?\s*sq\))\s+\$[\d,]+[–-]\$[\d,]+/);
-  if(m)line=m[1];
-  const text=[price,line].filter(Boolean).join("\n");
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).catch(()=>copyFallback(text));else copyFallback(text);
+function totals(items){
+ let lo=0,hi=0,tbd=false,min=0;
+ for(const d of items){const r=calc(d);if(!r)continue;lo+=r.lo;hi+=r.hi;tbd=tbd||r.tbd;min=Math.max(min,r.c.min||0)}
+ return {lo,hi,tbd,min};
+}
+const smallJob=t=>t.lo>0&&t.lo<t.min?`Jobs under ${cash(t.min)}: confirm pricing with management.`:"";
+const totalText=t=>t.tbd?(t.hi?range(t.lo,t.hi)+" + TBD":"Price TBD"):range(t.lo,t.hi);
+const qtyText=l=>l.u?`${fmt(l.qty)} ${UNIT[l.u][l.qty===1?0:1]}`.replace(/ each$/,""):"";
+
+/* ---------- rendering ---------- */
+const $=id=>document.getElementById(id);
+const view=()=>catOf(location.hash.slice(1));
+function priceTag(p,u){return p[1]===0?"Included":`${unitCash(p[0])}${p[0]!==p[1]?"–"+unitCash(p[1]):""}${u==="ea"?" each":" / "+PER[u]}`}
+function optBtn(act,val,name,sub,on){return `<button type="button" class="o" data-act="${act}" data-v="${esc(val)}" aria-pressed="${on}"><span>${esc(name)}</span>${sub?`<small>${esc(sub)}</small>`:""}</button>`}
+
+function render(){
+ const c=view();
+ $("head").innerHTML=c
+  ?`<button class="back" data-act="home" aria-label="Back to quote">‹</button><div><h1>${esc(c.n)}</h1><p>${editing?"Editing a saved service":"Quick Quote"}</p></div>`
+  :`<div><h1>Quick Quote</h1><p>Transform Charleston Services</p></div>`;
+ document.title=c?`${c.n} | Quick Quote`:"Quick Quote";
+ $("app").className=c?"cfg":"";
+ $("app").innerHTML=c?cfgHTML(c):homeHTML();
+ if(c)live(); else $("bar").innerHTML="";
 }
 
-function resetApp(){
- document.querySelectorAll('#roofingModule input[type="number"]').forEach(i=>i.value=0);
-
- document.getElementById("squares").value=0;
- ["valleyLf","counterLf","ridgeLf","ventLf","chimneys","crickets"].forEach(id=>document.getElementById(id).value=0);
- state={system:null,pitch:null,addons:{}};
- document.querySelectorAll(".choice button,.add button").forEach(b=>b.classList.remove("active"));
-   updateVisibility();
- calculate();
+function homeHTML(){
+ const t=totals(Q.items),w=smallJob(t);
+ const items=Q.items.map((d,i)=>{
+  const r=calc(d),c=catOf(d.cat);
+  if(!r)return `<div class="item"><h3><span>${esc(c?c.n:"Service")}</span></h3><p>This option is no longer on the price list. Remove it and add it again.</p><button class="t" data-act="remove" data-v="${i}">Remove</button></div>`;
+  return `<div class="item"><h3><span>${esc(r.c.n)}</span><span>${totalText(r)}</span></h3>
+   <p>${r.lines.map(l=>esc(l.n)+(l.u?` (${esc(qtyText(l))})`:"")).join("; ")}</p>
+   <button class="t" data-act="edit" data-v="${i}" aria-label="Edit ${esc(r.name)}">Edit</button><button class="t" data-act="dup" data-v="${i}" aria-label="Duplicate ${esc(r.name)}">Duplicate</button><button class="t" data-act="remove" data-v="${i}" aria-label="Remove ${esc(r.name)}">Remove</button></div>`}).join("");
+ return `<div class="col"><section><h2>${Q.items.length?"Add another service":"Add a service"}</h2><div class="svc">${CATS.map(c=>`<button data-act="open" data-v="${c.id}">${esc(c.n)}</button>`).join("")}</div></section></div>
+ <div class="col side"><section><h2>Quote</h2>
+  <label class="f" for="job">Customer or address</label><input id="job" data-bind="job" value="${esc(Q.job)}" autocomplete="off" placeholder="Optional">
+  <div style="margin-top:16px">${items||'<p class="empty">Pick a service to start pricing this job.</p>'}</div>
+  ${Q.items.length?`<div class="tot"><span>Total</span><b id="qtot">${totalText(t)}</b></div><div id="qwarn">${w?`<div class="warn">${w}</div>`:""}</div>
+  <div class="btns"><button class="p" data-act="copy">Copy for customer</button><button class="s" data-act="copyfull">Copy with line prices</button></div>
+  <details ${Q.margin!==SHEET_MARGIN?"open":""}><summary>Margin: <span id="mval">${Q.margin}%</span></summary>
+   <input type="range" id="margin" min="0" max="75" step="1" value="${Q.margin}" aria-label="Margin percent">
+   <p class="hint" style="margin:0 0 6px">Sheet prices are at ${SHEET_MARGIN}%. Copied quotes never show the margin.</p>${Q.margin!==SHEET_MARGIN?`<button class="t" data-act="resetmargin">Back to ${SHEET_MARGIN}%</button>`:""}</details>
+  <details ${Q.notes?"open":""}><summary>Notes</summary><textarea id="notes" data-bind="notes" rows="3" aria-label="Notes" placeholder="Added to the end of the copied quote">${esc(Q.notes)}</textarea></details>
+  <button class="t" data-act="clear">Start a new quote</button>`:""}
+ </section></div>`;
 }
-document.querySelector('#system button[data-value="atlas"]').classList.add("active");
-document.querySelector('#pitch button[data-value="low"]').classList.add("active");
-updateVisibility();calculate();
 
+function cfgHTML(c){
+ const d=drafts[c.id]||(drafts[c.id]=newDraft(c.id)),r=resolve(d),s=r&&r.s,o=r&&r.o,oi=r?r.oi:-1;
+ let h=`<section><h2>System</h2><div class="opts short">${c.sys.map(x=>optBtn("sys",x.id,x.n,"",d.sys===x.id)).join("")}</div></section>`;
+ if(s){
+  const story=storyIdx(d,s);
+  if(s.o.length>1)h+=`<section><h2>${s.ot||"Option"}</h2>${s.inc?`<p class="hint">${esc(s.inc)}</p>`:""}<div class="opts">${s.o.map(x=>
+   optBtn("opt",x.n,x.n,x.tbd?"Check with management":x.tier?`${unitCash(x.tier[x.tier.length-1][1])}–${unitCash(x.tier[0][1])} / board`:s.nobase?"":priceTag(pair(x.p),s.u),d.opt===x.n)).join("")}</div>${s.note?`<p class="hint" style="margin:12px 0 0">${esc(s.note)}</p>`:""}</section>`;
+  if(o){
+   h+=`<section><h2><label for="qty">${QLABEL[s.u]}</label></h2>${s.o.length===1?`<p class="hint">${o.tbd?"No price on the sheet. Check with management.":priceTag(pair(o.p),s.u)+". "+esc(s.inc||"")}</p>`:""}
+    <div class="big"><input id="qty" type="number" inputmode="decimal" min="0" step="any" value="${esc(d.qty)}" placeholder="0"><span id="qhint"></span></div></section>`;
+   for(const ch of s.ch||[]){const ix=choiceIdx(d,ch);
+    h+=`<section><h2>${ch.t}</h2><div class="opts ${ch.t==="Pitch"||ch.t==="Stories"?"short":""}">${ch.items.map((x,i)=>{const p=priceOf(x,oi,story);
+     return optBtn("ch",ch.t+"|"+x.n,x.n,p[1]?"+"+priceTag(p,s.u):x.n==="None"?"":s.nobase?"":"Included",i===ix)}).join("")}</div></section>`}
+   const adds=s.a.filter(a=>allowed(a,oi));
+   if(adds.length)h+=`<section><h2>${s.nobase?"Work needed":"Add-ons"}</h2><div class="alist">${adds.map(a=>{
+    const on=a.n in d.add,p=priceOf(a,oi,story);
+    const id="q"+s.a.indexOf(a);
+    return `<div class="a ${on?"on":""}"><button type="button" data-act="add" data-v="${esc(a.n)}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on?"✓":""}</span><span class="tx">${esc(a.n)}<small>${p?(s.nobase?"":"+")+priceTag(p,a.u):"Check with management"}${a.off?" · not on the current price sheet":""}</small></span></button>
+     ${on&&!a.tbd?`<div class="aq"><input type="number" inputmode="decimal" min="0" step="any" id="${id}" data-addq="${esc(a.n)}" value="${esc(d.add[a.n]??"")}" aria-label="Quantity for ${esc(a.n)}"><label for="${id}">${a.q||UNIT[a.u][1]}</label></div>`:""}</div>`}).join("")}</div></section>`;
+  }
+ }
+ return `<div class="col">${h}</div><div class="col side"><section><h2>Estimate</h2><div id="est" aria-live="polite"></div><button class="p deskadd" data-act="commit" style="margin-top:14px">${editing?"Save changes":"Add to quote"}</button><button class="t" data-act="resetcfg">Clear selections</button></section></div>`;
+}
 
-/* Multi-category layer */
-const catState = {
-  current:"home",
-  siding:{system:null, option:null, upgrades:{}, demo:{}, repair:null, repairBoards:0},
-  fascia:{system:null, upgrades:{}},
-  decking:{system:null, upgrades:{}},
-  gutters:{system:null, upgrades:{}},
-  painting:{system:null, upgrades:{}}
-};
-
-function money(v){return "$"+Math.round(v).toLocaleString()}
-function buttonList(container, data, stateObj, callback) {
-  const el=document.getElementById(container);
-  el.innerHTML=Object.entries(data).map(([k,v])=>`<button data-key="${k}">${v.name||v}</button>`).join("");
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    if(stateObj.system===b.dataset.key){
-      stateObj.system=null;
-      el.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
-    }else{
-      stateObj.system=b.dataset.key;
-      el.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
-    }
-    callback();
+/* Updates everything that depends on typed numbers without redrawing the inputs. */
+function live(){
+ const c=view(),d=drafts[c.id],r=calc(d),res=resolve(d);
+ const others=Q.items.filter((x,i)=>i!==editing?.i);
+ const t=r?totals([...others,d]):null;
+ let h='<p class="empty">Choose a system to see a price.</p>';
+ if(res&&!r)h='<p class="empty">Choose an option to see a price.</p>';
+ if(r){
+  const w=[...r.warns],sm=smallJob(t);if(sm&&r.lo)w.push(sm);
+  for(const ch of r.s.ch||[])if(ch.remind&&choiceIdx(d,ch)===0&&num(d.qty))w.push(ch.remind);
+  h=(r.lines.map(l=>`<div class="row"><span>${esc(l.n)}${l.u?` (${esc(qtyText(l))})`:""}</span><span>${l.tbd?"TBD":range(l.lo,l.hi)}</span></div>`).join("")||'<p class="empty">Choose the work needed.</p>')
+   +`<div class="tot"><span>${Q.margin!==SHEET_MARGIN?`Total at ${Q.margin}% margin`:"Total"}</span><b>${totalText(r)}</b></div>`+w.map(x=>`<div class="warn">${esc(x)}</div>`).join("");
+ }
+ $("est").innerHTML=h;
+ $("bar").innerHTML=`<div class="bar"><div>${esc(r?r.name:c.n)}<b>${r?totalText(r):"$0"}</b></div><button class="p" data-act="commit">${editing?"Save":"Add to quote"}</button></div>`;
+ if(res&&res.o){
+  const q=num(d.qty),hint=$("qhint");
+  if(hint)hint.textContent=res.s.u==="sq"?(q?`squares = ${fmt(q*100)} sq ft`:"squares (1 square = 100 sq ft)"):UNIT[res.s.u][1]==="each"?"":UNIT[res.s.u][1];
+  $("qty")?.classList.toggle("miss",tried&&!!r&&!res.s.nobase&&r.needQty);
+  document.querySelectorAll("[data-addq]").forEach(el=>{
+   const a=res.s.a.find(x=>x.n===el.dataset.addq),auto=autoQty(a,res.s,q);
+   el.placeholder=auto?fmt(auto):"0";
+   el.classList.toggle("miss",tried&&r.missing.includes(a.n));
   });
-  if(stateObj.system) el.querySelector('button[data-key="'+stateObj.system+'"]')?.classList.add("active");
-}
-function upgradeList(container, data, stateObj, callback) {
-  const el=document.getElementById(container);
-  el.innerHTML=Object.entries(data).map(([k,v])=>`<button data-key="${k}"><span>${v.name}</span><b>${v.display}</b></button>`).join("");
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{stateObj.upgrades[b.dataset.key]=!stateObj.upgrades[b.dataset.key];b.classList.toggle("active",stateObj.upgrades[b.dataset.key]);callback()});
+ }
 }
 
-const sidingData={
-vinyl:{name:"Vinyl",options:{
-v042:{name:'.042" Lap / Dutchlap',lo:1050,hi:1100},v044:{name:'.044" Lap / Dutchlap / Carolina Beaded',lo:1100,hi:1150},v046:{name:'.046" Lap / Dutchlap',lo:1150,hi:1200},v052:{name:'.052" Board and Batten',lo:1200,hi:1250},certaplank:{name:"CertaPlank or ASCEND Lap",lo:1475,hi:1550},ascendBB:{name:"ASCEND Board and Batten",lo:1475,hi:1550},shake:{name:"CertainTeed or Alside Shake/Shingle Options (Panel)",lo:1600,hi:1700}}},
-hardie:{name:"James Hardie",options:{h45:{name:'4"–5" Reveal Lap Hardie Siding',lo:1350,hi:1400},h68:{name:'6"–8" Reveal Lap Hardie Siding',lo:1300,hi:1350},bb:{name:"Board and Batten",lo:1450,hi:1500},shingle:{name:"Shingle Style",lo:1675,hi:1725},artisan:{name:'Artisan with Artisan 2" Trim',lo:2350,hi:2450}}},
-everlast:{name:"Everlast",options:{e45:{name:'4-½" Reveal Lap Siding',lo:2350,hi:2450},e69:{name:'6-⅞" Reveal Lap Siding',lo:2250,hi:2350},ebb:{name:"Board and Batten",lo:2000,hi:2500}}},
-bellara:{name:"VicWest Bellara",options:{bellara:{name:"Bellara Plank Siding (Woodgrain Finish)",lo:2650,hi:2750}}},
-cedar:{name:"Cedar",options:{cl:{name:"Cedar Lap Siding",lo:3700,hi:3700},cs:{name:"Cedar Shake Shingle Siding",lo:4600,hi:4600}}},
-chamclad:{name:"ChamClad",options:{classic:{name:'Classic 6" Wall Panels',lo:3200,hi:3300}}},
-nucedar:{name:"NuCedar",options:{n5:{name:'5" Reveal (13" Shingles)',lo:3350,hi:3400},n7:{name:'7" Reveal (18" Shingles)',lo:3300,hi:3350},nbb:{name:"Board and Batten",lo:4150,hi:4250},nship:{name:"Shiplap",lo:4150,hi:4250}}},
-millboard:{name:"Millboard",options:{shadow:{name:"ShadowLine+ (Lap or Vertical Applications)",lo:5900,hi:6100},envello:{name:"Envello – Board and Batten (Lap or Vertical Applications)",lo:6100,hi:6300},metal:{name:"ShadowLine with Decor Metal",lo:6600,hi:6800}}}};
+/* ---------- actions ---------- */
+let undoFn=null,tid;
+function toast(msg,undo){
+ undoFn=undo||null;
+ $("toast").innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-act="undo">Undo</button>':""}`;
+ $("toast").classList.add("show");clearTimeout(tid);tid=setTimeout(()=>$("toast").classList.remove("show"),undo?7000:3500);
+}
+function go(id){const h=id?"#"+id:"";if(location.hash===h||(!id&&!location.hash)){render();scrollTo(0,0)}else location.hash=h}
+function redraw(focusSel){const y=scrollY;render();scrollTo(0,y);if(focusSel)document.querySelector(focusSel)?.focus({preventScroll:true})}
+function withUndo(msg,fn){const before=JSON.stringify(Q);fn();save();render();toast(msg,()=>{Q=JSON.parse(before);save();render()})}
 
-const sidingDemo={housewrap:{name:'Standard “Transform Charleston” Branded House-Wrap + Frog Flashing Tape',display:'+$120–150/sq',lo:120,hi:150},hydrogap:{name:'HydroGap House-Wrap + HydroFlash Flashing Tape',display:'+$220–230/sq',lo:220,hi:230},sa:{name:'Self-Adhered (SA) HydroGap House-Wrap + HydroFlash Flashing Tape',display:'+$300–325/sq',lo:300,hi:325},alum:{name:'Special Order Coil for Aluminum Drip-Cap',display:'+$3/LF',lo:3,hi:3},copper:{name:'Copper Drip-Cap',display:'+$15/LF',lo:15,hi:15}};
-
-const sidingUp={
-vinyl:[["Aluminum Cap Window and Door Trim w/ Built in J-Channel",120,120,"window"],["Aluminum Cap Single Car Garage Door",375,375,"single"],["Aluminum Cap Double Car Garage Door",475,475,"double"],["Aluminum Cap Window and Door Trim w/ Built in J-Channel",120,120,"window"],["Aluminum Cap Frieze Trim w/ Built in J-Channel",100,100,"sq"],["Pocketed Vinyl Lineal Trim",125,125,"sq"],["ASCEND Pocketed Trim Upgrade",175,175,"sq"],["Pocketed PVC Trim and Corners",400,400,"sq"]],
-hardie:[["Custom Window/Door Design Trim",100,100,"window"],["Upgraded to Pocketed PVC Corners",200,200,"sq"],['Upgrade to 5/4" Solid Boral Trim and PVC Corners',300,300,"sq"],["Upgrade to Pocketed PVC Trim and Corners",300,300,"sq"],['Upgrade to 8/4" Solid Boral Trim',500,500,"sq"],["Paint After Installation (Siding and Trim Only)",7,9.5,"paint"]],
-everlast:[["Upgraded 3.5” Everlast/PVC Casing for Windows, Doors, and Frieze",220,220,"sq"],["Upgraded 5.5” Everlast/PVC Casing for Windows, Doors, and Frieze",320,320,"sq"],["Upgraded 5.5” Everlast/PVC Corners",130,130,"sq"]],
-bellara:[["Upgrade to Pocketed PVC Trim and Corners",300,300,"sq"],['Upgrade to 8/4" Boral Trim and Field Rabbet for Pocket',600,600,"sq"]],
-cedar:[['Upgrade to 8/4" Hardie Trim',400,400,"sq"],['Upgrade to 8/4" Cedar Trim',400,400,"sq"],['Upgrade to 8/4" Solid Boral Trim',600,600,"sq"]],
-chamclad:[["Custom Window/Door Design Trim",300,300,"window"],["Pocketed PVC Trim and Corners",350,350,"sq"],['8/4" Boral Trim and Field Rabbet for Pocket',600,600,"sq"],["Paint Trim After Installation",5,6,""]],
-nucedar:[["Custom Window/Door Design Trim",150,150,"window"],["Custom Color NuCedar Shingles",800,800,"sq"],["Pocketed PVC Trim and Corners",350,350,"sq"],['5/4" Solid Boral Trim',330,330,"sq"],['8/4" Solid Boral Trim',500,500,"sq"],['8/4" Boral Trim and Field Rabbet for Pocket',600,600,"sq"],["Paint Trim After Installation",5,6,""]],
-millboard:[["Custom Window/Door Design Trim",125,125,"window"],['Upgrade to Pocketed PVC Trim and Corners',150,150,"sq"],['Upgrade to 5/4" Solid Boral Trim',180,180,"sq"],['Upgrade to 8/4" Solid Boral Trim',275,275,"sq"],['Upgrade to 8/4" Boral Trim and Field Rabbet for Pocket',300,300,"sq"]]};
-function chooseHardieRepair(k){
-  catState.siding.repair=catState.siding.repair===k?null:k;
-  const qty=document.getElementById("hardieRepairQty");
-  const ranges={
-    "510":{min:5,max:10,rate:250},
-    "1020":{min:10,max:20,rate:220},
-    "2030":{min:20,max:30,rate:190},
-    "30":{min:30,max:null,rate:160}
-  };
-  const r=ranges[catState.siding.repair];
-  document.querySelectorAll("#hardieRepairs button").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.repair===catState.siding.repair);
-  });
-  if(!r){
-    catState.siding.repairBoards=0;
-    qty.className="repair-only";
-    qty.innerHTML="";
-  }else{
-    catState.siding.repairBoards=catState.siding.repairBoards>=r.min?catState.siding.repairBoards:r.min;
-    qty.className="repair-only show";
-    qty.innerHTML=`<label>Number of boards</label><input id="hardieRepairBoards" type="number" min="${r.min}" ${r.max?`max="${r.max}"`:""} step="1" value="${catState.siding.repairBoards}" oninput="calcSiding()">`;
+const ACT={
+ home(){go("")},
+ open(v){if(editing){editing=null;delete drafts[v]}tried=false;go(v)},
+ sys(v){const c=view(),old=drafts[c.id];if(old.sys===v)return;const s=c.sys.find(x=>x.id===v),d=drafts[c.id]=newDraft(c.id);
+  const os=c.sys.find(x=>x.id===old.sys);if(os&&os.u===s.u)d.qty=old.qty;
+  d.sys=v;if(s.o.length===1)d.opt=s.o[0].n;tried=false;redraw(`[data-act=sys][data-v="${v}"]`)},
+ opt(v){const d=drafts[view().id];d.opt=v;const r=resolve(d);
+  for(const a of r.s.a)if(a.n in d.add&&!allowed(a,r.oi))delete d.add[a.n];
+  redraw(`[data-act=opt][data-v="${CSS.escape(v)}"]`)},
+ ch(v){const [t,n]=v.split("|"),d=drafts[view().id];d.ch[t]=n;redraw(`[data-act=ch][data-v="${CSS.escape(v)}"]`)},
+ add(v){const d=drafts[view().id],s=resolve(d).s,a=s.a.find(x=>x.n===v);let f=null;
+  if(v in d.add)delete d.add[v];
+  else{
+   if(a.g)for(const b of s.a)if(b!==a&&b.g&&b.n in d.add&&b.g.split(" ").some(g=>a.g.split(" ").includes(g))){if(b.u===a.u)d.add[v]=d.add[b.n];delete d.add[b.n]}
+   d.add[v]??="";
+   if(!a.tbd&&autoQty(a,s,1)===null)f="#q"+s.a.indexOf(a);
   }
-  calcSiding();
-}
-function chooseSidType(k){
-  if(catState.siding.system===k){
-    catState.siding.system=null;
-    catState.siding.option=null;
-    catState.siding.upgrades={};
-    catState.siding.repair=null;
-    catState.siding.repairBoards=0;
-    document.querySelectorAll("#sidTypes button").forEach(b=>b.classList.remove("active"));
-    document.getElementById("sidOptions").innerHTML="";
-    document.getElementById("sidUpgrades").innerHTML="";
-    document.getElementById("hardieRepairCard")?.classList.remove("show");
-    renderSidDemo();
-    calcSiding();
-    return;
-  }
-  catState.siding.system=k;
-  catState.siding.option=Object.keys(sidingData[k].options)[0];
-  catState.siding.upgrades={};
-  catState.siding.repair=null;
-  catState.siding.repairBoards=0;
-  document.querySelectorAll("#sidTypes button").forEach(b=>b.classList.toggle("active",b.dataset.t===k));
-  renderSidOptions();
-  renderSidDemo();
-  renderSidUpgrades();
-  const rc=document.getElementById("hardieRepairCard");
-  if(rc)rc.classList.toggle("show",k==="hardie");
-  document.querySelectorAll("#hardieRepairs button").forEach(b=>b.classList.remove("active"));
-  calcSiding();
-}
-
-function chooseSidOption(k){if(!catState.siding.system)return;catState.siding.option=k;catState.siding.upgrades={};document.querySelectorAll("#sidOptions button").forEach(b=>b.classList.toggle("active",b.dataset.o===k));renderSidUpgrades();calcSiding()}
-function renderSidOptions(){let e=document.getElementById("sidOptions");if(!catState.siding.system){e.innerHTML="";return}let d=sidingData[catState.siding.system].options;e.innerHTML=Object.entries(d).map(([k,v])=>`<button data-o="${k}" onclick="chooseSidOption('${k}')">${v.name}</button>`).join("");e.querySelector(`[data-o="${catState.siding.option}"]`)?.classList.add("active")}
-function renderSidDemo(){
-  const e=document.getElementById("sidDemo");
-  if(!e)return;
-  e.innerHTML=Object.entries(sidingDemo).map(([k,v])=>
-    `<button type="button" data-d="${k}" onclick="toggleSidDemo('${k}')"><span>${v.name}</span><b>${v.display}</b></button>`
-  ).join("");
-  e.querySelectorAll("button").forEach(b=>{
-    b.classList.toggle("active",!!catState.siding.demo[b.dataset.d]);
-  });
-}
-
-function renderSidUpgrades(){let e=document.getElementById("sidUpgrades");if(!catState.siding.system){e.innerHTML="";return}let l=sidingUp[catState.siding.system]||[];e.innerHTML=l.map((u,i)=>`<button data-i="${i}" onclick="toggleSidUpgrade(${i})"><span>${u[0]}</span><b>+$${u[1]}${u[1]!==u[2]?"–"+u[2]:""}/${u[3]==="sq"?"sq":u[3]==="paint"?"sq ft":u[3]===""?"LF":"ea"}</b></button>`).join("")}
-function toggleSidUpgrade(i){const key="u"+i;catState.siding.upgrades[key]=!catState.siding.upgrades[key];const b=document.querySelector('#sidUpgrades button[data-i="'+i+'"]');if(b)b.classList.toggle("active",catState.siding.upgrades[key]);calcSiding()}
-function toggleSidDemo(k){catState.siding.demo[k]=!catState.siding.demo[k];const b=document.querySelector('#sidDemo button[data-d="'+k+'"]');if(b)b.classList.toggle("active",catState.siding.demo[k]);calcSiding()}
-function calcSiding(){
-  let q=n("sidSq");
-  let p=catState.siding.system?sidingData[catState.siding.system].options[catState.siding.option]:null;
-  let lo=p?p.lo*q:0, hi=p?p.hi*q:0;
-
-  for(const [k,u] of Object.entries(sidingDemo)){
-    if(catState.siding.demo[k]){
-      let qty=(k==="alum"||k==="copper")?n(k==="alum"?"sidAlumLf":"sidCopperLf"):q;
-      lo+=qty*u.lo; hi+=qty*u.hi;
-    }
-  }
-
-  let l=catState.siding.system?(sidingUp[catState.siding.system]||[]):[];
-  l.forEach((u,i)=>{
-    if(catState.siding.upgrades["u"+i]){
-      let qty=q;
-      if(u[3]==="window")qty=n("sidWindows");
-      if(u[3]==="single")qty=n("sidSingleGarage");
-      if(u[3]==="double")qty=n("sidDoubleGarage");
-      if(u[3]==="paint")qty=n("sidPaintSqFt");
-      if(u[3]==="")qty=n("sidPaintLf");
-      lo+=qty*u[1]; hi+=qty*u[2];
-    }
-  });
-
-  if(catState.siding.system==="hardie" && catState.siding.repair){
-    const rp={510:250,1020:220,2030:190,30:160};
-    const r=rp[catState.siding.repair];
-    const min={510:5,1020:10,2030:20,30:30}[catState.siding.repair];
-    const max={510:10,1020:20,2030:30,30:null}[catState.siding.repair];
-    let boards=Number(document.getElementById("hardieRepairBoards")?.value||catState.siding.repairBoards||min);
-    if(max&&boards>max)boards=max;
-    if(boards<min)boards=min;
-    catState.siding.repairBoards=boards;
-    lo+=boards*r; hi+=boards*r;
-  }
-
-  document.getElementById("sidRange").textContent=money(lo)+"–"+money(hi);
-
-  let details=[];
-  if(p)details.push(`${p.name} (${q} sq)`);
-  Object.entries(catState.siding.demo).forEach(([k,on])=>{
-    if(on&&sidingDemo[k]){
-      const u=sidingDemo[k];
-      const qty=(k==="alum"||k==="copper")?n(k==="alum"?"sidAlumLf":"sidCopperLf"):q;
-      details.push(`${u.name} (${qty}${(k==="alum"||k==="copper")?" LF":" sq"})`);
-    }
-  });
-  if(catState.siding.system==="hardie"&&catState.siding.repair)
-    details.push(`Hardie repair: ${catState.siding.repairBoards} boards`);
-
-  document.getElementById("sidBreakdown").innerHTML=details.map(x=>`<div class="row"><span>${x}</span></div>`).join("");
-}
-
-const fasciaData={
- vinyl:{name:"Vinyl Soffit & Aluminum Trim Coil Fascia Capping",options:{
-   standard:{name:"Standard Solid/Perforated Vinyl Soffit + Aluminum Trim Coil Fascia",lo:1500,hi:1550,mode:"sq"},
-   hidden:{name:"Hidden Vent Vinyl Soffit + Aluminum Trim Coil Fascia",lo:1600,hi:1650,mode:"sq"},
-   porch:{name:'Vinyl on Porch Ceilings or Overhangs Larger than 30"',lo:1300,hi:1350,mode:"sq"}
- }},
- vicwest:{name:"VicWest Soffit & Fascia",options:{
-   steel:{name:"VicWest Steel Soffit + Pre-Fabricated Steel Fascia Cap",lo:2900,hi:3000,mode:"sq"}
- }},
- hardie:{name:"James Hardie Soffit & Hardie/Boral/PVC Fascia",options:{
-   soffit:{name:"James Hardie Soffit Replacement Only (No Fascia)",lo:20,hi:22,mode:"lf"},
-   hardie44:{name:'James Hardie 4/4" Fascia Replacement Only (No Soffit)',lo:20,hi:22,mode:"lf"},
-   hardie44both:{name:'James Hardie Soffit + Single 4/4" Hardie Fascia Board',lo:31,hi:33,mode:"lf"},
-   boral44both:{name:'James Hardie Soffit + Single 4/4" Boral Fascia Board',lo:37,hi:39,mode:"lf"},
-   boral44:{name:'Boral 4/4" Fascia Replacement Only (No Soffit)',lo:26,hi:28,mode:"lf"},
-   pvc44both:{name:'James Hardie Soffit + Single 4/4" PVC Fascia Board',lo:39,hi:41,mode:"lf"},
-   pvc44:{name:'PVC 4/4" Fascia Replacement Only (No Soffit)',lo:32,hi:34,mode:"lf"}
- }},
- wood:{name:"Wood Soffit & Fascia",options:{
-   soffit:{name:'Standard 11/32" CDX Soffit Replacement Only (No Fascia)',lo:24,hi:26,mode:"lf"},
-   fascia:{name:'4/4" KDAT Single Fascia Board Replacement',lo:15,hi:17,mode:"lf"},
-   both:{name:'11/32" CDX + KDAT Fascia Replacement Only (No Soffit)',lo:33,hi:35,mode:"lf"}
- }},
- chamclad:{name:"ChamClad Soffit + Minimum 5/4” Hardie/Boral/PVC Fascia",options:{
-   h54:{name:'ChamClad Soffit + 5/4" Hardie Fascia (5/8" Dado Cut)',lo:4000,hi:4200,mode:"sq"},
-   b54:{name:'ChamClad Soffit + 5/4" Boral Fascia (5/8" Dado Cut)',lo:4200,hi:4400,mode:"sq"},
-   p54:{name:'ChamClad Soffit + 5/4" PVC Fascia (5/8" Dado Cut)',lo:4300,hi:4500,mode:"sq"},
-   h84:{name:'ChamClad Soffit + 8/4" Hardie Fascia (5/8" Dado Cut)',lo:4200,hi:4400,mode:"sq"},
-   b84:{name:'ChamClad Soffit + 8/4" Boral Fascia (5/8" Dado Cut)',lo:4500,hi:4700,mode:"sq"}
- }},
- azek:{name:"AZEK PVC Soffit & Fascia",options:{
-   azek:{name:"AZEK PVC Soffit + Notched AZEK Fascia",lo:50,hi:55,mode:"lf"}
- }}
+  redraw(f||`[data-act=add][data-v="${CSS.escape(v)}"]`)},
+ commit(){const c=view(),d=drafts[c.id],r=calc(d);tried=true;
+  if(!r){toast(d.sys?"Choose an option first.":"Choose a system first.");return}
+  if(r.needQty){live();toast(r.s.nobase?"Choose the work needed first.":"Enter a quantity first.");$("qty")?.focus();return}
+  if(r.missing.length){live();toast(`Enter a quantity for: ${r.missing[0]}`);document.querySelector("input.miss")?.focus();return}
+  const item=JSON.parse(JSON.stringify(d)),was=editing;
+  if(was)Q.items[was.i]=item;else Q.items.push(item);
+  editing=null;tried=false;delete drafts[c.id];save();go("");toast(was?"Changes saved.":`${c.n} added to the quote.`)},
+ resetcfg(){const id=view().id;drafts[id]=newDraft(id);tried=false;render();scrollTo(0,0)},
+ edit(v){const i=+v,d=JSON.parse(JSON.stringify(Q.items[i]));drafts[d.cat]=d;editing={i,cat:d.cat};tried=false;go(d.cat)},
+ dup(v){Q.items.splice(+v+1,0,JSON.parse(JSON.stringify(Q.items[+v])));save();redraw();toast("Service duplicated.")},
+ remove(v){withUndo("Service removed.",()=>Q.items.splice(+v,1))},
+ clear(){withUndo("Started a new quote.",()=>{Q=blank();drafts={}})},
+ resetmargin(){Q.margin=SHEET_MARGIN;save();redraw()},
+ undo(){$("toast").classList.remove("show");if(undoFn)undoFn();undoFn=null},
+ copy(){copyText(quoteText(false))},
+ copyfull(){copyText(quoteText(true))}
 };
-
-const fasciaUpgrades={
- vinyl:{
-   cap032:{name:'Upgrade to .032" Aluminum Fascia Capping (Pre-Fabbed)',display:"+$10/LF",lo:10,hi:10,mode:"lf"}
- },
- vicwest:{
-   hardie54:{name:'Upgrade to 5/4" Hardie Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$2–4/LF",lo:2,hi:4,mode:"lf"},
-   boral54:{name:'Upgrade to 5/4" Boral Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   pvc54:{name:'Upgrade to 5/4" PVC Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$10–12/LF",lo:10,hi:12,mode:"lf"},
-   hardie84:{name:'Upgrade to 8/4" Hardie Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$11–13/LF",lo:11,hi:13,mode:"lf"},
-   boral84:{name:'Upgrade to 8/4" Boral Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$18–20/LF",lo:18,hi:20,mode:"lf"},
-   dh54:{name:'Install 5/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$2–4/LF",lo:2,hi:4,mode:"lf"},
-   db54:{name:'Install 5/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   dp54:{name:'Install 5/4"x4" Decorative PVC Trim on Fascia (Double Fascia)',display:"+$9–11/LF",lo:9,hi:11,mode:"lf"},
-   dh84:{name:'Install 8/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$10–12/LF",lo:10,hi:12,mode:"lf"},
-   db84:{name:'Install 8/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   woodCrown:{name:"Install Decorative Wood Crown Molding on Fascia or Frieze",display:"+$15–25/LF",lo:15,hi:25,mode:"lf"},
-   pvcCrown:{name:"Install Decorative PVC Crown Molding on Fascia or Frieze",display:"+$30–50/LF",lo:30,hi:50,mode:"lf"}
- },
- hardie:{
-   trim54h:{name:'Install 5/4" Hardie Trim in Lieu of 4/4"',display:"+$3/LF",lo:3,hi:3,mode:"lf"},
-   trim84h:{name:'Install 8/4" Hardie Trim in Lieu of 4/4"',display:"+$6/LF",lo:6,hi:6,mode:"lf"},
-   trim54b:{name:'Install 5/4" Boral Trim in Lieu of 4/4"',display:"+$2/LF",lo:2,hi:2,mode:"lf"},
-   trim84b:{name:'Install 8/4" Boral Trim in Lieu of 4/4"',display:"+$7/LF",lo:7,hi:7,mode:"lf"},
-   trim54p:{name:'Install 5/4" PVC Trim in Lieu of 4/4"',display:"+$3/LF",lo:3,hi:3,mode:"lf"},
-   dh54:{name:'Install 5/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$2–4/LF",lo:2,hi:4,mode:"lf"},
-   db54:{name:'Install 5/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   dp54:{name:'Install 5/4"x4" Decorative PVC Trim on Fascia (Double Fascia)',display:"+$9–11/LF",lo:9,hi:11,mode:"lf"},
-   dh84:{name:'Install 8/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$10–12/LF",lo:10,hi:12,mode:"lf"},
-   db84:{name:'Install 8/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   woodCrown:{name:"Install Decorative Wood Crown Molding on Fascia or Frieze",display:"+$15–25/LF",lo:15,hi:25,mode:"lf"},
-   pvcCrown:{name:"Install Decorative PVC Crown Molding on Fascia or Frieze",display:"+$30–50/LF",lo:30,hi:50,mode:"lf"}
- },
- wood:{
-   primed:{name:"Upgrade to Primed Treated Fascia",display:"+$5/LF",lo:5,hi:5,mode:"lf"},
-   tng:{name:"Upgrade to Pine Tongue & Groove Soffit (V-Groove or Beaded)",display:"+$12/LF",lo:12,hi:12,mode:"lf"},
-   hardie54:{name:'Upgrade to 5/4" Hardie Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$2–4/LF",lo:2,hi:4,mode:"lf"},
-   boral54:{name:'Upgrade to 5/4" Boral Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   pvc54:{name:'Upgrade to 5/4" PVC Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$10–12/LF",lo:10,hi:12,mode:"lf"},
-   hardie84:{name:'Upgrade to 8/4" Hardie Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$11–13/LF",lo:11,hi:13,mode:"lf"},
-   boral84:{name:'Upgrade to 8/4" Boral Fascia (5/8" Dado Cut to Receive Soffit)',display:"+$18–20/LF",lo:18,hi:20,mode:"lf"},
-   dh54:{name:'Install 5/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$2–4/LF",lo:2,hi:4,mode:"lf"},
-   db54:{name:'Install 5/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   dp54:{name:'Install 5/4"x4" Decorative PVC Trim on Fascia (Double Fascia)',display:"+$9–11/LF",lo:9,hi:11,mode:"lf"},
-   dh84:{name:'Install 8/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$10–12/LF",lo:10,hi:12,mode:"lf"},
-   db84:{name:'Install 8/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$7–9/LF",lo:7,hi:9,mode:"lf"},
-   woodCrown:{name:"Install Decorative Wood Crown Molding on Fascia or Frieze",display:"+$15–25/LF",lo:15,hi:25,mode:"lf"},
-   pvcCrown:{name:"Install Decorative PVC Crown Molding on Fascia or Frieze",display:"+$30–50/LF",lo:30,hi:50,mode:"lf"}
- },
- chamclad:{
-   dh54:{name:'Install 5/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$14/LF",lo:14,hi:14,mode:"lf"},
-   db54:{name:'Install 5/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$17/LF",lo:17,hi:17,mode:"lf"},
-   dp54:{name:'Install 5/4"x4" Decorative PVC Trim on Fascia (Double Fascia)',display:"+$21/LF",lo:21,hi:21,mode:"lf"},
-   dh84:{name:'Install 8/4"x4" Decorative Hardie Trim on Fascia (Double Fascia)',display:"+$22/LF",lo:22,hi:22,mode:"lf"},
-   db84:{name:'Install 8/4"x4" Decorative Boral Trim on Fascia (Double Fascia)',display:"+$27/LF",lo:27,hi:27,mode:"lf"},
-   woodCrown:{name:"Install Decorative Wood Crown Molding on Fascia or Frieze",display:"+$15–25/LF",lo:15,hi:25,mode:"lf"},
-   pvcCrown:{name:"Install Decorative PVC Crown Molding on Fascia or Frieze",display:"+$30–50/LF",lo:30,hi:50,mode:"lf"}
- },
- azek:{
-   frieze:{name:"Upgrade to Notched Rabbeted Frieze (If Siding is Being Installed)",display:"+$30–32/LF",lo:30,hi:32,mode:"lf"}
- }
-};
-
-catState.fascia.system="vinyl";catState.fascia.option="standard";catState.fascia.upgrades={};
-
-function chooseFasType(k){
- if(catState.fascia.system===k){
-   catState.fascia.system=null;catState.fascia.option=null;catState.fascia.upgrades={};
-   document.querySelectorAll("#fasTypes button").forEach(b=>b.classList.remove("active"));
-   document.getElementById("fasOptions").innerHTML="";document.getElementById("fasUpgrades").innerHTML="";
- }else{
-   catState.fascia.system=k;catState.fascia.option=null;catState.fascia.upgrades={};
-   document.querySelectorAll("#fasTypes button").forEach(b=>b.classList.toggle("active",b.dataset.t===k));
-   renderFasOptions();renderFasUpgrades();
- }
- calcFascia();
+function quoteText(full){
+ const out=[];if(Q.job.trim())out.push(Q.job.trim(),"");
+ for(const d of Q.items){const r=calc(d);if(!r)continue;
+  out.push(`${r.c.n}: ${totalText(r)}`);
+  for(const l of r.lines){if(!full&&l.hide)continue;out.push(`- ${l.n}${l.u?` (${qtyText(l)})`:""}${full?": "+(l.tbd?"TBD":range(l.lo,l.hi)):l.tbd?": price to be confirmed":""}`)}
+  out.push("")}
+ out.push(`Total: ${totalText(totals(Q.items))}`);
+ if(Q.notes.trim())out.push("",Q.notes.trim());
+ return out.join("\n").replace(/–/g,"-").replace(/ \+ TBD/g," plus items to be confirmed").replace(/Price TBD/g,"Price to be confirmed");
 }
-function chooseFasOption(k){
- if(!catState.fascia.system)return;
- if(catState.fascia.option===k){
-   catState.fascia.option=null;catState.fascia.upgrades={};
-   document.querySelectorAll("#fasOptions button").forEach(b=>b.classList.remove("active"));
-   document.getElementById("fasUpgrades").innerHTML="";
- }else{
-   catState.fascia.option=k;catState.fascia.upgrades={};
-   document.querySelectorAll("#fasOptions button").forEach(b=>b.classList.toggle("active",b.dataset.o===k));
-   renderFasUpgrades();
- }
- calcFascia();
-}
-function renderFasOptions(){
- const e=document.getElementById("fasOptions");
- if(!catState.fascia.system){e.innerHTML="";return}
- const d=fasciaData[catState.fascia.system].options;
- e.innerHTML=Object.entries(d).map(([k,v])=>`<button type="button" data-o="${k}" onclick="chooseFasOption('${k}')"><span>${v.name}</span><b>${v.lo===v.hi?money(v.lo):money(v.lo)+"–"+money(v.hi)}/${v.mode==="sq"?"square":"LF"}</b></button>`).join("");
- e.querySelector(`[data-o="${catState.fascia.option}"]`)?.classList.add("active");
-}
-function renderFasUpgrades(){
- const list=fasciaUpgrades[catState.fascia.system]||{},e=document.getElementById("fasUpgrades");
- e.innerHTML=Object.entries(list).map(([k,u])=>`<button type="button" data-u="${k}" onclick="toggleFasUpgrade('${k}')"><span>${u.name}</span><b>${u.display}</b></button>`).join("");
-}
-function toggleFasUpgrade(k){
- catState.fascia.upgrades[k]=!catState.fascia.upgrades[k];
- const b=document.querySelector('#fasUpgrades button[data-u="'+k+'"]');if(b)b.classList.toggle("active",catState.fascia.upgrades[k]);
- calcFascia();
-}
-function calcFascia(){
- const sq=n("fasSq"),lf=n("fasLf");
- if(!catState.fascia.system||!catState.fascia.option){
-   document.getElementById("fasRange").textContent="$0–$0";
-   document.getElementById("fasBreakdown").innerHTML="";
-   return;
- }
- const p=fasciaData[catState.fascia.system].options[catState.fascia.option];
- const qty=p.mode==="sq"?sq:lf;
- let lo=p.lo*qty,hi=p.hi*qty;
- const list=fasciaUpgrades[catState.fascia.system]||{};
- for(const [k,u] of Object.entries(list)) if(catState.fascia.upgrades[k]){
-   const qtyU=u.mode==="sq"?sq:lf;
-   lo+=qtyU*u.lo;hi+=qtyU*u.hi;
- }
- document.getElementById("fasRange").textContent=money(lo)+"–"+money(hi);
- const unit=p.mode==="sq"?`${sq} sq`:`${lf} LF`;
- document.getElementById("fasBreakdown").innerHTML=`<div class="row"><span>${p.name} (${unit})</span><strong>${money(lo)}–${money(hi)}</strong></div>`;
-}
-const deckData={
- kdat:{name:'KDAT 5/4" x 6" Deck Replacement (Including Painting)',lo:22,hi:25},
- armEss:{name:"Armadillo Essentials Deck Replacement (Includes Clip Finishing)",lo:25,hi:28},
- armEvo:{name:"Armadillo Evolution Deck Replacement (Includes Clip Finishing)",lo:31,hi:35},
- ttLand:{name:"TimberTech Landmark Deck Replacement (Includes Clip Finishing)",lo:38,hi:41},
- ttVintage:{name:"TimberTech Vintage Deck Replacement (Includes Clip Finishing)",lo:44,hi:46},
- ttWide:{name:"TimberTech Porch T&G (Wide) Deck Replacement",lo:49,hi:53},
- ttNarrow:{name:"TimberTech Porch T&G (Narrow) Deck Replacement",lo:56,hi:60},
- millboard:{name:"Millboard Enhanced Grain Decking (DuoFix Fastening Finish)",lo:60,hi:65},
- ipe:{name:"IPE Decking w/ Plug Finish (Oil Finish Included)",lo:60,hi:65}
-};
-const deckUpgrades={
- kdat:{stain:{name:"Upgrade to Stain Finish",display:"+$5/sq ft",lo:5,hi:5}},
- armEss:{},
- armEvo:{},
- ttLand:{camo:{name:"Upgrade to Camo Hidden Angle Fastening",display:"+$2/sq ft",lo:2,hi:2}},
- ttVintage:{camo:{name:"Upgrade to Camo Hidden Angle Fastening",display:"+$2/sq ft",lo:2,hi:2}},
- ttWide:{},
- ttNarrow:{},
- millboard:{
-   weather:{name:"Upgrade to Weathered Oak Finish",display:"+$5–7/sq ft",lo:5,hi:7},
-   custom:{name:"Custom Design Finish (Herringbone, Pattern, Etc)",display:"+$10/sq ft",lo:10,hi:10}
- },
- ipe:{grooved:{name:"Upgrade to Grooved Boards with Clips",display:"+$6–7/sq ft",lo:6,hi:7}}
-};
-catState.decking.system="kdat";catState.decking.upgrades={};
-function chooseDeckType(k){
- if(catState.decking.system===k){
-   catState.decking.system=null;catState.decking.upgrades={};
-   document.querySelectorAll("#deckTypes button").forEach(b=>b.classList.remove("active"));
-   document.getElementById("deckUpgrades").innerHTML="";
- }else{
-   catState.decking.system=k;catState.decking.upgrades={};
-   document.querySelectorAll("#deckTypes button").forEach(b=>b.classList.toggle("active",b.dataset.t===k));
-   renderDeckUpgrades();
- }
- calcDeck();
-}
-function renderDeckUpgrades(){
- const list=deckUpgrades[catState.decking.system]||{},e=document.getElementById("deckUpgrades");
- e.innerHTML=Object.entries(list).map(([k,u])=>`<button type="button" data-u="${k}" onclick="toggleDeckUpgrade('${k}')"><span>${u.name}</span><b>${u.display}</b></button>`).join("");
-}
-function toggleDeckUpgrade(k){
- catState.decking.upgrades[k]=!catState.decking.upgrades[k];
- document.querySelector('#deckUpgrades button[data-u="'+k+'"]')?.classList.toggle("active",!!catState.decking.upgrades[k]);
- calcDeck();
-}
-function calcDeck(){
- const sqft=n("deckSqFt");
- if(!catState.decking.system){
-   document.getElementById("deckRange").textContent="$0–$0";
-   document.getElementById("deckBreakdown").innerHTML="";
-   return;
- }
- const d=deckData[catState.decking.system];
- let lo=sqft*d.lo,hi=sqft*d.hi;
- const list=deckUpgrades[catState.decking.system]||{};
- for(const [k,u] of Object.entries(list))if(catState.decking.upgrades[k]){lo+=sqft*u.lo;hi+=sqft*u.hi}
- document.getElementById("deckRange").textContent=money(lo)+"–"+money(hi);
- document.getElementById("deckBreakdown").innerHTML=`<div class="row"><span>${d.name} (${sqft} sq ft)</span><strong>${money(lo)}–${money(hi)}</strong></div>`;
-}
-const gutterData={
- k5:{name:'5" K-Style Installation',lo:13,hi:13},
- k6:{name:'6" K-Style Installation',lo:15,hi:15},
- k7:{name:'7" K-Style Installation',lo:22,hi:22},
- hr6:{name:'6" Half-Round Installation',lo:40,hi:40},
- hr8:{name:'8" Half-Round Installation',lo:46,hi:46}
-};
-const genericGutterGuards={
- k5guard:{name:'5" Perforated Aluminum Guards',display:"+$7/LF",lo:7,hi:7},
- k6rx:{name:'6" AluRex "RX" Perforated Aluminum Guards',display:"+$7.50/LF",lo:7.5,hi:7.5},
- k6clean:{name:'6" Upgraded AluRex "Gutter Clean" Gutter Guards',display:"+$12.50/LF",lo:12.5,hi:12.5},
- hr6guard:{name:'6" Half-Round Gutter Guards',display:"+$12/LF",lo:12,hi:12},
- k6trex:{name:'6" Upgraded AluRex "T-Rex" Continuous Hanger Gutter Hangers',display:"+$13.50/LF",lo:13.5,hi:13.5},
- k6double:{name:'6" Upgraded AluRex "Double-Pro" Continuous Hanger Gutter Guards',display:"+$20/LF",lo:20,hi:20},
- hr8guard:{name:'8" Half-Round Gutter Guards (Guard Receiver Required)',display:"+$20/LF",lo:20,hi:20},
- hr6cguard:{name:'6" Half-Round Copper Gutter Guards',display:"+$40/LF",lo:40,hi:40},
- hr8cguard:{name:'8" Half-Round Copper Gutter Guards (Guard Receiver Required)',display:"+$55/LF",lo:55,hi:55}
-};
-const gutterUpgrades={
- k5:{
-  story2:{name:"2-Story Additional Charge for Installation",display:"+$1.50/LF",lo:1.5,hi:1.5},
-  story3:{name:"3-Story Additional Charge for Installation",display:"+$3/LF",lo:3,hi:3},
-  guard:{name:'5" Perforated Aluminum Guards',display:"+$7/LF",lo:7,hi:7},
-  stainless:{name:"Stainless Steel Mesh Gutter Guards",display:"+$9/LF",lo:9,hi:9},
-  canted:{name:"Canted Fascia",display:"+$4/LF",lo:4,hi:4},
-  cantedStory:{name:"2-Story/3-Story Charge for Canted Fascia",display:"+$7/LF",lo:7,hi:7}
- },
- k6:{
-  story2:{name:"2-Story Additional Charge for Installation",display:"+$1.50/LF",lo:1.5,hi:1.5},
-  story3:{name:"3-Story Additional Charge for Installation",display:"+$3/LF",lo:3,hi:3},
-  rx:{name:'6" AluRex "RX" Perforated Aluminum Guards',display:"+$7.50/LF",lo:7.5,hi:7.5},
-  stainless:{name:"Stainless Steel Mesh Gutter Guards",display:"+$9/LF",lo:9,hi:9},
-  clean:{name:'6" Upgraded AluRex "Gutter Clean" Gutter Guards',display:"+$12.50/LF",lo:12.5,hi:12.5},
-  trex:{name:'6" Upgraded AluRex "T-Rex" Continuous Hanger Gutter Hangers',display:"+$13.50/LF",lo:13.5,hi:13.5},
-  double:{name:'6" Upgraded AluRex "Double-Pro" Continuous Hanger Gutter Guards',display:"+$20/LF",lo:20,hi:20},
-  canted:{name:"Canted Fascia",display:"+$4/LF",lo:4,hi:4},
-  cantedStory:{name:"2-Story/3-Story Charge for Canted Fascia",display:"+$7/LF",lo:7,hi:7}
- },
- k7:{
-  story2:{name:"2-Story Additional Charge for Installation",display:"+$1.50/LF",lo:1.5,hi:1.5},
-  story3:{name:"3-Story Additional Charge for Installation",display:"+$3/LF",lo:3,hi:3},
-  rx:{name:'6" AluRex "RX" Perforated Aluminum Guards',display:"+$7.50/LF",lo:7.5,hi:7.5},
-  stainless:{name:"Stainless Steel Mesh Gutter Guards",display:"+$9/LF",lo:9,hi:9},
-  clean:{name:'6" Upgraded AluRex "Gutter Clean" Gutter Guards',display:"+$12.50/LF",lo:12.5,hi:12.5},
-  trex:{name:'6" Upgraded AluRex "T-Rex" Continuous Hanger Gutter Hangers',display:"+$13.50/LF",lo:13.5,hi:13.5},
-  double:{name:'6" Upgraded AluRex "Double-Pro" Continuous Hanger Gutter Guards',display:"+$20/LF",lo:20,hi:20},
-  canted:{name:"Canted Fascia",display:"+$4/LF",lo:4,hi:4},
-  cantedStory:{name:"2-Story/3-Story Charge for Canted Fascia",display:"+$7/LF",lo:7,hi:7}
- },
- hr6:{
-  story2:{name:"2-Story Additional Charge for Installation",display:"+$5/LF",lo:5,hi:5},
-  story3:{name:"3-Story Additional Charge for Installation",display:"+$10/LF",lo:10,hi:10},
-  stainless:{name:"Stainless Steel Mesh Gutter Guards",display:"+$9/LF",lo:9,hi:9},
-  galv:{name:"Upgrade to Bare Galvalume",display:"+$5/LF",lo:5,hi:5},
-  kynar:{name:"Upgrade to Kynar Coated Steel",display:"+$10/LF",lo:10,hi:10},
-  copper:{name:"Upgrade to Copper",display:"+$50–60/LF",lo:50,hi:60},
-  guard:{name:'6" Half-Round Gutter Guards',display:"+$12/LF",lo:12,hi:12},
-  cguard:{name:'6" Half-Round Copper Gutter Guards',display:"+$40/LF",lo:40,hi:40},
-  canted:{name:"Canted Fascia",display:"+$4/LF",lo:4,hi:4},
-  cantedStory:{name:"2-Story/3-Story Charge for Canted Fascia",display:"+$7/LF",lo:7,hi:7}
- },
- hr8:{
-  story2:{name:"2-Story Additional Charge for Installation",display:"+$6/LF",lo:6,hi:6},
-  story3:{name:"3-Story Additional Charge for Installation",display:"+$12/LF",lo:12,hi:12},
-  stainless:{name:"Stainless Steel Mesh Gutter Guards",display:"+$9/LF",lo:9,hi:9},
-  galv:{name:"Upgrade to Bare Galvalume",display:"+$7/LF",lo:7,hi:7},
-  kynar:{name:"Upgrade to Kynar Coated Steel",display:"+$14/LF",lo:14,hi:14},
-  copper:{name:"Upgrade to Copper",display:"+$55–65/LF",lo:55,hi:65},
-  guard:{name:'6" Half-Round Gutter Guards (Guard Receiver Required)',display:"+$20/LF",lo:20,hi:20},
-  cguard:{name:'6" Half-Round Copper Gutter Guards (Guard Receiver Required)',display:"+$55/LF",lo:55,hi:55},
-  canted:{name:"Canted Fascia",display:"+$4/LF",lo:4,hi:4},
-  cantedStory:{name:"2-Story/3-Story Charge for Canted Fascia",display:"+$7/LF",lo:7,hi:7}
- }
-};
-const gutterRemoval={remove:{name:"Gutter Removal",display:"+$2/LF",lo:2,hi:2},story2:{name:"2-Story Additional Charge for Removal",display:"+$1/LF",lo:1,hi:1}};
-catState.gutters.system=null;catState.gutters.downspout=null;catState.gutters.upgrades={};catState.gutters.removal={};
-const gutterDownspouts={
- k23:{name:'2" × 3" K-Style Downspout',lo:0,hi:0},
- k34:{name:'3" × 4" K-Style Downspout',lo:0,hi:0},
- k45:{name:'4" × 5" Steel K-Style Downspout',lo:0,hi:0},
- round4:{name:'4" Round Downspout',lo:0,hi:0}
-};
-function chooseGutDownspout(k){
- if(catState.gutters.downspout===k)catState.gutters.downspout=null;else catState.gutters.downspout=k;
- document.querySelectorAll("#gutDsTypes button").forEach(b=>b.classList.toggle("active",b.dataset.ds===k));
- calcGutters();
-}
-function chooseGutType(k){
- if(catState.gutters.system===k){
-   catState.gutters.system=null;catState.gutters.downspout=null;catState.gutters.upgrades={};
-   document.querySelectorAll("#gutTypes button").forEach(b=>b.classList.remove("active"));
-   renderGutOptions();
- }else{
-   catState.gutters.system=k;catState.gutters.upgrades={};
-   document.querySelectorAll("#gutTypes button").forEach(b=>b.classList.toggle("active",b.dataset.t===k));
-   renderGutOptions();
- }
- calcGutters();
-}
-function renderGutOptions(){
- let list=catState.gutters.system?(gutterUpgrades[catState.gutters.system]||{}):genericGutterGuards;
- if(catState.gutters.system==="k5"||catState.gutters.system==="hr6"||catState.gutters.system==="hr8"){
-   list=Object.fromEntries(Object.entries(list).filter(([k,u])=>k!=="stainless"));
- }
- const e=document.getElementById("gutUpgrades");
- const entries=Object.entries(list);
- const guards=entries.filter(([k,u])=>/guard/i.test(u.name)).sort((a,b)=>a[1].lo-b[1].lo);
- const nonGuards=entries.filter(([k,u])=>!/guard/i.test(u.name));
- e.innerHTML=nonGuards.concat(guards).map(([k,u])=>`<button type="button" data-u="${k}" onclick="toggleGutUpgrade('${k}')"><span>${u.name}</span><b>${u.display}</b></button>`).join("");
- const r=document.getElementById("gutRemoval");
- r.innerHTML=Object.entries(gutterRemoval).map(([k,u])=>`<button type="button" data-r="${k}" onclick="toggleGutRemoval('${k}')"><span>${u.name}</span><b>${u.display}</b></button>`).join("");
+/* Copies inside the tap itself, which iPhone Safari requires. */
+async function copyText(text){
+ const ta=document.createElement("textarea");ta.value=text;ta.readOnly=true;ta.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+ document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ ta.remove();
+ if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+ toast(ok?"Quote copied.":"This browser blocked copying. Try again in Safari or Chrome.");
 }
 
-function toggleGutUpgrade(k){catState.gutters.upgrades[k]=!catState.gutters.upgrades[k];document.querySelector('#gutUpgrades button[data-u="'+k+'"]')?.classList.toggle("active",!!catState.gutters.upgrades[k]);calcGutters()}
-function toggleGutRemoval(k){catState.gutters.removal[k]=!catState.gutters.removal[k];document.querySelector('#gutRemoval button[data-r="'+k+'"]')?.classList.toggle("active",!!catState.gutters.removal[k]);calcGutters()}
-function calcGutters(){
- const lf=n("gutLf");
- const d=catState.gutters.system?gutterData[catState.gutters.system]:null;
- let list=catState.gutters.system?(gutterUpgrades[catState.gutters.system]||{}):genericGutterGuards;
- if(catState.gutters.system==="k5"||catState.gutters.system==="hr6"||catState.gutters.system==="hr8"){
-   list=Object.fromEntries(Object.entries(list).filter(([k,u])=>k!=="stainless"));
- }
- let lo=d?lf*d.lo:0,hi=d?lf*d.hi:0;
- for(const [k,u] of Object.entries(list)){
-   if(catState.gutters.upgrades[k]){lo+=lf*u.lo;hi+=lf*u.hi}
- }
- if(catState.gutters.system){
-   for(const [k,u] of Object.entries(gutterRemoval)){
-     if(catState.gutters.removal[k]){lo+=lf*u.lo;hi+=lf*u.hi}
-   }
- }
- document.getElementById("gutRange").textContent=money(lo)+"–"+money(hi);
- const rows=[];
- if(d) rows.push(`<div class="row"><span>${d.name} (${lf} LF)</span><strong>${money(lf*d.lo)}–${money(lf*d.hi)}</strong></div>`);
- for(const [k,u] of Object.entries(list)){
-   if(catState.gutters.upgrades[k]) rows.push(`<div class="row"><span>${u.name} (${lf} LF)</span><strong>${money(lf*u.lo)}–${money(lf*u.hi)}</strong></div>`);
- }
- if(catState.gutters.system&&catState.gutters.downspout){
-   rows.push(`<div class="row"><span>${gutterDownspouts[catState.gutters.downspout].name} (${n("gutDs")} downspouts)</span><strong>$0</strong></div>`);
- }
- document.getElementById("gutBreakdown").innerHTML=rows.join("");
-}
-
-const paintData={
- siding:{name:"Siding: Standard SuperPaint (Economy Level Paint + Sealant)",unit:"sq ft",lo:6.5,hi:7.5,story2:[1.25,1.5],story3:[2.25,3]},
- soffit:{name:"Soffit: Standard SuperPaint (Economy Level Paint + Sealant)",unit:"LF",lo:4.5,hi:5,story2:[1.5,2],story3:[2.5,3]},
- trim:{name:"Frieze/Fascia/Window/Door/Band Board Trim (Economy Level Paint + Sealant)",unit:"LF",lo:4.5,hi:5,story2:[1.5,2],story3:[2.5,3]},
- masonry:{name:"Brick/Masonry: Loxon XP Breathable Paint",unit:"sq ft",lo:9.5,hi:10.5,story2:[1.5,2],story3:[2.5,3]}
-};
-const paintRepair={
- scrap:{name:"Scrap and Sanding",display:"Check with Management"},
- staining:{name:"Staining",display:"Check with Management"},
- reseal:{name:"Reseal Exterior Siding and Trim Only with Clear Shermax",display:"+$5–8/LF",lo:5,hi:8}
-};
-const paintUpgrades={
- duration:{name:"Upgrade to Duration Paint"},
- emerald:{name:"Upgrade to Emerald Rain Refresh"},
- shermax:{name:"Upgrade to Shermax",display:"+$0.50/LF"}
-};
-catState.painting.system="siding";catState.painting.upgrades={};catState.painting.demo={};
-
-function choosePaintOption(k){
- if(catState.painting.system===k){
-   catState.painting.system=null;catState.painting.upgrades={};catState.painting.demo={};
-   document.querySelectorAll("#paintOptions button").forEach(b=>b.classList.remove("active"));
-   document.getElementById("paintUpgrades").innerHTML="";
-   document.getElementById("paintDemo").innerHTML="";
-   document.getElementById("paintRange").textContent="$0–$0";
-   document.getElementById("paintBreakdown").innerHTML="";
-   return;
- }
- catState.painting.system=k;catState.painting.upgrades={};catState.painting.demo={};
- document.querySelectorAll("#paintOptions button").forEach(b=>b.classList.toggle("active",b.dataset.o===k));
- document.getElementById("paintSidingLf").value=0;
- updatePaintQuantityLabel();renderPaintLists();calcPainting();
-}
-function updatePaintQuantityLabel(){
- document.getElementById("paintQtyLabel").textContent=paintData[catState.painting.system].unit==="sq ft"?"Square feet":"Linear feet";
-}
-function renderPaintLists(){
- const p=paintData[catState.painting.system];
- const isMasonry=catState.painting.system==="masonry";
- document.getElementById("paintUpgrades").innerHTML=isMasonry?"":`
- <button type="button" data-u="duration" onclick="togglePaintUpgrade('duration')"><span>Upgrade to Duration Paint</span><b>+$0.50/${p.unit==="sq ft"?"sq ft":"LF"}</b></button>
- <button type="button" data-u="emerald" onclick="togglePaintUpgrade('emerald')"><span>Upgrade to Emerald Rain Refresh</span><b>+${p.unit==="sq ft"?"$1.25/sq ft":"$1/LF"}</b></button>
- <button type="button" data-u="shermax" onclick="togglePaintUpgrade('shermax')"><span>Upgrade to Shermax</span><b>+$0.50/LF</b></button>`;
- document.getElementById("paintDemo").innerHTML=Object.entries(paintRepair).map(([k,u])=>
- `<button type="button" data-d="${k}" onclick="togglePaintDemo('${k}')"><span>${u.name}</span><b>${u.display}</b></button>`).join("");
-}
-function togglePaintUpgrade(k){
- catState.painting.upgrades[k]=!catState.painting.upgrades[k];
- document.querySelector('#paintUpgrades button[data-u="'+k+'"]')?.classList.toggle("active",!!catState.painting.upgrades[k]);
- calcPainting();
-}
-function togglePaintDemo(k){
- catState.painting.demo[k]=!catState.painting.demo[k];
- document.querySelector('#paintDemo button[data-d="'+k+'"]')?.classList.toggle("active",!!catState.painting.demo[k]);
- document.getElementById("paintSidingLfCard").classList.toggle("hidden",!(catState.painting.demo.reseal|| (catState.painting.system==="siding"&&catState.painting.upgrades.shermax)));
- calcPainting();
-}
-function calcPainting(){
- const q=n("paintQty"),st=n("paintStories");
- if(!catState.painting.system && !catState.painting.demo.reseal){
-   document.getElementById("paintRange").textContent="$0–$0";
-   document.getElementById("paintBreakdown").innerHTML="";
-   return;
- }
- const p=catState.painting.system?paintData[catState.painting.system]:null;
-
- // Reseal is a standalone repair: if selected, it uses its own LF input
- // and does not require or add any paint-system pricing.
- if(catState.painting.demo.reseal){
-   const lf=n("paintSidingLf"),lo=lf*5,hi=lf*8;
-   document.getElementById("paintRange").textContent=money(lo)+"–"+money(hi);
-   document.getElementById("paintBreakdown").innerHTML=`<div class="row"><span>Clear Shermax Reseal — Siding & Trim (${lf.toLocaleString()} LF)</span><strong>${money(lo)}–${money(hi)}</strong></div>`;
-   return;
- }
-
- let lo=p.lo,hi=p.hi;
- if(st===2){lo+=p.story2[0];hi+=p.story2[1]}
- if(st===3){lo+=p.story3[0];hi+=p.story3[1]}
-
- if(catState.painting.upgrades.duration){lo+=.5;hi+=.5}
- if(catState.painting.upgrades.emerald){const x=p.unit==="sq ft"?1.25:1;lo+=x;hi+=x}
-
- let totalLo=q*lo,totalHi=q*hi;
- const sidingLf=n("paintSidingLf");
-
- if(catState.painting.upgrades.shermax){
-   if(p===paintData.siding){totalLo+=sidingLf*.5;totalHi+=sidingLf*.5}
-   else if(p.unit==="LF"){totalLo+=q*.5;totalHi+=q*.5}
- }
-
- const lines=[`${p.name} (${q.toLocaleString()} ${p.unit})`];
- if(catState.painting.upgrades.duration)lines.push("Duration Paint");
- if(catState.painting.upgrades.emerald)lines.push("Emerald Rain Refresh");
- if(catState.painting.upgrades.shermax){
-   if(p===paintData.siding)lines.push(`Shermax / sealant upgrade (${sidingLf.toLocaleString()} LF)`);
-   else if(p.unit==="LF")lines.push(`Shermax (${q.toLocaleString()} LF)`);
- }
- if(catState.painting.demo.scrap)lines.push("Scrap and Sanding — Check with Management");
- if(catState.painting.demo.staining)lines.push("Staining — Check with Management");
-
- document.getElementById("paintRange").textContent=money(totalLo)+"–"+money(totalHi);
- document.getElementById("paintBreakdown").innerHTML=`<div class="row"><span>${lines.join(" · ")}</span><strong>${money(totalLo)}–${money(totalHi)}</strong></div>`;
-}
-
-const quoteItems=[];let targetMargin=45;
-function marginMultiplier(){const m=targetMargin/100;return m>=1?1000:(1-0.45)/(1-m)}
-function adjustedRange(range){
- const [lo,hi]=parseRange(range),m=marginMultiplier();
- return moneyRange(lo*m,hi*m);
-}
-function setMargin(v){
- targetMargin=Math.max(0,Math.min(100,Number(v)||0));
- document.getElementById("marginValue").textContent=targetMargin+"%";
- renderQuote();
-}
-
-
-function addToQuote(prefix){
-  const map={
-    roof:["range","breakdown","Roofing"],
-    sid:["sidRange","sidBreakdown","Siding"],
-    fas:["fasRange","fasBreakdown","Fascia / Soffit"],
-    deck:["deckRange","deckBreakdown","Decking"],
-    gut:["gutRange","gutBreakdown","Gutters"],
-    paint:["paintRange","paintBreakdown","Painting"]
-  };
-  const item=map[prefix];
-  if(!item)return;
-  const range=(document.getElementById(item[0])?.innerText||"").trim();
-  const detail=(document.getElementById(item[1])?.innerText||"").trim();
-  if(!range || range==="$0–$0")return;
-
-  quoteItems.push({category:item[2],range,detail});
-  renderQuote();
-  openCategory("home");
-}
-
-function parseRange(range){
-  const nums=range.replace(/[$,]/g,"").match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)/);
-  return nums?[Number(nums[1]),Number(nums[2])]:[0,0];
-}
-function moneyRange(lo,hi){return money(lo)+"–"+money(hi)}
-
-function renderQuote(){
-  const box=document.getElementById("quoteItems");
-  const total=document.getElementById("quoteTotal");
-  if(!box||!total)return;
-  if(!quoteItems.length){
-    box.innerHTML='<div class="note">No services added yet.</div>';
-    total.textContent="$0–$0";
-    return;
-  }
-  let lo=0,hi=0;
-  box.innerHTML=quoteItems.map((q,i)=>{
-    const [a,b]=parseRange(q.range);lo+=a;hi+=b;
-    const cleanDetail=(q.detail||"")
-      .replace(/^\s*\$[\d,]+(?:\.\d+)?\s*[–-]\s*\$[\d,]+(?:\.\d+)?\s*/,"")
-      .replace(/\s*\$[\d,]+(?:\.\d+)?\s*[–-]\s*\$[\d,]+(?:\.\d+)?\s*$/,"")
-      .trim();
-    return `<div class="quote-item">
-      <div><strong>${q.category}</strong><div class="quote-detail">${cleanDetail}</div></div>
-      <div class="quote-price">${adjustedRange(q.range)}</div>
-      <button type="button" class="quote-remove" onclick="removeQuoteItem(${i})" aria-label="Remove">×</button>
-    </div>`;
-  }).join("");
-  total.textContent=adjustedRange(moneyRange(lo,hi));
-}
-function removeQuoteItem(i){
-  quoteItems.splice(i,1);
-  renderQuote();
-}
-function resetQuote(){
-  quoteItems.length=0;
-  targetMargin=45;
-  const slider=document.getElementById("marginSlider");
-  if(slider)slider.value=45;
-  const value=document.getElementById("marginValue");
-  if(value)value.textContent="45%";
-  renderQuote();
-}
-function copyFallback(text){
-  const ta=document.createElement("textarea");
-  ta.value=String(text)
-    .replace(/\u2013/g,"-")
-    .replace(/\u2014/g,"-")
-    .replace(/\u2018|\u2019/g,"'")
-    .replace(/\u201C|\u201D/g,'"')
-    .replace(/\u00A0/g," ");
-  ta.setAttribute("readonly","");
-  ta.style.position="fixed";
-  ta.style.left="-9999px";
-  ta.style.top="0";
-  ta.style.opacity="0";
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  ta.setSelectionRange(0,ta.value.length);
-  let ok=false;
-  try{ok=document.execCommand("copy")}catch(e){ok=false}
-  document.body.removeChild(ta);
-  return ok;
-}
-
-function copyQuote(){
-  if(!quoteItems.length)return;
-
-  let lo=0,hi=0;
-  const lines=quoteItems.map(q=>{
-    const [a,b]=parseRange(q.range);
-    lo+=a;hi+=b;
-    const cleanDetail=(q.detail||"")
-      .replace(/\$[\d,]+(?:\.\d+)?\s*[–-]\s*\$[\d,]+(?:\.\d+)?/g,"")
-      .replace(/\s{2,}/g," ")
-      .replace(/\s*[—–-]\s*$/,"")
-      .trim();
-    const price=adjustedRange(q.range);
-    return cleanDetail
-      ? `${q.category}: ${cleanDetail} - ${price}`
-      : `${q.category} - ${price}`;
-  });
-
-  const text=(lines.join("\n")+"\nTotal Quick Quote: "+adjustedRange(moneyRange(lo,hi)))
-    .replace(/\u2013/g,"-")
-    .replace(/\u2014/g,"-")
-    .replace(/\u00A0/g," ");
-
-  // Synchronous plain-text copy for iPhone Safari. This stays entirely
-  // inside the user's tap gesture and never hands the quote to a URL/HTML
-  // serialization path.
-  const ta=document.createElement("textarea");
-  ta.value=text;
-  ta.setAttribute("readonly","");
-  ta.style.position="fixed";
-  ta.style.left="0";
-  ta.style.top="0";
-  ta.style.width="1px";
-  ta.style.height="1px";
-  ta.style.opacity="0";
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  ta.setSelectionRange(0,ta.value.length);
-
-  let copied=false;
-  try{copied=document.execCommand("copy")}catch(e){copied=false}
-  document.body.removeChild(ta);
-
-  if(!copied && navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text).catch(()=>{});
-  }
-}
-
-function copyQuoteWriteText(text){
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text).catch(()=>copyFallback(text));
-  }else{
-    copyFallback(text);
-  }
-}
-
-function copyServiceQuote(prefix){
-  const map={sid:["sidRange","sidBreakdown"],fas:["fasRange","fasBreakdown"],deck:["deckRange","deckBreakdown"],gut:["gutRange","gutBreakdown"],paint:["paintRange","paintBreakdown"]};
-  const ids=map[prefix];if(!ids)return;
-  const range=document.getElementById(ids[0]),breakdown=document.getElementById(ids[1]);
-  const price=(range?.innerText||"").trim();
-  let detail=(breakdown?.innerText||"").trim();
-
-  // The range is already on the first line of the quote. Remove any
-  // trailing copy of that same range from the breakdown.
-  if(price && detail){
-    const escaped=price.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    detail=detail.replace(new RegExp("\\s*"+escaped+"\\s*$"),"").trim();
-    detail=detail.replace(new RegExp("^"+escaped+"\\s*"),"").trim();
-  }
-
-  // Preserve the established siding format: description/quantity only,
-  // without repeating the price.
-  if(prefix==="sid"){
-    const m=detail.match(/^(.+?\s*\(\d+(?:\.\d+)?\s*sq\))/);
-    if(m)detail=m[1];
-  }
-
-  const text=[price,detail].filter(Boolean).join("\n");
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).catch(()=>copyFallback(text));
-  else copyFallback(text);
-}
-
-function resetService(prefix){
- const mid={sid:"sidingModule",fas:"fasciaModule",deck:"deckingModule",gut:"guttersModule",paint:"paintingModule"}[prefix],root=document.getElementById(mid);
- if(!root)return;
- root.querySelectorAll('input[type="number"]').forEach(i=>i.value=0);
- root.querySelectorAll("select").forEach(x=>x.selectedIndex=0);
- root.querySelectorAll(".choice button,.add button").forEach(x=>x.classList.remove("active"));
-
- if(prefix==="sid"){
-   catState.siding.system=null; catState.siding.option=null;
-   catState.siding.upgrades={}; catState.siding.demo={};
-   catState.siding.repair=null; catState.siding.repairBoards=0;
-   document.getElementById("sidOptions").innerHTML="";
-   document.getElementById("sidUpgrades").innerHTML="";
-   document.getElementById("hardieRepairCard")?.classList.remove("show");
-   renderSidDemo();
-   calcSiding();
- }else if(prefix==="fas"){
-   catState.fascia.system=null; catState.fascia.option=null; catState.fascia.upgrades={}; calcFascia();
- }else if(prefix==="deck"){
-   catState.decking.system=null; catState.decking.upgrades={}; calcDeck();
- }else if(prefix==="gut"){
-   document.getElementById("gutLf").value=0; document.getElementById("gutDs").value=0;
-   catState.gutters.system=null; catState.gutters.downspout=null; catState.gutters.upgrades={}; renderGutOptions(); calcGutters();
- }else if(prefix==="paint"){
-   document.getElementById("paintQty").value=0; document.getElementById("paintSidingLf").value=0;
-   document.getElementById("paintStories").value=1;
-   catState.painting.system=null; catState.painting.upgrades={}; calcPainting();
- }
-}
-function openCategory(c){
-  if(c==="home"){goHome();return;}
-
-  const home=document.getElementById("homeView");
-  const category=document.getElementById("categoryView");
-  const modules=["roofing","siding","fascia","decking","gutters","painting"];
-
-  home.classList.add("hidden");
-  home.style.display="none";
-
-  category.classList.remove("hidden");
-  category.style.display="block";
-  category.style.visibility="visible";
-
-  modules.forEach(x=>{
-    const m=document.getElementById(x+"Module");
-    const show=x===c;
-    m.classList.toggle("hidden",!show);
-    m.style.display=show?"block":"none";
-  });
-
-  catState.current=c;
-  document.getElementById("title").textContent={
-    roofing:"Roofing",siding:"Siding",fascia:"Fascia / Soffits",
-    decking:"Decking",gutters:"Gutters",painting:"Painting"
-  }[c];
-
-  if(c==="roofing"){updateVisibility();calculate()}
-  else if(c==="siding"){renderSidOptions();renderSidDemo();renderSidUpgrades();calcSiding()}
-  else if(c==="fascia")calcFascia();
-  else if(c==="decking")calcDeck();
-  else if(c==="gutters"){renderGutOptions();calcGutters();}
-  else calcPainting();
-
-  window.scrollTo(0,0);
-}
-function goHome(){
-  catState.current="home";
-  const home=document.getElementById("homeView");
-  const category=document.getElementById("categoryView");
-  const modules=["roofing","siding","fascia","decking","gutters","painting"];
-
-  home.classList.remove("hidden");
-  home.style.display="block";
-  home.style.visibility="visible";
-
-  category.classList.add("hidden");
-  category.style.display="none";
-  category.style.visibility="hidden";
-
-  modules.forEach(x=>{
-    const m=document.getElementById(x+"Module");
-    m.classList.add("hidden");
-    m.style.display="none";
-  });
-
-  document.getElementById("title").textContent="";
-  renderQuote();
-  window.scrollTo(0,0);
-}</script>
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)ACT[b.dataset.act](b.dataset.v)});
+document.addEventListener("input",e=>{const el=e.target;
+ if(el.dataset.bind){Q[el.dataset.bind]=el.value;save();return}
+ if(el.id==="margin"){Q.margin=clampMargin(el.value);save();const t=totals(Q.items),w=smallJob(t);$("mval").textContent=Q.margin+"%";$("qtot").textContent=totalText(t);$("qwarn").innerHTML=w?`<div class="warn">${w}</div>`:"";return}
+ const c=view();if(!c)return;const d=drafts[c.id];
+ if(el.id==="qty"){d.qty=el.value;live()}
+ else if(el.dataset.addq){d.add[el.dataset.addq]=el.value;live()}
+});
+document.addEventListener("change",e=>{if(e.target.id==="margin")redraw("#margin")});
+/* Scrolling over a focused number box should move the page, not the number. */
+document.addEventListener("wheel",()=>{const a=document.activeElement;if(a&&a.type==="number")a.blur()},{passive:true});
+addEventListener("hashchange",()=>{const c=view();if(editing&&(!c||c.id!==editing.cat)){delete drafts[editing.cat];editing=null}render();scrollTo(0,0)});
+load();render();
+</script>
 </body>
 </html>
