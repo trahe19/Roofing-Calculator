@@ -203,6 +203,9 @@ input[type=search]{appearance:none;-webkit-appearance:none}
 .pick{gap:1px 12px}.pick span:first-child{flex:1 1 auto}.pick .pr{margin-left:0;text-align:left}
 .seg small{overflow-wrap:anywhere}
 @media(max-width:350px){.seg button{font-size:13.5px}.gd summary{flex-wrap:nowrap}.gd .aq{padding-left:10px}}
+/* round 6: team */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.who .chip{text-align:center;padding:8px 6px;min-height:48px;font-size:15px}
+@media(min-width:900px){.who{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -280,6 +283,9 @@ const lfPaint=[
  {t:"Paint",items:[{n:"SuperPaint",p:0},{n:"Upgrade to Duration paint",p:.5},{n:"Upgrade to Emerald Rain Refresh",p:1}]}];
 const paintChecks=[{n:"Scraping and sanding",tbd:1},{n:"Staining",tbd:1}];
 
+/* Options that were renamed, so quotes saved under the old name still open. */
+const RENAMED={'11/32" CDX soffit and KDAT fascia':'11/32" CDX and KDAT fascia only (no soffit)'};
+
 const CATS=[
 {id:"roofing",n:"Roofing",min:10000,sys:[
  {id:"shingle",n:"ATLAS shingles",u:"sq",inc:"Includes flashing, underlayment and demo.",ot:"Pitch",on:"ATLAS Pinnacle Pristine shingles",
@@ -329,8 +335,8 @@ const CATS=[
   a:[{n:'5/4" Hardie trim in place of 4/4"',p:3,u:"lf",g:"thick",only:[1,2]},{n:'8/4" Hardie trim in place of 4/4"',p:6,u:"lf",g:"thick",only:[1,2]},
    {n:'5/4" Boral trim in place of 4/4"',p:2,u:"lf",g:"thick",only:[3,4]},{n:'8/4" Boral trim in place of 4/4"',p:7,u:"lf",g:"thick",only:[3,4]},{n:'5/4" PVC trim in place of 4/4"',p:3,u:"lf",g:"thick",only:[5,6]},
    ...doubleFascia(DOUBLE,[1,2,3,4,5,6]),...crown]},
- {id:"wood",n:"Wood",u:"lf",inc:"Includes sealing, painting and demo.",o:[{n:'11/32" CDX soffit only',p:[24,26]},{n:'4/4" KDAT single fascia board only',p:[15,17]},{n:'11/32" CDX soffit and KDAT fascia',p:[33,35]}],
-  a:[{n:"Upgrade to primed treated fascia",p:5,u:"lf",g:"fascia",only:[1,2]},{n:"Upgrade to pine tongue and groove soffit (V-groove or beaded)",p:12,u:"lf",only:[0,2]},...dado([1,2]),...doubleFascia(DOUBLE,[1,2]),...crown]},
+ {id:"wood",n:"Wood",u:"lf",inc:"Includes sealing, painting and demo.",o:[{n:'11/32" CDX soffit only',p:[24,26]},{n:'4/4" KDAT single fascia board only',p:[15,17]},{n:'11/32" CDX and KDAT fascia only (no soffit)',p:[33,35]}],
+  a:[{n:"Upgrade to primed treated fascia",p:5,u:"lf",g:"fascia",only:[1,2]},{n:"Upgrade to pine tongue and groove soffit (V-groove or beaded)",p:12,u:"lf",only:[0]},...dado([1,2]),...doubleFascia(DOUBLE,[1,2]),...crown]},
  {id:"chamclad",n:"ChamClad soffit",u:"sq",inc:'Fascia has a 5/8" dado cut for the soffit. Includes sealing and painting the fascia, and demo.',o:[{n:'ChamClad soffit with 5/4" Hardie fascia',p:[4000,4200]},{n:'ChamClad soffit with 5/4" Boral fascia',p:[4200,4400]},{n:'ChamClad soffit with 5/4" PVC fascia',p:[4300,4500]},{n:'ChamClad soffit with 8/4" Hardie fascia',p:[4200,4400]},{n:'ChamClad soffit with 8/4" Boral fascia',p:[4500,4700]}],
   a:[...doubleFascia([14,17,21,22,27]),...crown]},
  {id:"azek",n:"AZEK PVC",u:"lf",inc:"Includes caulking and demo.",o:[{n:"AZEK PVC soffit and notched AZEK fascia",p:[50,55]}],a:[{n:"Upgrade to notched rabbeted frieze (if siding is being installed)",p:[30,32],u:"lf"}]}]},
@@ -398,7 +404,7 @@ const showSq=v=>inSf&&num(v)?tidy(num(v)*100):v??"";
 const readSq=v=>inSf?(num(v)?tidy(num(v)/100):""):plain(v,100);
 /* Shorter names for the buttons. The quote keeps the full name. */
 const SHORT={crown:[/^Decorative | crown molding on fascia or frieze$/g],double:[/^Double fascia: | decorative trim$/g],fascia:[/ fascia(?= \(|$)/g],thick:[/ trim in place of 4\/4"$/g],casing:[/ custom interior window casing$/g],guard:[/( gutter)? guards$/g]};
-const brief=(n,g)=>{let s=n.replace(/^Upgrade to /,"");for(const x of SHORT[(g||"").split(" ")[0]]||[])s=s.replace(x,"");return s[0].toUpperCase()+s.slice(1)};
+const brief=(n,g)=>{let s=n.replace(/^Upgrade to /,"");for(const x of SHORT[(g||"").split(" ")[0]]||[])s=s.replace(x,"");if(g==="double")s=s.replace(/^(\d\/4)"x4" (.+)/,'$2, $1" thick');return s[0].toUpperCase()+s.slice(1)};
 const fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});
 const cash=x=>"$"+Math.round(x).toLocaleString("en-US");
 const unitCash=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:x%1?2:0});
@@ -414,21 +420,79 @@ const PLUS='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><
 const clampMargin=v=>{v=Number(v);return isFinite(v)?Math.min(75,Math.max(0,Math.round(v))):SHEET_MARGIN};
 const SHOW={range:"Range",low:"Low",mid:"Middle",high:"High"};
 const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),job:"",notes:"",margin:SHEET_MARGIN,show:"range",m:{},items:[],at:Date.now()});
-const clean=q=>{const b=blank();return {...b,id:q.id||b.id,job:String(q.job||""),notes:String(q.notes||""),margin:clampMargin(q.margin),show:SHOW[q.show]?q.show:"range",m:q.m&&typeof q.m==="object"?q.m:{},items:Array.isArray(q.items)?q.items.filter(d=>d&&catOf(d.cat)).map(d=>({...newDraft(d.cat),...d})):[],at:q.at||b.at}};
+const clean=q=>{const b=blank();return {...b,id:q.id||b.id,job:String(q.job||""),notes:String(q.notes||""),margin:clampMargin(q.margin),show:SHOW[q.show]?q.show:"range",m:q.m&&typeof q.m==="object"?q.m:{},items:Array.isArray(q.items)?q.items.filter(d=>d&&catOf(d.cat)).map(d=>({...newDraft(d.cat),...d,opt:RENAMED[d.opt]||d.opt})):[],at:q.at||b.at}};
 let all=[],Q,drafts={},editing=null,tried=false,picking=false,lines=false,storageOK=true,fresh=null;
 function newDraft(cat){return {cat,sys:null,opt:null,qty:"",ch:{},add:{}}}
+/* Who is signed in. Empty when the page runs without the team server, and then quotes stay on the device. */
+const ME=(/(?:^|; )qq_name=(\w+)/.exec(document.cookie)||[])[1]||(()=>{try{return localStorage.getItem("quickquote.me")||""}catch(e){return ""}})();
+const MINE=ME?"quickquote.v4."+ME:KEY;
+let sent={};   // the edit time of each quote the team server already has
 function load(){
- try{const s=JSON.parse(localStorage.getItem(KEY)),old=!s&&JSON.parse(localStorage.getItem(OLDKEY));
+ try{
+  let s=JSON.parse(localStorage.getItem(MINE));
+  if(ME){
+   localStorage.setItem("quickquote.me",ME);
+   // Quotes saved on this device before there were sign-ins go to the first person who signs in here.
+   const owner=localStorage.getItem(KEY+".owner");
+   if(!s&&(!owner||owner===ME)){s=JSON.parse(localStorage.getItem(KEY));localStorage.setItem(KEY+".owner",ME)}
+   sent=s?.sent||{};
+  }
+  const old=!s&&!(ME&&localStorage.getItem(KEY+".owner")!==ME)&&JSON.parse(localStorage.getItem(OLDKEY));
   if(s&&Array.isArray(s.all)){inSf=!!s.sf;all=s.all.map(clean);Q=all.find(q=>q.id===s.cur)}
   else if(old&&Array.isArray(old.items)&&old.items.length){Q=clean(old);all=[Q]}
  }catch(e){}
  if(!Q){Q=blank();all.unshift(Q)}
 }
-function save(touch=true){
- if(touch)Q.at=Date.now();
- try{localStorage.setItem(KEY,JSON.stringify({cur:Q.id,all,sf:inSf}));storageOK=true}catch(e){storageOK=false}
-}
+function store(){try{localStorage.setItem(MINE,JSON.stringify({cur:Q.id,all,sf:inSf,...(ME?{sent}:{})}));storageOK=true}catch(e){storageOK=false}}
+function save(touch=true){if(touch)Q.at=Date.now();store();syncSoon()}
 const empty=q=>!q.items.length&&!q.job.trim()&&!q.notes.trim()&&!Object.values(q.m).some(Boolean);
+
+/* ---------- team sharing ---------- */
+let syncT,syncing=false,again=false,shared=ME?"wait":"",team=null,teamErr="",who="",seen=null;
+const unsent=()=>all.filter(q=>q.at!==sent[q.id]&&(!empty(q)||sent[q.id]));
+function syncSoon(){if(!ME)return;clearTimeout(syncT);syncT=setTimeout(sync,1200)}
+function needSignIn(){if("caches" in window)caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).catch(()=>{}).then(()=>location.replace("/"));else location.replace("/")}
+async function sync(leaving){
+ if(!ME)return;
+ if(syncing){again=true;return}
+ syncing=true;clearTimeout(syncT);
+ const set=unsent().slice(0,50).map(copyOf),now=Date.now(),del=Object.keys(sent).filter(id=>!all.some(q=>q.id===id)).slice(0,50).map(id=>({id,at:Math.max(now,sent[id]+1)}));
+ let ok=false;
+ try{
+  const r=await fetch("/api/quotes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({as:ME,set,del}),keepalive:leaving===true});
+  if(r.status===401||r.status===409){needSignIn();return}
+  if(!r.ok)throw 0;
+  const data=await r.json(),mine=data.mine.map(clean),gone=new Set(data.gone);
+  for(const q of set)sent[q.id]=q.at;
+  for(const d of del)delete sent[d.id];
+  let changed=false,open=false;
+  for(const q of mine){
+   const i=all.findIndex(x=>x.id===q.id);
+   if(i<0){if(del.some(d=>d.id===q.id))continue;all.push(q);sent[q.id]=q.at;changed=true}
+   else if(all[i].at===sent[q.id]&&q.at!==all[i].at){if(all[i]===Q){Q=q;open=true}all[i]=q;sent[q.id]=q.at;changed=true}
+  }
+  // Remove only what was deleted on another device. If the server lost a quote, this device sends it again.
+  for(const q of [...all])if(sent[q.id]&&q.at===sent[q.id]&&!mine.some(x=>x.id===q.id)){
+   if(!gone.has(q.id)){delete sent[q.id];continue}
+   all=all.filter(x=>x!==q);delete sent[q.id];changed=true;if(q===Q){Q=blank();all.unshift(Q);open=true}}
+  store();shared="ok";ok=true;
+  const typing=document.activeElement?.matches("input,textarea");
+  if((open||changed&&(!page()||page()==="quotes"))&&!view()&&!typing&&!$("dlg").open){const y=scrollY;render();scrollTo(0,y)}
+ }catch(e){shared="off"}
+ finally{syncing=false}
+ statusLine();
+ if(ok&&(again||unsent().length||Object.keys(sent).some(id=>!all.some(q=>q.id===id)))){again=false;syncSoon()}
+}
+const STATUS={wait:"Sharing your quotes with the team…",ok:"Saved and shared with the team.",off:"No connection. Your quotes are saved on this device and will share when you're back online."};
+function statusLine(){const e=$("sync");if(e)e.textContent=STATUS[unsent().length&&shared==="ok"?"wait":shared]||""}
+async function loadTeam(){
+ teamErr="";
+ try{const r=await fetch("/api/quotes");if(r.status===401){needSignIn();return}if(!r.ok)throw 0;team=(await r.json()).people.map(p=>({name:p.name,quotes:p.quotes.map(clean).filter(q=>!empty(q)).sort((a,b)=>b.at-a.at)}))}
+ catch(e){teamErr="Couldn't load the team's quotes. Check your connection."}
+ if(page()==="quotes"||page()==="view"){if(seen)seen=(team||[]).flatMap(p=>p.quotes).find(q=>q.id===seen.id)||seen;redraw()}
+}
+/* Prices another person's quote with that quote's own margin and settings. */
+function asQuote(q,fn){const mine=Q,l=lines;Q=q;lines=true;try{return fn()}finally{Q=mine;lines=l}}
 
 /* ---------- house measurements, shared by every service ---------- */
 const HOUSE=[["roof","Roof","squares"],["wall","Walls","squares"],["eave","Gutter line","ft"],["deck","Deck","sq ft"],["windows","Windows",""]];
@@ -624,12 +688,12 @@ function btn(cls,act,v,html,on){return `<button type="button" class="${cls}" dat
 
 function render(){
  const c=view(),p=page(),n=all.filter(q=>!empty(q)).length;
- const back='<button class="hb" data-act="home" aria-label="Back to the quote"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
- const title=c?c.n:p==="review"?"Send quote":p==="quotes"?"Saved quotes":"Quick Quote";
- $("head").innerHTML=(title==="Quick Quote"?"":back)+`<h1>${esc(title)}<small>${title==="Quick Quote"?"Transform Charleston Services":esc(Q.job||"Untitled quote")}</small></h1>`+(title==="Quick Quote"?`<button class="hb" data-act="quotes">Saved${n?` (${n})`:""}</button>`:"");
+ const back=`<button class="hb" data-act="${p==="view"?"quotes":"home"}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+ const title=c?c.n:p==="review"?"Send quote":p==="quotes"?"Saved quotes":p==="view"?`${who}'s quote`:"Quick Quote";
+ $("head").innerHTML=(title==="Quick Quote"?"":back)+`<h1>${esc(title)}<small>${title==="Quick Quote"?(ME?`Signed in as ${ME}`:"Transform Charleston Services"):p==="quotes"?"":esc((p==="view"?seen?.job:Q.job)||"Untitled quote")}</small></h1>`+(title==="Quick Quote"?`<button class="hb" data-act="quotes">${ME?"Quotes":"Saved"}${n?` (${n})`:""}</button>`:"");
  document.title=title==="Quick Quote"?title:title+" | Quick Quote";
- $("app").className=p==="review"||p==="quotes"?"single":"";
- $("app").innerHTML=c?cfgHTML(c):p==="review"?reviewHTML():p==="quotes"?quotesHTML():homeHTML();
+ $("app").className=p==="review"||p==="quotes"||p==="view"?"single":"";
+ $("app").innerHTML=c?cfgHTML(c):p==="review"?reviewHTML():p==="quotes"?quotesHTML():p==="view"?viewHTML():homeHTML();
  if(c)live();else homeBar();
 }
 function homeBar(){$("bar").innerHTML=!page()&&Q.items.length?`<div class="bar"><div><small>Total</small><b>${totalText(totals(Q.items))}</b></div><button class="cta" data-act="review">Send quote</button></div>`:""}
@@ -744,9 +808,26 @@ function quoteText(){
 }
 
 function quotesHTML(){
- const list=all.filter(q=>!empty(q)).sort((a,b)=>b.at-a.at);
- return `<section class="card"><button class="cta" style="width:100%" data-act="new">New quote</button><div style="margin-top:14px">${list.map(q=>`<div class="job">${btn("","load",q.id,`${esc(q.job||"Untitled quote")}${q===Q?" (open now)":""}<small>${totalText(totals(q.items,q.margin))}, ${date(q.at)}</small>`)}${btn("link","dupq",q.id,"Duplicate")}${btn("link","delq",q.id,"Delete")}</div>`).join("")||'<p class="sub">Quotes save here on their own as you build them.</p>'}</div>
- <p class="sub" style="margin-top:12px">Saved in this browser on this device only.</p></section>`;
+ const list=all.filter(q=>!empty(q)).sort((a,b)=>b.at-a.at),other=ME&&who&&who!==ME;
+ const row=(q,act,tail="",extra="")=>`<div class="job">${btn("",act,q.id,`${esc(q.job||"Untitled quote")}${tail}<small>${totalText(totals(q.items,q.margin))}, ${date(q.at)}</small>`)}${extra}</div>`;
+ const names=ME?`<div class="who">${[ME,...(team?team.map(p=>p.name):["Tyler","Will","Johnathan","Jordan","Brent"]).filter(n=>n!==ME)].map(n=>{const c=n===ME?list.length:team?.find(p=>p.name===n)?.quotes.length;return btn("chip","who",n,`${n===ME?"Mine":n}${c?` (${c})`:""}`,n===ME?!other:who===n)}).join("")}</div>`:"";
+ if(other){
+  const p=team?.find(p=>p.name===who);
+  return `<section class="card">${names}<div style="margin-top:10px">${p?p.quotes.map(q=>row(q,"see")).join("")||`<p class="sub">${who} has no quotes yet.</p>`:teamErr?"":'<p class="sub">Loading…</p>'}</div>${teamErr?warnHTML([teamErr])+btn("link","reteam","","Try again"):""}</section>`;
+ }
+ return `<section class="card">${names}<button class="cta" style="width:100%${ME?";margin-top:14px":""}" data-act="new">New quote</button><div style="margin-top:14px">${list.map(q=>row(q,"load",q===Q?" (open now)":"",btn("link","dupq",q.id,"Duplicate")+btn("link","delq",q.id,"Delete"))).join("")||'<p class="sub">Quotes save here on their own as you build them.</p>'}</div>
+ ${ME?`<p class="sub" id="sync" style="margin-top:12px">${STATUS[unsent().length&&shared==="ok"?"wait":shared]}</p>${btn("link","signout","",`Not ${ME}? Switch person`)}`:'<p class="sub" style="margin-top:12px">Saved in this browser on this device only.</p>'}</section>`;
+}
+function viewHTML(){
+ const q=seen;if(!q)return '<section class="card"><h2>Pick a quote to view</h2><div class="stack"><button class="cta" data-act="quotes">See quotes</button></div></section>';
+ return asQuote(q,()=>{
+  const main=q.items.filter(d=>!d.alt),opt=q.items.filter(d=>d.alt),t=facedTotal(),lost=q.items.some(d=>!calc(d));
+  return `<div class="col"><p class="sub">View only. Copy it to make changes of your own.</p>
+  <article class="paper"><h2>${esc(q.job||"Untitled quote")}</h2><div class="meta"><span>${esc(who)}</span><span>${date(q.at)}</span></div>${lost?warnHTML(["A service in this quote is no longer on the price list."]):""}
+  ${main.map(paperItem).join("")}${main.length?`<div class="tot"><span>Total</span><b>${totalText(t)}</b></div>`:""}
+  ${opt.length?`<h2 style="font-size:19px;margin:24px 0 10px">Optional, not in the total</h2>${opt.map(paperItem).join("")}`:""}
+  ${q.notes.trim()?`<p style="margin-top:14px;white-space:pre-wrap">${esc(q.notes.trim())}</p>`:""}<p class="fine">${q.margin}% margin.</p></article>
+  <div class="stack"><button class="cta" data-act="take">Copy to my quotes</button></div></div>`});
 }
 
 /* ---------- measuring helper ---------- */
@@ -771,13 +852,14 @@ function toast(msg,undo){
 }
 function go(h){if(page()===h){render();scrollTo(0,0)}else location.hash=h}
 function redraw(sel){const y=scrollY;render();scrollTo(0,y);if(sel)document.querySelector(sel)?.focus({preventScroll:true})}
-function withUndo(msg,fn){const before=JSON.stringify({all,cur:Q.id});fn();save();render();toast(msg,()=>{const b=JSON.parse(before);all=b.all;Q=all.find(q=>q.id===b.cur);save(false);render()})}
+function withUndo(msg,fn){const before=JSON.stringify({all,cur:Q.id});fn();save();render();toast(msg,()=>{const b=JSON.parse(before);const had=new Map(all.map(q=>[q.id,JSON.stringify(q)]));
+  all=b.all;Q=all.find(q=>q.id===b.cur);for(const q of all)if(had.get(q.id)!==JSON.stringify(q))q.at=Date.now();save(false);render()})}
 const sel=(act,v)=>`[data-act="${act}"][data-v="${CSS.escape(v)}"]`;
 const draft=()=>drafts[view().id];
 function afterPick(d){picking=false;tried=false;render();scrollTo(0,0);if(!num(d.qty))$("qty").focus({preventScroll:true})}
 
 const ACT={
- home(){go("")},quotes(){go("quotes")},review(){go("review")},
+ home(){go("")},quotes(){if(ME&&page()!=="view")who=ME;go("quotes");if(ME)loadTeam()},review(){go("review")},
  open(v){openG.clear();editing=null;tried=false;picking=!(drafts[v]&&drafts[v].opt);go(v)},
  sys(v){const c=view(),old=draft();if(old.sys!==v){
    const s=c.sys.find(x=>x.id===v),os=c.sys.find(x=>x.id===old.sys),d=drafts[c.id]=newDraft(c.id);
@@ -825,6 +907,15 @@ const ACT={
   $("dlg").close();render();scrollTo(0,0)},
  remove(v){withUndo("Service removed.",()=>Q.items.splice(+v,1))},
  new(){const had=!empty(Q);startNew();go("");toast(had?"New quote. The last one is under Saved.":"New quote started.")},
+ who(v){who=v;redraw(sel("who",v));if(v!==ME)loadTeam()},reteam(){loadTeam()},
+ see(v){seen=team?.find(p=>p.name===who)?.quotes.find(q=>q.id===v)||null;go("view")},
+ take(){const b=blank(),q=clean({...copyOf(seen),id:b.id,at:b.at});if(empty(Q))all=all.filter(x=>x!==Q);all.unshift(q);Q=q;drafts={};save();go("");toast("Copied to your quotes.")},
+ async signout(){
+  await sync();
+  if(unsent().length&&!confirm("Some quotes haven't been shared yet because there's no connection. They stay on this device for the next time you sign in. Switch person anyway?"))return;
+  try{if(!(await fetch("/api/logout",{method:"POST"})).ok)throw 0}catch(e){toast("No connection. Try again when you're online.");return}
+  try{localStorage.removeItem("quickquote.me");if(!unsent().length)localStorage.removeItem(MINE)}catch(e){}
+  needSignIn()},
  load(v){Q=all.find(q=>q.id===v);drafts={};save(false);go("")},
  dupq(v){const q=copyOf(all.find(x=>x.id===v)),b=blank();all.unshift({...q,id:b.id,at:b.at,job:(q.job||"Untitled quote")+" (copy)"});save(false);redraw();toast("Quote duplicated.")},
  delq(v){withUndo("Quote deleted.",()=>{all=all.filter(q=>q.id!==v);if(Q.id===v){Q=blank();all.unshift(Q);drafts={}}})},
@@ -876,7 +967,12 @@ document.addEventListener("change",e=>{const el=e.target;if(el.id==="margin"){re
 document.addEventListener("focusin",e=>{if(e.target.matches("input[inputmode]"))setTimeout(()=>{if(document.activeElement===e.target)e.target.select()},0)});
 document.addEventListener("toggle",e=>{const g=e.target.dataset?.g;if(g)openG[e.target.open?"add":"delete"](g)},true);
 addEventListener("hashchange",()=>{const c=view();if(editing&&(!c||c.id!==editing.cat)){delete drafts[editing.cat];editing=null}if(c&&!(drafts[c.id]&&drafts[c.id].opt))picking=true;if($("dlg").open)$("dlg").close();render();scrollTo(0,0)});
-load();if(view())picking=true;render();
+load();if(view())picking=true;if(page()==="view")location.hash="quotes";render();
+if(ME){
+ sync();if(page()==="quotes"){who=ME;loadTeam()}
+ addEventListener("online",()=>sync());
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync();else if(unsent().length)sync(true)});
+}
 /* Keeps the app working with no signal once it has been opened online. */
 if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>
