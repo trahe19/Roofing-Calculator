@@ -461,7 +461,7 @@ async function sync(leaving){
  try{
   const r=await fetch("/api/quotes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({as:ME,set,del}),keepalive:leaving===true});
   if(r.status===401||r.status===409){needSignIn();return}
-  if(!r.ok)throw 0;
+  if(!r.ok)throw await why(r);
   const data=await r.json(),mine=data.mine.map(clean),gone=new Set(data.gone);
   for(const q of set)sent[q.id]=q.at;
   for(const d of del)delete sent[d.id];
@@ -478,17 +478,20 @@ async function sync(leaving){
   store();shared="ok";ok=true;
   const typing=document.activeElement?.matches("input,textarea");
   if((open||changed&&(!page()||page()==="quotes"))&&!view()&&!typing&&!$("dlg").open){const y=scrollY;render();scrollTo(0,y)}
- }catch(e){shared="off"}
+ }catch(e){shared=e==="setup"||e==="down"?e:"off"}
  finally{syncing=false}
  statusLine();
  if(ok&&(again||unsent().length||Object.keys(sent).some(id=>!all.some(q=>q.id===id)))){again=false;syncSoon()}
 }
-const STATUS={wait:"Sharing your quotes with the team…",ok:"Saved and shared with the team.",off:"No connection. Your quotes are saved on this device and will share when you're back online."};
+const STATUS={wait:"Sharing your quotes with the team…",ok:"Saved and shared with the team.",off:"No connection. Your quotes are saved on this device and will share when you're back online.",
+ down:"The team storage isn't answering. Your quotes are safe on this device and will share when it's back. If this lasts, check in Supabase whether the project is paused.",
+ setup:"The team storage isn't set up yet. Your quotes are safe on this device. Check the secret key in Vercel and the SQL step in Supabase."};
+const why=r=>r.json().then(x=>x.error,()=>"down");
 function statusLine(){const e=$("sync");if(e)e.textContent=STATUS[unsent().length&&shared==="ok"?"wait":shared]||""}
 async function loadTeam(){
  teamErr="";
- try{const r=await fetch("/api/quotes");if(r.status===401){needSignIn();return}if(!r.ok)throw 0;team=(await r.json()).people.map(p=>({name:p.name,quotes:p.quotes.map(clean).filter(q=>!empty(q)).sort((a,b)=>b.at-a.at)}))}
- catch(e){teamErr="Couldn't load the team's quotes. Check your connection."}
+ try{const r=await fetch("/api/quotes");if(r.status===401){needSignIn();return}if(!r.ok)throw await why(r);team=(await r.json()).people.map(p=>({name:p.name,quotes:p.quotes.map(clean).filter(q=>!empty(q)).sort((a,b)=>b.at-a.at)}))}
+ catch(e){teamErr=e==="setup"||e==="down"?"Couldn't load the team's quotes. "+STATUS[e].replace(/Your quotes.*?\. /,""):"Couldn't load the team's quotes. Check your connection."}
  if(page()==="quotes"||page()==="view"){if(seen)seen=(team||[]).flatMap(p=>p.quotes).find(q=>q.id===seen.id)||seen;redraw()}
 }
 /* Prices another person's quote with that quote's own margin and settings. */
@@ -907,7 +910,7 @@ const ACT={
   $("dlg").close();render();scrollTo(0,0)},
  remove(v){withUndo("Service removed.",()=>Q.items.splice(+v,1))},
  new(){const had=!empty(Q);startNew();go("");toast(had?"New quote. The last one is under Saved.":"New quote started.")},
- who(v){who=v;redraw(sel("who",v));if(v!==ME)loadTeam()},reteam(){loadTeam()},
+ who(v){who=v;teamErr="";redraw(sel("who",v));if(v!==ME)loadTeam()},reteam(){loadTeam()},
  see(v){seen=team?.find(p=>p.name===who)?.quotes.find(q=>q.id===v)||null;go("view")},
  take(){const b=blank(),q=clean({...copyOf(seen),id:b.id,at:b.at});if(empty(Q))all=all.filter(x=>x!==Q);all.unshift(q);Q=q;drafts={};save();go("");toast("Copied to your quotes.")},
  async signout(){
@@ -971,6 +974,7 @@ load();if(view())picking=true;if(page()==="view")location.hash="quotes";render()
 if(ME){
  sync();if(page()==="quotes"){who=ME;loadTeam()}
  addEventListener("online",()=>sync());
+ setInterval(()=>{if(document.visibilityState==="visible"&&shared!=="ok")sync()},60000);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync();else if(unsent().length)sync(true)});
 }
 /* Keeps the app working with no signal once it has been opened online. */

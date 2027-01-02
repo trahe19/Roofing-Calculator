@@ -1,19 +1,18 @@
 /* Quotes, one list per person. Everyone can read every list and change only their own. */
-import { PEOPLE, whoIs, fromHere, redis, reply } from "./_team.js";
+import { PEOPLE, whoIs, fromHere, db, rows, reply } from "./_team.js";
 
-const key = name => `qq:quotes:${name}`;
-const live = list => list.map(s => JSON.parse(s)).filter(q => !q.gone);
 const okId = id => typeof id === "string" && /^[a-z0-9]{1,32}$/i.test(id);
-const time = t => Math.min(Number(t) || 0, Date.now() + 60000);   // a phone with a wrong clock can't win forever
+const time = t => Math.round(Math.min(Number(t) || 0, Date.now() + 60000));   // a phone with a wrong clock can't win forever
 const pack = q => ({ id: q.id, job: String(q.job || "").slice(0, 300), notes: String(q.notes || "").slice(0, 5000), margin: q.margin, show: q.show, m: q.m, items: Array.isArray(q.items) ? q.items.slice(0, 100) : [], at: time(q.at) });
+const failed = e => { console.error(e); return reply({ error: e.kind === "setup" ? "setup" : "down" }, 502); };
 
 export async function GET(request) {
   const me = whoIs(request);
   if (!me) return reply({ error: "signin" }, 401);
   try {
-    const lists = await redis(...PEOPLE.map(n => ["HVALS", key(n)]));
-    return reply({ me, people: PEOPLE.map((name, i) => ({ name, quotes: live(lists[i]) })) });
-  } catch (e) { console.error(e); return reply({ error: "storage" }, 502); }
+    const all = await rows("quick_quote_quotes?select=person,data&gone=is.false&order=person,id");
+    return reply({ me, people: PEOPLE.map(name => ({ name, quotes: all.filter(r => r.person === name).map(r => r.data) })) });
+  } catch (e) { return failed(e); }
 }
 
 export async function POST(request) {
@@ -24,17 +23,13 @@ export async function POST(request) {
   try { body = await request.json(); } catch (e) { return reply({ error: "json" }, 400); }
   // A page opened as one person must not save into another person's list after someone switched.
   if (body?.as !== me) return reply({ error: "switched", me }, 409);
-  const changes = [
-    ...(Array.isArray(body.set) ? body.set : []).filter(q => okId(q?.id)).map(pack),
-    ...(Array.isArray(body.del) ? body.del : []).filter(q => okId(q?.id)).map(q => ({ id: q.id, at: time(q.at), gone: 1 })),
-  ].slice(0, 200).filter(q => JSON.stringify(q).length < 60000);
+  const list = x => (Array.isArray(x) ? x : []).filter(q => okId(q?.id)).slice(0, 100), changes = new Map();
+  for (const q of list(body.set).map(pack)) if (JSON.stringify(q).length < 60000) changes.set(q.id, { person: me, id: q.id, at: q.at, gone: false, data: q });
+  for (const q of list(body.del)) changes.set(q.id, { person: me, id: q.id, at: time(q.at), gone: true, data: null });
   try {
-    if (changes.length) {
-      const [old] = await redis(["HMGET", key(me), ...changes.map(q => q.id)]);
-      const newer = changes.filter((q, i) => !old[i] || JSON.parse(old[i]).at <= q.at);   // the latest edit wins
-      if (newer.length) await redis(["HSET", key(me), ...newer.flatMap(q => [q.id, JSON.stringify(q)])]);
-    }
-    const [mine] = await redis(["HVALS", key(me)]);
-    return reply({ me, mine: live(mine), gone: mine.map(s => JSON.parse(s)).filter(q => q.gone).map(q => q.id) });
-  } catch (e) { console.error(e); return reply({ error: "storage" }, 502); }
+    // A rule in the table keeps the row it has when that one is newer.
+    if (changes.size) await db("quick_quote_quotes?on_conflict=person,id", { method: "POST", body: [...changes.values()], prefer: "resolution=merge-duplicates,return=minimal" });
+    const mine = await rows(`quick_quote_quotes?select=id,gone,data&person=eq.${me}&order=id`);
+    return reply({ me, mine: mine.filter(r => !r.gone).map(r => r.data), gone: mine.filter(r => r.gone).map(r => r.id) });
+  } catch (e) { return failed(e); }
 }

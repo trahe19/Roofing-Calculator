@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "keep-quotes-awake": {
+      "schedule": "0 */4 * * *",
+      "path": "/api/ping",
+      "requestMethod": "GET"
+    }
+  }
+}

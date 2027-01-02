@@ -7,7 +7,6 @@ const ERRORS = {
   wrong: "That password isn't right. Try again.",
   name: "Pick your name.",
   wait: "Too many tries. Wait 15 minutes, then try again.",
-  down: "Couldn't reach the quote storage. Try again in a minute.",
 };
 const shell = body => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073B4C"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quick Quote">
@@ -32,6 +31,6 @@ export default function middleware(request) {
   const go = () => new Response(null, { headers: { "x-middleware-next": "1" } });
   if (url.pathname.startsWith("/api/")) return go();   // each of these checks the sign-in itself
   const need = missing();
-  if (need.length) return page(`<p>Almost ready. In Vercel, this project still needs:</p><ul>${need.map(x => `<li>${x}</li>`).join("")}</ul><p>Add it, then redeploy.</p>`, 503);
+  if (need.length) return page(`<p>Almost ready. In Vercel, under Environment Variables, this project still needs:</p><ul>${need.map(x => `<li>${x}</li>`).join("")}</ul><p>Add it, then redeploy.</p>`, 503);
   return whoIs(request) ? go() : signIn(url);
 }
